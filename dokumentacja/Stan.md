@@ -16,3 +16,4 @@ Tryb: komp od 16:10 (26.11)
 ## Czeka na szefa
 
 ## Od Pomocnika
+- 2026-12-01 · od archi-zwzt, prośba szefa: zaplanować zadanie „kalendarz z kamieniami milowymi w każdym projekcie” (jak oś etapów na platformie ZwzT: daty etapów, ile dni do terminu, co już minęło); np. plik `dokumentacja/Kalendarz.md` w szablonie projektu + widok w dzienniku · bez plików
