@@ -19,3 +19,9 @@ projekty:
     repo: Tom-Wasko/Lukrum
     gospodarz: TOMEK-PC
     kolor: szmaragd
+  zwzt:
+    opis: LUKRUM w Olimpiadzie Zwolnieni z Teorii (formularze, lekcje, promocja)
+    sciezka: Pulpit/lukrum/zwzt
+    repo: Tom-Wasko/Lukrum
+    gospodarz: TOMEK-PC
+    kolor: s3
