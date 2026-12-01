@@ -185,6 +185,47 @@ details.starsze>summary{cursor:pointer;color:var(--ink2);font-size:13px;padding:
 .chip.postep-archi{display:block;white-space:normal;overflow-wrap:anywhere;border-radius:12px}
 .historia{margin:0;padding:0}
 .historia .kiedy{color:var(--muted);font-size:13px}
+/* kalendarz: najbliższe terminy (przegląd) i oś etapów (projekt) */
+.terminy-box{margin-top:16px}
+.terminy-box h3{margin-bottom:8px}
+.terminy{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.termin{--pk:var(--s1);display:grid;grid-template-columns:minmax(110px,22%) minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;text-align:left;min-height:44px;padding:8px 14px;
+  border-radius:12px;cursor:pointer;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-left:6px solid var(--pk);font-size:14px}
+.termin:hover{background:color-mix(in srgb,var(--pk) 10%,var(--surface))}
+.termin.dzis{background:color-mix(in srgb,var(--pk) 14%,var(--surface));border-color:color-mix(in srgb,var(--pk) 40%,var(--border));border-left-color:var(--pk)}
+.t-proj{display:inline-flex;align-items:center;gap:6px;min-width:0;color:var(--ink2);font-size:13px;overflow-wrap:anywhere}
+.t-nazwa{min-width:0;font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.t-uwagi{font-weight:400;color:var(--ink2);font-size:13px}
+.t-kiedy{color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.t-kiedy strong{color:var(--ink)}
+@media (max-width:719px){
+  .termin{grid-template-columns:minmax(0,1fr) auto}
+  .t-proj{grid-column:1/-1}
+  .t-kiedy{white-space:normal}
+}
+.etapy{list-style:none;margin:0;padding:6px 6px 6px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(130px,1fr);overflow-x:auto}
+.etap{position:relative;min-width:0}
+.etap::before{content:"";position:absolute;top:17px;left:12px;right:-12px;height:2px;background:var(--grid)}
+.etap:last-child::before{display:none}
+.etap.minal::before{background:var(--axis)}
+.pkt{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--surface);border:2px solid var(--pk);font-size:13px;font-weight:700;line-height:1}
+.etap.minal .pkt{background:var(--grid);border-color:var(--axis);color:var(--ink2)}
+.etap.najblizszy .pkt{background:var(--pk);box-shadow:0 0 0 5px color-mix(in srgb,var(--pk) 25%,transparent)}
+.et-tekst{margin-top:8px;padding-right:8px;font-size:14px;overflow-wrap:anywhere}
+.et-data{color:var(--ink2);font-size:13px;font-variant-numeric:tabular-nums}
+.et-nazwa{font-weight:600}
+.et-uwagi{color:var(--ink2);font-size:13px}
+.et-dni{color:var(--muted);font-size:13px;margin-top:2px}
+.etap.minal .et-nazwa,.etap.minal .et-data{color:var(--muted);font-weight:500}
+.etap.najblizszy .et-nazwa{font-size:15px}
+.etap.najblizszy .et-dni{color:var(--ink);font-weight:700}
+@media (max-width:719px){
+  .etapy{grid-auto-flow:row;overflow:visible;padding:0}
+  .etap{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 12px;padding-bottom:16px}
+  .etap:last-child{padding-bottom:0}
+  .etap::before{top:24px;bottom:0;left:11px;right:auto;width:2px;height:auto}
+  .et-tekst{margin-top:0;padding-right:0}
+}
 /* dymek */
 #dymek{position:fixed;z-index:10;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--border);
   border-radius:10px;padding:8px 10px;font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.18);max-width:260px;font-variant-numeric:tabular-nums}
@@ -394,6 +435,8 @@ function norm(id,d){
       okno5h:{od:data(o.od),reset:data(o.reset),wazone:liczba(o.wazone)},
       limit:k.limit&&typeof lim.used==="number"?{used:liczba(lim.used),reset:data(lim.reset),czas:data(lim.czas)}:null
     },
+    kalendarz:tab(d.kalendarz).map(z=>{z=obj(z);return{data:tekst(z.data),nazwa:tekst(z.nazwa),uwagi:tekst(z.uwagi)};})
+      .filter(z=>DZIEN_RE.test(z.data)&&data(z.data)&&z.nazwa).sort((a,b)=>a.data.localeCompare(b.data)),
     commity:tab(d.commity).map(z=>{z=obj(z);return{dzien:tekst(z.dzien),liczba:liczba(z.liczba)};}).filter(z=>DZIEN_RE.test(z.dzien))
   };
 }
@@ -972,12 +1015,46 @@ function renderPrzeglad(P){
       kafel("Zużycie, 7 dni",fKompakt.format(tok7),"tokeny","var(--s7)"),
       kafel("Commity, 7 dni",fLiczba.format(com7),odm(com7,"commit","commity","commitów"),"var(--s3)"),
       okno));
+  const ter=terminy(P);if(ter)sek.append(ter);
   const wyk=el("div",{class:"wykresy dwa"});
   wyk.append(
     wykresDni("Zużycie dzień po dniu","Ostatnie 14 dni, w tokenach (odczyt z pamięci podręcznej liczy się taniej)",dni14,serieProjektow(P,p=>mapaDni(p.koszty.dni,"wazone")),fTok,false,"caly"),
     wykresDni("Commity dzień po dniu","Ostatnie 14 dni",dni14,serieProjektow(P,p=>mapaDni(p.commity,"liczba")),fCom,true),
     wykresRole("Kto zużywa","Zużycie (tokeny) według roli, cały okres. „Przed systemem pracy” to praca sprzed pierwszej podróży.",Object.assign(P.flatMap(p=>{const v={},przed={};for(const r of p.koszty.role){const c=r.podroz==="przed"?przed:v;c[r.rola||"inne"]=(c[r.rola||"inne"]||0)+r.wazone;}const w=[{etykieta:p.nazwa,wartosci:v}];if(Object.keys(przed).length)w.push({etykieta:p.nazwa+" (przed systemem pracy)",wartosci:przed});return w;}),{etykietaKolumny:"Projekt"})));
   sek.append(wyk);
+}
+/* ---------- kalendarz: dni liczone po dacie lokalnej przeglądarki (nie UTC) ---------- */
+function dniDo(klucz){const a=data(klucz),b=new Date();b.setHours(0,0,0,0);return a?Math.round((a-b)/864e5):0;}
+function opisDni(n){return n===0?"dziś":n===1?"jutro":"za "+n+" dni";}
+/* Sekcja „Najbliższe terminy”: 5 najbliższych kamieni ze wszystkich projektów (data od dziś); bez kamieni jej nie ma. */
+function terminy(P){
+  const w=[];
+  for(const p of P)for(const k of p.kalendarz){const n=dniDo(k.data);if(n>=0)w.push({p,k,n});}
+  if(!w.length)return null;
+  w.sort((a,b)=>a.n-b.n||a.p.nazwa.localeCompare(b.p.nazwa,"pl"));
+  return el("div",{class:"terminy-box"},el("h3",{},"Najbliższe terminy"),
+    el("ul",{class:"terminy"},w.slice(0,5).map(({p,k,n})=>{
+      const b=el("button",{type:"button",class:"termin"+(n===0?" dzis":""),onclick:()=>wybierzPanel("p:"+p.klucz)},
+        el("span",{class:"t-proj"},kropka(p.kolor),p.nazwa),
+        el("span",{class:"t-nazwa"},k.nazwa,k.uwagi?el("span",{class:"t-uwagi"}," · "+k.uwagi):null),
+        el("span",{class:"t-kiedy"},fData(data(k.data))+" · ",el("strong",{},opisDni(n))));
+      b.style.setProperty("--pk",p.kolor);return el("li",{},b);})));
+}
+/* Oś etapów projektu: minione wyszarzone z ✓, najbliższy wyróżniony, przyszłe z „za N dni”; bez kamieni nic. */
+function osEtapow(p){
+  const k=p.kalendarz;if(!k.length)return null;
+  const najb=k.findIndex(z=>dniDo(z.data)>=0);
+  return el("div",{class:"blok"},el("h4",{},"Kalendarz"),
+    el("ol",{class:"etapy"},k.map((z,i)=>{
+      const n=dniDo(z.data),min=n<0;
+      return el("li",{class:"etap "+(min?"minal":i===najb?"najblizszy":"przyszly")},
+        el("span",{class:"pkt","aria-hidden":"true"},min?"✓":null),
+        el("div",{class:"et-tekst"},
+          el("div",{class:"et-data"},fData(data(z.data))),
+          el("div",{class:"et-nazwa"},z.nazwa),
+          z.uwagi?el("div",{class:"et-uwagi"},z.uwagi):null,
+          el("div",{class:"et-dni"},min?el("span",{class:"sr"},"minione"):opisDni(n))));
+    })));
 }
 function tytulZadania(opis){
   let t=opis.replace(/`|\*\*/g,"").split(/[:;(—]|\. /)[0].trim();
@@ -1088,6 +1165,7 @@ function renderProjekty(P){
     const glowa=el("div",{class:"glowa"},kropka(p.kolor),el("h3",{},p.nazwa,znaczekTrybu(p.tryb)),
       p.opis?el("span",{class:"opis"},bogaty(p.opis)):null,chipy);
     const cialo=el("div",{class:"cialo"});
+    const etapy=osEtapow(p);if(etapy)cialo.append(etapy);
     if(pd){
       const zrob=pd.kryteria.filter(k=>k.zrobione).length;
       const miernik=el("div",{class:"miernik",role:"img","aria-label":zrob+" z "+pd.kryteria.length+" kryteriów"},pd.kryteria.map(k=>el("i",{class:k.zrobione?"z":null})));
@@ -1221,8 +1299,10 @@ function render(P){
   renderCzeka(P);renderPracownicy(P);renderPrzeglad(P);renderProjekty(P);renderSkok(P);
   przywrocOtwarcia();zastosujWidok();gradientPaska();
 }
+let DZIEN=kluczDnia(new Date());
 function odswiezCzasy(){
   if(!ostatnieP.length)return;
+  if(kluczDnia(new Date())!==DZIEN){DZIEN=kluczDnia(new Date());render(ostatnieP);return;}
   naglowek(ostatnieP);
   const o=$("okno");if(o)o.replaceChildren(budujOkno(ostatnieP));
   document.querySelectorAll(".temu").forEach(e=>{e.textContent=temu(data(e.getAttribute("data-czas")));});
