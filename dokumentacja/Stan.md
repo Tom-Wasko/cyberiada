@@ -12,8 +12,8 @@ Tryb: komp od 17:25
 | 07/eksperyment | wyko | scalony; próba Haiku: testy OK, ocena 5, 15k ważonych | — |
 | 07/zasady | Archi | zrobiony (skille podlinkowane) | `main` |
 | 07/testy | — | odłożony (Z10) | — |
-| 07/kalendarz | wyko | w toku (Z12, Z13) | `worktree-podroz-07-kalendarz` |
-| 07/domkniecie | Archi | w toku | `main` |
+| 07/kalendarz | wyko | scalony | — |
+| 07/domkniecie | Archi | zrobiony | `main` |
 
 ## Czeka na szefa
 

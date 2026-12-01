@@ -48,16 +48,16 @@ Linia w `Stan.md`: `Tryb: sen od 23:10` albo `Tryb: szkoła do 16:00 (jestem)` (
 - [x] nowy czat Archiego sam pyta o podróż
 - [x] `tryb.py`: linia 5 h, rama szkoły, hamulec tygodnia
 - [x] `wyko.py --tryb` ustawia model i effort
-- [ ] po scaleniu Archi sam bierze następne zadanie
+- [x] po scaleniu Archi sam bierze następne zadanie
 - [x] stare tryby w archiwum
 - [x] tryb widać w dzienniku
 - [x] narzędzie eksperymentów gotowe
 - [ ] testy Z10 zrobione do 29.11 16:00 (odłożone z Z10)
 - [ ] tryby poprawione z wyników (odłożone z Z10)
-- [ ] kalendarz w dzienniku: strona główna i projekt
-- [ ] szablon `Kalendarz.md` w nowych projektach
-- [ ] commity i koszty lukrum/zwzt bez podwójnego liczenia
-- [ ] zwzt bez „przed systemem pracy”
+- [x] kalendarz w dzienniku: strona główna i projekt
+- [x] szablon `Kalendarz.md` w nowych projektach
+- [x] commity i koszty lukrum/zwzt bez podwójnego liczenia
+- [x] zwzt bez „przed systemem pracy”
 
 ## Wątki
 | Wątek | Kto | Plik | Stan |
@@ -66,8 +66,8 @@ Linia w `Stan.md`: `Tryb: sen od 23:10` albo `Tryb: szkoła do 16:00 (jestem)` (
 | eksperyment | wyko | `watek-eksperyment.md` | scalony |
 | zasady | Archi | — | zrobiony |
 | testy | Archi + narzędzie | — | odłożony (Z10, szef 01.12) |
-| kalendarz | wyko | `watek-kalendarz.md` | w toku (Z12, Z13) |
-| domkniecie | Archi | — | w toku |
+| kalendarz | wyko | `watek-kalendarz.md` | scalony |
+| domkniecie | Archi | — | zrobiony |
 
 ## Podsumowanie
 <!-- Na końcu: co zrobione, co odłożone (→ Zadania.md), koszt (narzedzia/zuzycie.py). -->
