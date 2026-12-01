@@ -1,19 +1,10 @@
 # Stan
 <!-- Jedyne „teraz” projektu. Pisze Archi; Pomocnik tylko w sekcji „Od Pomocnika”. -->
-Archi żył: 2026-12-01 17:32
+Archi żył: 2026-12-01 17:45
 Tryb: komp od 17:25
 
 ## Podróż
-07-tryby (start 2026-11-26, nadzorowany, `main`), plan: `dokumentacja/podroze/07-tryby/plan.md`.
-
-| Wątek | Kto | Stan | Gałąź |
-|---|---|---|---|
-| 07/tryby | wyko | scalony na `main`, zainstalowany | — |
-| 07/eksperyment | wyko | scalony; próba Haiku: testy OK, ocena 5, 15k ważonych | — |
-| 07/zasady | Archi | zrobiony (skille podlinkowane) | `main` |
-| 07/testy | — | odłożony (Z10) | — |
-| 07/kalendarz | wyko | scalony | — |
-| 07/domkniecie | Archi | zrobiony | `main` |
+Brak podróży w toku. Ostatnia: 07-tryby (zamknięta 2026-12-01), plan: `dokumentacja/podroze/07-tryby/plan.md`.
 
 ## Czeka na szefa
 

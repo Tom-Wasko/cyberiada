@@ -70,4 +70,11 @@ Linia w `Stan.md`: `Tryb: sen od 23:10` albo `Tryb: szkoła do 16:00 (jestem)` (
 | domkniecie | Archi | — | zrobiony |
 
 ## Podsumowanie
-<!-- Na końcu: co zrobione, co odłożone (→ Zadania.md), koszt (narzedzia/zuzycie.py). -->
+Zamknięta 2026-12-01 (szef).
+- **Zrobione:**
+  - Z11: tryby `/komp`, `/sen`, `/szkola` + `/hej`; start czatu sam pyta o podróż; Archi zawsze na Opusie; ciągłość po scaleniu; stare tryby w archiwum.
+  - Z12: kalendarz kamieni milowych (`Kalendarz.md`, najbliższe terminy i oś etapów w dzienniku).
+  - Z13: projekt w folderze innego projektu (zwzt w lukrum) bez podwójnego liczenia; zwzt bez „przed”.
+- **Odłożone:** Z10, testy tokenów (szef 01.12, „na kiedyś”); narzędzie `narzedzia/eksperyment/` jest gotowe.
+- **Koszt** (`zuzycie.py --od 2026-11-26`): 9,24 mln tokenów ważonych (Archi 6,48 mln, wyko 2,76 mln, agenci 3 tys.).
+- **Do zrobienia poza cyberiadą:** kalendarz zwzt (8 kamieni) czeka w `_robocze/kalendarz/zwzt-Kalendarz.md` na archi-zwzt.
