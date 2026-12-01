@@ -9,7 +9,8 @@ Skill `podroz` z argumentem `$ARGUMENTS` (wywołuje go Archi, szef wybiera w oki
 
 ## Start (`podroz` albo `podroz <temat>`)
 1. `dokumentacja/Stan.md`: jeśli podróż jest w toku, powiedz to i zaproponuj okienkiem dalszą pracę albo zamknięcie.
-2. Temat: z argumentu albo od szefa. Bez tematu zaproponuj 2–4 tematy z `Zadania.md` (okienko, rekomendacja).
+2. Przejrzyj `dokumentacja/Kalendarz.md` (najbliższe terminy wpływają na wybór tematu i kolejność wątków).
+   Temat: z argumentu albo od szefa. Bez tematu zaproponuj 2–4 tematy z `Zadania.md` (okienko, rekomendacja).
 3. **Tryb komp:** wejdź w plan mode (EnterPlanMode). Doprecyzuj cel pytaniami (okienko, po 4), ustal sprawdzalne
    kryteria sukcesu i wątki: kto (Archi sam: do ok. 20 poleceń; wyko: obszerny), pliki rozłączne między wątkami.
    Plan do zatwierdzenia przez ExitPlanMode; zatwierdzenie = zgoda szefa na cel i kryteria. Dalej auto mode.

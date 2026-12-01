@@ -48,7 +48,7 @@ Zwykłe polecenia Claude Code przydatne codziennie: `/compact <co zachować>`, `
   hamulec tygodniowy) i szkoła (rama do godziny, `/hej` przełącza jestem / znikam). W śnie i szkole scalanie idzie do
   gałęzi `podroz-NN`, nic nieodwracalnego. Opis: `role/tryby.md`, dawne tempa: `dokumentacja/wiedza/archiwum-tempa.md`.
 - **Numery** (te same w każdym projekcie): zadanie `Z7`, podróż `01`, wątek `01/generator`.
-- **Stan** zawsze w plikach projektu: `dokumentacja/Stan.md` (teraz), `Zadania.md`, `Decyzje.md`,
+- **Stan** zawsze w plikach projektu: `dokumentacja/Stan.md` (teraz), `Zadania.md`, `Decyzje.md`, `Kalendarz.md` (kamienie milowe),
   `podroze/NN-temat/` (plan i wątki).
 
 ## Mapa repozytorium

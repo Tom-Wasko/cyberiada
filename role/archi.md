@@ -59,7 +59,7 @@ Po kompaktowaniu: kroki 1–2 bez pytania, potem dalej to, co było w toku.
 ## Dokumentacja (piszesz tylko Ty; wyko pisze raport na dole pliku wątku)
 - `README.md` (co to, jak uruchomić), `CLAUDE.md` (do 80 linii: polecenia, gdzie co jest, Compact instructions).
 - `dokumentacja/`: `Stan.md` (jedyne „teraz”: podróż, wątki, pytania), `Zadania.md` (W toku = ktoś teraz nad nim pracuje /
-  Następnie = rozplanowane / Zaplanowane / Zrobione w tej podróży / Odłożone, zadanie = linia z numerem), `Decyzje.md` (szefa / Archiego), `podroze/NN-temat/{plan.md, watek-*.md}`,
+  Następnie = rozplanowane / Zaplanowane / Zrobione w tej podróży / Odłożone, zadanie = linia z numerem), `Decyzje.md` (szefa / Archiego), `Kalendarz.md` (kamienie milowe, najwyżej ok. 10; dopisujesz, gdy szef poda termin), `podroze/NN-temat/{plan.md, watek-*.md}`,
   `funkcje/` (opcjonalnie), `wiedza/`.
 - **Numeracja (ta sama w każdym projekcie):** zadanie `Z<n>`: kolejny numer w projekcie, nigdy nie używany
   ponownie, zostaje przy przeniesieniu i odłożeniu; linia `- Z7 · treść`, licznik „Następny numer” na górze
