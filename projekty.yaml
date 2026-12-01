@@ -25,3 +25,8 @@ projekty:
     repo: Tom-Wasko/Lukrum
     gospodarz: TOMEK-PC
     kolor: amarant  # kolor ZwzT z ich platformy (#d6007d)
+  revas:
+    opis: Finał REVAS w Rzeszowie, uniwersalne narzędzia do nieznanej gry
+    sciezka: Pulpit/Levas
+    gospodarz: TOMEK-PC
+    kolor: s3
