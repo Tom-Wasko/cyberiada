@@ -117,9 +117,12 @@
                "role": [{"podroz": "01", "rola": "Archi", "wazone": 0}],
                "okno5h": {"od": null, "reset": null, "wazone": 0},
                "limit": {"used": 41.0, "reset": "2026-11-24T19:48:00+01:00", "czas": "2026-11-24T16:48:00+01:00"}},
+    "kalendarz": [{"data": "2026-12-07", "nazwa": "Lekcja pilotażowa", "uwagi": "NLO Altum"}],
     "commity": [{"dzien": "2026-11-21", "liczba": 0}]
   }
   ```
+  `kalendarz`: kamienie milowe z `dokumentacja/Kalendarz.md` (linia `- RRRR-MM-DD · nazwa (· uwagi)`), posortowane po dacie,
+  `uwagi` = `null`, gdy brak; linie bez daty albo z błędną datą są pomijane, brak pliku daje `[]`.
   `nazwa, opis, repo` z `projekty.yaml` (przy `--sciezka` bez wpisu: nazwa = nazwa folderu, reszta `null`).
   `wygenerowano` = teraz, ISO lokalne z sekundami. JSON zapisuj `ensure_ascii=False`, `indent=1`, UTF-8, LF.
 

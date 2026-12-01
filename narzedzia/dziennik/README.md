@@ -29,8 +29,29 @@ Szef odpowiada w czacie Archiego, np. `cyberiada P1: A`. Format:
 - Zwykła sprawa bez opcji (bez przycisku).
 ```
 
+## Kalendarz (kamienie milowe)
+Ręcznie, w `dokumentacja/Kalendarz.md` projektu (najwyżej ok. 10 linii; pisze Archi):
+```
+# Kalendarz
+- 2026-12-07 · Lekcja pilotażowa z nauczycielem WOS · NLO Altum
+```
+Linia: `- RRRR-MM-DD · nazwa` i opcjonalnie `· uwagi`; kolejność dowolna (generator sortuje po dacie), linie bez
+daty albo z błędną datą są pomijane. Strona pokazuje „Najbliższe terminy” (5 najbliższych ze wszystkich projektów,
+pod kafelkami w Przeglądzie) i w projekcie oś etapów (minione z ✓, najbliższy wyróżniony). Dni liczy po dacie
+lokalnej przeglądarki. Bez kamieni nie pojawia się nic.
+
+## Projekt w folderze innego projektu
+Gdy `sciezka` projektu leży w folderze innego (zwzt w lukrum, to samo repo), generator wykrywa to z `projekty.yaml`:
+rodzic nie liczy commitów dotykających podfolderu ani sesji z cwd w podfolderze (z jego worktree), dziecko liczy
+commity tylko ze swojego folderu. Commit zmieniający oba foldery liczy się dziecku, scalenia (bez zmian w plikach)
+zostają przy rodzicu, więc suma obu projektów równa się `git log --all`.
+
+## Pole `przed` w `projekty.yaml`
+`przed: false` = praca sprzed pierwszej podróży projektu wchodzi w koszty jako „poza podróżą”, nie „przed systemem
+pracy” (np. zwzt). Bez pola: jak dotąd („przed”; sama cyberiada go nie ma).
+
 ## Pliki
 - `hook_commit.py`: hook po commicie (zapis postępu).
-- `generuj.py`: składa JSON projektu (schemat: `dokumentacja/podroze/01-dziennik/watek-generator.md`).
+- `generuj.py`: składa JSON projektu (w tym `kalendarz`) (schemat: `dokumentacja/podroze/01-dziennik/watek-generator.md`).
 - `strona.html`: strona (baza `db`, kolekcja `projekty`; strona tylko czyta, zapisuje admin).
 - `testy/`: `python -X utf8 -m unittest discover -s narzedzia/dziennik/testy`.
