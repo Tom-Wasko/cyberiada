@@ -1,6 +1,6 @@
 # Stan
 <!-- Jedyne „teraz” projektu. Pisze Archi; Pomocnik tylko w sekcji „Od Pomocnika”. -->
-Archi żył: 2026-11-26 17:21
+Archi żył: 2026-12-01 17:32
 Tryb: komp od 17:25
 
 ## Podróż
