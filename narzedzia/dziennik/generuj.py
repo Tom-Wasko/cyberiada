@@ -455,7 +455,10 @@ def ostatnie_dni(teraz: datetime) -> list[str]:
 
 
 def koszty(projekt: Path, nazwa: str, historia: list[dict], teraz: datetime, katalog: Path | None,
-           wsz: list | None = None, pomin: Sequence[Path] = (), przed: bool = True) -> dict:
+           wsz: list | None = None, pomin: Sequence[Path] = (), przed: bool = True,
+           od_dnia: str | None = None) -> dict:
+    """`od_dnia` (pole `od` z projekty.yaml): wcześniejsze sesje w folderze nie należą do projektu,
+    a praca od tego dnia do startu pierwszej podróży liczy się do pierwszej podróży."""
     wsz = wszystkie_wpisy(katalog) if wsz is None else wsz
     dni = ostatnie_dni(teraz)
     po_dniach = {d: {"dzien": d, "wazone": 0.0, **{k: 0 for k in POLA}} for d in dni}
@@ -472,9 +475,12 @@ def koszty(projekt: Path, nazwa: str, historia: list[dict], teraz: datetime, kat
     # przed pierwszą podróżą: praca sprzed cyberiady (cyberiada i projekty z `przed: false` nie mają „przed”:
     # ich wcześniejsza praca liczy się jako „poza” podróżą)
     pierwszy = None if nazwa == "cyberiada" or not przed else min((od for _, od, _ in zakresy), default=None)
+    pierwsza = min(zakresy, key=lambda z: z[1])[0] if od_dnia and zakresy else None
     for w in wpisy_projektu(wsz, projekt, pomin):
         chwila = lokalny(w["czas"])
         dzien = chwila.date().isoformat()
+        if od_dnia and dzien < od_dnia:
+            continue
         v = wazone(w)
         if dzien in po_dniach:
             d = po_dniach[dzien]
@@ -483,7 +489,7 @@ def koszty(projekt: Path, nazwa: str, historia: list[dict], teraz: datetime, kat
                 d[k] += w[k]
         m = re.match(rf"wyko-{re.escape(nazwa)}-(\d+)-", w["sesja"])
         podroz = m.group(1) if m else next((n for n, od, do in reversed(zakresy) if od <= chwila <= do),
-                                                "przed" if pierwszy and chwila < pierwszy else "poza")
+                                                pierwsza or ("przed" if pierwszy and chwila < pierwszy else "poza"))
         role[(podroz, rola(w["sesja"], w["agent"], w.get("model") or ""))] += v
     for d in po_dniach.values():
         d["wazone"] = round(d["wazone"])
@@ -581,7 +587,7 @@ def kolor_projektu(nazwa: str, kolor: str | None = None) -> str:
 def zbuduj(projekt: Path, nazwa: str, opis: str | None = None, repo: str | None = None,
            teraz: datetime | None = None, katalog_sesji: Path | None = None,
            plik_limitu: Path | None = None, kolor: str | None = None,
-           zagniezdzone: Sequence[Path] = (), przed: bool = True) -> dict:
+           zagniezdzone: Sequence[Path] = (), przed: bool = True, od_dnia: str | None = None) -> dict:
     """`zagniezdzone`: foldery innych projektów leżące w tym projekcie (ich commity i sesji nie liczymy tutaj);
     `przed`: czy wcześniejszą pracę nazwać „przed” (false: liczy się jako „poza” podróżą)."""
     teraz = (teraz or datetime.now()).astimezone()
@@ -608,7 +614,7 @@ def zbuduj(projekt: Path, nazwa: str, opis: str | None = None, repo: str | None 
             "podroz": zbuduj_podroz(stan, projekt, plan_biezacy, {x["nazwa"] for x in logi}, nazwa), "czeka": stan["czeka"],
             "decyzje": czytaj_decyzje(projekt), "zadania": czytaj_zadania(projekt),
             "historia": historia, "ostatnia_podroz": ostatnia_podroz(historia, (stan["podroz"] or (None,))[0]),
-            "koszty": {**koszty(projekt, nazwa, historia, teraz, katalog_sesji, wsz, zagniezdzone, przed),
+            "koszty": {**koszty(projekt, nazwa, historia, teraz, katalog_sesji, wsz, zagniezdzone, przed, od_dnia),
                        "limit": limit5h(plik_limitu) if plik_limitu or katalog_sesji is None else None},
             "kalendarz": czytaj_kalendarz(projekt),
             "commity": commity(projekt, teraz, zagniezdzone), "aktywnosc": logi}
@@ -632,7 +638,8 @@ def main() -> int:
         nazwa = next((n for n, s in znane.items() if s.resolve() == sciezka), sciezka.name)
     meta = (rejestr().get("projekty") or {}).get(nazwa) or {}
     dane = zbuduj(sciezka, nazwa, meta.get("opis"), meta.get("repo"), kolor=meta.get("kolor"),
-                  zagniezdzone=podprojekty(sciezka, znane), przed=meta.get("przed") is not False)
+                  zagniezdzone=podprojekty(sciezka, znane), przed=meta.get("przed") is not False,
+                  od_dnia=str(meta["od"]) if meta.get("od") else None)
     wyjscie = a.wyjscie or CYBERIADA / "_robocze" / "dziennik" / f"{nazwa}.json"
     wyjscie.parent.mkdir(parents=True, exist_ok=True)
     with open(wyjscie, "w", encoding="utf-8", newline="\n") as f:

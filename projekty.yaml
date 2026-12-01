@@ -1,6 +1,7 @@
 # Rejestr projektów cyberiady (czyta: archi.py, instalator, dziennik).
 # kolor: s1..s8 (paleta dziennika) albo szmaragd, kosmos, stały dla projektu; bez pola: z nazwy.
 # sciezka: względem katalogu bazowego komputera; gospodarz: komputer, na którym żyje Archi projektu.
+# od: RRRR-MM-DD = start projektu: wcześniejsze sesje w folderze się nie liczą, praca do pierwszej podróży idzie do niej.
 # przed: false = wcześniejsza praca (sprzed pierwszej podróży) liczy się w dzienniku jako „poza podróżą”, nie „przed systemem pracy”.
 # Projekt w folderze innego projektu (zwzt w lukrum): rodzic go nie liczy drugi raz (commity i sesje), wykrywane po sciezka.
 dziennik: https://claude.ai/artifact/5c5LeHX3ohn5qRanw6XyoT
@@ -33,3 +34,4 @@ projekty:
     sciezka: Pulpit/Levas
     gospodarz: TOMEK-PC
     kolor: s1  # niebieski (decyzja szefa 2026-12-01)
+    od: 2026-12-01  # koszty od podróży 01 (wcześniej w folderze: gra Levas)
