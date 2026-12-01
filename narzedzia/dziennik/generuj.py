@@ -9,6 +9,7 @@ Skąd dane (każdy plik może nie istnieć: wtedy puste pola):
   dokumentacja/Zadania.md    zadania (w toku, następnie, zaplanowane, zrobione w tej podróży, odłożone)
   dokumentacja/Decyzje.md    decyzje szefa i Archiego
   dokumentacja/podroze/NN-temat/plan.md   podróże: kryteria, wątki, historia
+  dokumentacja/Kalendarz.md  kamienie milowe (linia `- RRRR-MM-DD · nazwa (· uwagi)`)
   ~/.claude/projects         zużycie tokenów (przez zuzycie.py): dni, role, okno 5 h
   git                        start i scalenie wątków, commity z 30 dni
 Schemat wyniku opisuje brief wątku (dokumentacja/podroze/01-dziennik/watek-generator.md).
@@ -23,7 +24,7 @@ import subprocess
 import sys
 import zlib
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -222,6 +223,24 @@ def katalogi_podrozy(projekt: Path) -> list[tuple[str, str, Path]]:
     return sorted(wynik, key=lambda x: (int(x[0]), x[1]))
 
 
+def czytaj_kalendarz(projekt: Path) -> list[dict]:
+    """Kamienie milowe z `dokumentacja/Kalendarz.md`: [{data, nazwa, uwagi}] posortowane po dacie.
+    Linia `- RRRR-MM-DD · nazwa (· uwagi)`; bez daty albo z błędną datą jest pomijana; brak pliku → []."""
+    wynik = []
+    for w in czytaj(projekt / "dokumentacja" / "Kalendarz.md").split("\n"):
+        m = re.match(r"\s*-\s+(\d{4}-\d{2}-\d{2})\s*·\s*(.*\S)\s*$", w)
+        if not m:
+            continue
+        try:
+            datetime.strptime(m.group(1), "%Y-%m-%d")
+        except ValueError:
+            continue
+        nazwa, *uwagi = [x.strip() for x in m.group(2).split("·")]
+        if nazwa:
+            wynik.append({"data": m.group(1), "nazwa": nazwa, "uwagi": " · ".join(x for x in uwagi if x) or None})
+    return sorted(wynik, key=lambda k: k["data"])  # sortowanie stabilne: ten sam dzień zostaje w kolejności pliku
+
+
 # ---------- git ----------
 
 def git(projekt: Path, *argumenty: str) -> list[str] | None:
@@ -371,12 +390,28 @@ def wszystkie_wpisy(katalog: Path | None) -> list[tuple[str, dict]]:
     return wynik
 
 
-def wpisy_projektu(wsz: list[tuple[str, dict]], projekt: Path | None) -> Iterator[dict]:
-    """Wpisy z `wszystkie_wpisy` dla projektu (po cwd, razem z worktree); bez projektu: wszystkie."""
-    prefiks = str(projekt.resolve()).lower().replace("/", "\\").rstrip("\\") if projekt else None
+def _prefiks(sciezka: Path | str) -> str:
+    return str(sciezka).lower().replace("/", "\\").rstrip("\\")
+
+
+def _pod(cwd: str, prefiks: str) -> bool:
+    return cwd == prefiks or cwd.startswith(prefiks + "\\")
+
+
+def podprojekty(projekt: Path, wszystkie: dict[str, Path]) -> list[Path]:
+    """Projekty z rejestru leżące w folderze projektu (np. zwzt w lukrum): rodzic ich nie liczy drugi raz."""
+    p = projekt.resolve()
+    return [s for s in wszystkie.values() if p in s.resolve().parents]
+
+
+def wpisy_projektu(wsz: list[tuple[str, dict]], projekt: Path | None, pomin: Sequence[Path] = ()) -> Iterator[dict]:
+    """Wpisy z `wszystkie_wpisy` dla projektu (po cwd, razem z worktree); bez projektu: wszystkie.
+    `pomin`: foldery projektów zagnieżdżonych (z ich worktree), których sesje należą do nich, nie do rodzica."""
+    prefiks = _prefiks(projekt.resolve()) if projekt else None
+    wyjatki = [_prefiks(x.resolve()) for x in pomin]
     for cwd, w in wsz:
-        c = cwd.lower().replace("/", "\\").rstrip("\\")
-        if not prefiks or c == prefiks or c.startswith(prefiks + "\\"):
+        c = _prefiks(cwd)
+        if (not prefiks or _pod(c, prefiks)) and not any(_pod(c, x) for x in wyjatki):
             yield w
 
 
@@ -384,13 +419,14 @@ PRZERWA = timedelta(minutes=30)
 DNI_AKTYWNOSCI = 7
 
 
-def aktywnosc(projekt: Path, nazwa: str, teraz: datetime, katalog: Path | None, wsz: list | None = None) -> list[dict]:
+def aktywnosc(projekt: Path, nazwa: str, teraz: datetime, katalog: Path | None, wsz: list | None = None,
+              pomin: Sequence[Path] = ()) -> list[dict]:
     """Odcinki pracy sesji z ostatnich 7 dni. Nowy odcinek zaczyna się po przerwie dłuższej niż 30 minut;
     wpisy agentów liczą się do sesji, która ich wywołała. Archi pierwszy, potem wg pierwszego startu."""
     granica = teraz - timedelta(days=DNI_AKTYWNOSCI)
     czasy: dict[str, list[datetime]] = defaultdict(list)
     wsz = wszystkie_wpisy(katalog) if wsz is None else wsz
-    for w in wpisy_projektu(wsz, projekt):
+    for w in wpisy_projektu(wsz, projekt, pomin):
         t = lokalny(w["czas"])
         if granica <= t <= teraz:
             czasy[w["sesja"]].append(t)
@@ -419,7 +455,7 @@ def ostatnie_dni(teraz: datetime) -> list[str]:
 
 
 def koszty(projekt: Path, nazwa: str, historia: list[dict], teraz: datetime, katalog: Path | None,
-           wsz: list | None = None) -> dict:
+           wsz: list | None = None, pomin: Sequence[Path] = (), przed: bool = True) -> dict:
     wsz = wszystkie_wpisy(katalog) if wsz is None else wsz
     dni = ostatnie_dni(teraz)
     po_dniach = {d: {"dzien": d, "wazone": 0.0, **{k: 0 for k in POLA}} for d in dni}
@@ -433,9 +469,10 @@ def koszty(projekt: Path, nazwa: str, historia: list[dict], teraz: datetime, kat
                 granica(h.get("do"), h["koniec"], True) or teraz)
                for h in historia if h.get("od") or h["start"]]
     role: dict[tuple[str, str], float] = defaultdict(float)
-    # przed pierwszą podróżą: praca sprzed cyberiady (sama cyberiada nie ma „przed”)
-    pierwszy = None if nazwa == "cyberiada" else min((od for _, od, _ in zakresy), default=None)
-    for w in wpisy_projektu(wsz, projekt):
+    # przed pierwszą podróżą: praca sprzed cyberiady (cyberiada i projekty z `przed: false` nie mają „przed”:
+    # ich wcześniejsza praca liczy się jako „poza” podróżą)
+    pierwszy = None if nazwa == "cyberiada" or not przed else min((od for _, od, _ in zakresy), default=None)
+    for w in wpisy_projektu(wsz, projekt, pomin):
         chwila = lokalny(w["czas"])
         dzien = chwila.date().isoformat()
         v = wazone(w)
@@ -479,13 +516,26 @@ def okno5h(teraz: datetime, katalog: Path | None, wsz: list | None = None) -> di
             "wazone": round(suma)}
 
 
-def commity(projekt: Path, teraz: datetime) -> list[dict]:
-    w = git(projekt, "log", "--all", "--format=%cI")
+def commity(projekt: Path, teraz: datetime, pomin: Sequence[Path] = ()) -> list[dict]:
+    """Commity z 30 dni (`git log --all`). Projekt w podfolderze repo (np. zwzt w lukrum) liczy tylko commity
+    z swojego folderu (`-- .`). Rodzic nie liczy commitów dotykających folderów projektów zagnieżdżonych (`pomin`):
+    commit w zwzt (także taki, który zmienia też resztę repo) liczy się tylko zwzt, więc suma rodzica i dzieci
+    równa się `git log --all`. Scalenia (bez zmian w plikach) zostają przy rodzicu, a projekt będący korzeniem
+    repo liczy wszystko jak dotąd."""
+    rodzic = projekt.resolve()
+    wzgledne = [x.resolve().relative_to(rodzic).as_posix() for x in pomin if rodzic in x.resolve().parents]
+    w_podfolderze = bool(git(projekt, "rev-parse", "--show-prefix"))
+    w = git(projekt, "log", "--all", "--format=%H %cI", *(["--", "."] if w_podfolderze else []))
     if w is None:
         return []
+    cudze = set()
+    if wzgledne:
+        cudze = {h.strip() for h in git(projekt, "log", "--all", "--format=%H", "--", *wzgledne) or []}
     licznik: dict[str, int] = defaultdict(int)
-    for iso in w:
-        licznik[lokalny(iso).date().isoformat()] += 1
+    for wiersz in w:
+        hasz, iso = wiersz.split()
+        if hasz not in cudze:
+            licznik[lokalny(iso).date().isoformat()] += 1
     return [{"dzien": d, "liczba": licznik.get(d, 0)} for d in ostatnie_dni(teraz)]
 
 
@@ -530,12 +580,15 @@ def kolor_projektu(nazwa: str, kolor: str | None = None) -> str:
 
 def zbuduj(projekt: Path, nazwa: str, opis: str | None = None, repo: str | None = None,
            teraz: datetime | None = None, katalog_sesji: Path | None = None,
-           plik_limitu: Path | None = None, kolor: str | None = None) -> dict:
+           plik_limitu: Path | None = None, kolor: str | None = None,
+           zagniezdzone: Sequence[Path] = (), przed: bool = True) -> dict:
+    """`zagniezdzone`: foldery innych projektów leżące w tym projekcie (ich commity i sesji nie liczymy tutaj);
+    `przed`: czy wcześniejszą pracę nazwać „przed” (false: liczy się jako „poza” podróżą)."""
     teraz = (teraz or datetime.now()).astimezone()
     stan = czytaj_stan(projekt)
     plan_biezacy = None
     wsz = wszystkie_wpisy(katalog_sesji)  # logi czytane raz dla aktywności, kosztów i okna 5 h
-    logi = aktywnosc(projekt, nazwa, teraz, katalog_sesji, wsz)
+    logi = aktywnosc(projekt, nazwa, teraz, katalog_sesji, wsz, zagniezdzone)
     if stan["podroz"]:
         plan_biezacy = czytaj_plan(projekt / "dokumentacja" / "podroze" / "-".join(stan["podroz"]))
     historia = []
@@ -555,9 +608,10 @@ def zbuduj(projekt: Path, nazwa: str, opis: str | None = None, repo: str | None 
             "podroz": zbuduj_podroz(stan, projekt, plan_biezacy, {x["nazwa"] for x in logi}, nazwa), "czeka": stan["czeka"],
             "decyzje": czytaj_decyzje(projekt), "zadania": czytaj_zadania(projekt),
             "historia": historia, "ostatnia_podroz": ostatnia_podroz(historia, (stan["podroz"] or (None,))[0]),
-            "koszty": {**koszty(projekt, nazwa, historia, teraz, katalog_sesji, wsz),
+            "koszty": {**koszty(projekt, nazwa, historia, teraz, katalog_sesji, wsz, zagniezdzone, przed),
                        "limit": limit5h(plik_limitu) if plik_limitu or katalog_sesji is None else None},
-            "commity": commity(projekt, teraz), "aktywnosc": logi}
+            "kalendarz": czytaj_kalendarz(projekt),
+            "commity": commity(projekt, teraz, zagniezdzone), "aktywnosc": logi}
 
 
 def main() -> int:
@@ -577,7 +631,8 @@ def main() -> int:
         sciezka = a.sciezka.resolve()
         nazwa = next((n for n, s in znane.items() if s.resolve() == sciezka), sciezka.name)
     meta = (rejestr().get("projekty") or {}).get(nazwa) or {}
-    dane = zbuduj(sciezka, nazwa, meta.get("opis"), meta.get("repo"), kolor=meta.get("kolor"))
+    dane = zbuduj(sciezka, nazwa, meta.get("opis"), meta.get("repo"), kolor=meta.get("kolor"),
+                  zagniezdzone=podprojekty(sciezka, znane), przed=meta.get("przed") is not False)
     wyjscie = a.wyjscie or CYBERIADA / "_robocze" / "dziennik" / f"{nazwa}.json"
     wyjscie.parent.mkdir(parents=True, exist_ok=True)
     with open(wyjscie, "w", encoding="utf-8", newline="\n") as f:

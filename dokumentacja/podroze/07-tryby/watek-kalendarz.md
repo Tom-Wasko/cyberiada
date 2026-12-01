@@ -56,3 +56,33 @@
 
 ## Raport
 <!-- Pisze wyko na końcu. -->
+
+**Stan: gotowe (Z12 i Z13).** Gałąź `worktree-podroz-07-kalendarz`, 3 commity (generator + testy + `projekty.yaml`; strona; dokumentacja + raport).
+
+### Co zrobiono
+- **`generuj.py`:** `czytaj_kalendarz(projekt)` (linia `- RRRR-MM-DD · nazwa (· uwagi)`, zła data lub brak daty pomijane, sortowanie po dacie, brak pliku → `[]`), klucz `kalendarz` w `zbuduj()`. Schemat dopisany w `watek-generator.md`.
+- **Z13:** `podprojekty(projekt, rejestr)` wykrywa foldery projektów leżące w projekcie (po ścieżkach z `projekty.yaml`), `main()` przekazuje je do `zbuduj(zagniezdzone=…)`, a to do `commity`, `koszty`, `aktywnosc` i `wpisy_projektu(pomin=…)`. Sesje z cwd dziecka (i jego worktree) nie trafiają do rodzica.
+- **`przed: false`:** `zbuduj(przed=…)` → `koszty()`: zamiast „przed” jest „poza”. Pole dla zwzt dodane w `projekty.yaml` i opisane w komentarzu na górze.
+- **`strona.html`** (CRLF zachowane, tokeny kolorów i tryb ciemny bez zmian): sekcja „Najbliższe terminy” (5 najbliższych, pasek i kropka w kolorze projektu, nazwa projektu, nazwa kamienia, uwagi, data i „dziś”/„jutro”/„za N dni”; kliknięcie otwiera projekt; bez kamieni sekcji nie ma) oraz blok „Kalendarz” w projekcie (oś: minione szare z ✓, najbliższy wyróżniony wypełnioną kropką z obwódką, przyszłe z „za N dni”; od 720 px pozioma, na telefonie pionowa, bez poziomego przewijania strony). Dni liczone po lokalnej północy przeglądarki; po zmianie dnia strona sama się odświeża.
+- **Miejsce sekcji terminów:** w Przeglądzie, zaraz pod kafelkami stanu, nad wykresami. „Czeka na Ciebie” zostaje pierwsze (wymaga decyzji szefa), terminy są drugą rzeczą, którą szef zobaczy, a ciężkie wykresy zaczynają się dopiero niżej.
+- **README:** `narzedzia/dziennik/README.md` (kalendarz, projekty zagnieżdżone, `przed`).
+
+### Odstępstwo od briefu (celowe)
+Brief proponował `git log -- . ":(exclude)zwzt"` dla rodzica. Na prawdziwych danych sprawdziłem, że samo ograniczenie ścieżką gubi scalenia (commity merge bez zmian w plikach), a commit dotykający obu folderów liczy się dwa razy, więc suma nie równała się `git log --all` (30.11: 66 zamiast 67, 01.12: 15 zamiast 14). Dlatego rodzic liczy `git log --all` minus hasze commitów dotykających podfolderu (`git log --all -- <podfolder>`), a dziecko `-- .` w swoim folderze. Commit zmieniający oba foldery liczy się dziecku; scalenia zostają przy rodzicu. Projekt będący korzeniem repo (cyberiada) liczy dokładnie jak dotąd (bez `-- .`, ze scaleniami). Opisane w README dziennika; do wglądu Archiego.
+
+### Dowody
+- `python -X utf8 -m unittest discover -s narzedzia/dziennik/testy` → `Ran 120 tests in 14.270s` / `OK` (nowy plik `testy/test_kalendarz.py`, 11 testów: parser z dobrymi i złymi liniami i brakiem pliku; zagnieżdżone projekty na prawdziwym tymczasowym repo git ze scaleniem i wspólnym commitem; sesje dziecka i jego worktree nie trafiają do rodzica; `przed: false`. W `test_generuj.py` dopisany klucz `kalendarz` w teście schematu).
+- Commity (`generuj.py --projekt lukrum` i `--projekt zwzt` vs `git log --all` w `C:/Users/PC/Pulpit/lukrum`):
+  - 2026-11-30: lukrum 52 + zwzt 15 = **67**, git **67**
+  - 2026-12-01: lukrum 4 + zwzt 10 = **14**, git **14**
+- `_robocze/dziennik/zwzt.json`: `koszty.role` tylko `01` i `poza` (`grep -c '"przed"'` → `0`); lukrum nadal ma `przed`.
+- Kalendarz na danych próbnych (kopia projektu próbnego w folderze tymczasowym, `Kalendarz.md`: kamienie sprzed 9 dni, dziś, za 6 dni, za 40 dni i zła linia): `czytaj_kalendarz` zwraca 4 wpisy posortowane (`2026-11-22 Start projektu`, `2026-12-01 Dzisiejszy kamień`, `2026-12-07 Lekcja pilotażowa` z uwagami `NLO Altum`, `2027-01-10 Konkurs`); zła linia pominięta.
+- Strona: `node --check` składni skryptu OK; test logiki z atrapą DOM (node): `norm` odrzuca złą datę i pusty tytuł, sekcja terminów daje 5 pozycji („dziś”, „jutro”, „za 2 dni”, „za 3 dni”, „za 6 dni”), projekt bez kamieni → `null` (nic nie rysuje), oś daje klasy `minal` / `najblizszy` / `przyszly`. Wyglądu w przeglądarce nie oglądałem (zrzutów nie robiłem, zgodnie z briefem): Archi obejrzy po publikacji.
+
+### Do wiedzy Archiego
+- Strony nie publikowałem. Plików `Kalendarz.md` w projektach jeszcze nie ma (szablon dopisuje Archi); do czasu wpisania kamieni strona nic nie pokaże.
+- JSON-y z moich prób leżały w `_robocze/dziennik/` mojego worktree (poza gitem); po scaleniu trzeba je wygenerować od nowa w głównym repo i zapisać do bazy strony.
+- Polecenie `rm -rf` w moim worktree zostało zablokowane, więc folder `_robocze/kalendarz/` (skrypty pomocnicze prób, poza gitem) zostaje do usunięcia razem z worktree.
+
+### Propozycje
+- Nie testowałem trzech poziomów zagnieżdżenia (rodzic pomija wszystkich potomków, więc powinno działać).

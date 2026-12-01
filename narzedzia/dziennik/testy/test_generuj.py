@@ -135,7 +135,7 @@ class TestDokumenty(Pomoc):
 
     def test_schemat_i_json(self):
         self.assertEqual(set(self.dane), {"nazwa", "opis", "repo", "kolor", "wygenerowano", "puls", "tryb", "podroz", "czeka",
-                                          "decyzje", "zadania", "historia", "ostatnia_podroz", "koszty", "commity", "aktywnosc"})
+                                          "decyzje", "zadania", "historia", "ostatnia_podroz", "koszty", "kalendarz", "commity", "aktywnosc"})
         self.assertEqual(set(self.dane["koszty"]), {"dni", "role", "okno5h", "limit"})
         json.dumps(self.dane, ensure_ascii=False)  # serializuje się bez błędu
         self.assertEqual((self.dane["nazwa"], self.dane["opis"], self.dane["repo"]),
