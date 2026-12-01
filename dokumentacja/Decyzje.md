@@ -58,6 +58,7 @@
 - 2026-11-26 · Nowy system poleceń (szef: „zapomnij o tych komendach co istnieją i wymyśl nowy system”; plan 07 zatwierdzony): `/komp` (nadzorowany), `/sen`, `/szkola 16:00`, w szkole `/hej` przełącza jestem / znikam (szef wybrał jedno polecenie przełączające). Bez `/podroz` i `/wznow`: nowy czat Archiego sam pyta o podróż. Na telefonie szef woli pytania w okienku. Sen: hamulec tygodniowy (noc nie zjada więcej, niż wypada z równego rozłożenia tygodnia). Testy Z10: cały pozostały limit tygodnia (ok. 37%, reset 30.11 16:00), do 29.11 16:00. Archi zawsze na Opusie (opusplan odpada).
 - 2026-11-26 · Testy Z10 startują jutro rano (27.11), nie dziś w nocy; najpierw rozgrzewka: 3 przebiegi po jednym, potem poprawiony szacunek i reszta po 3 naraz.
 - 2026-11-26 · Testy Z10 jako połączenie: mała powtórka (12 przebiegów Sonnet low/medium/high, ok. 15M) dla czystego porównania, reszta limitu na prawdziwe zadania lukrum w trybach sen/szkoła z różnym effortem.
+- 2026-12-01 · Testy Z10 odłożone „na kiedyś”; dokończyć Z11; zwzt „przed” liczyć jako „poza”; naprawić podwójne commity lukrum/zwzt; kalendarz kamieni milowych teraz: widok na głównej (najbliższe terminy) i w projekcie, kamienie wpisywane ręcznie, w zwzt „mądrze, nie za dużo”.
 
 ## Archiego
 - 2026-11-21 · `wiedza/` przeniesiona do `dokumentacja/wiedza/`, tak jak w szablonie projektu; reszta struktury
