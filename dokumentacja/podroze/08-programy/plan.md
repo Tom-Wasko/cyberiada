@@ -7,10 +7,10 @@ Program jako poziom nad projektami w dzienniku i start nowego projektu Trurl (pr
 
 ## Kryteria sukcesu (zatwierdzone przez szefa)
 - [ ] projekty pogrupowane w programy w dzienniku
-- [ ] Trurl w dzienniku w programie cyberiada
+- [x] Trurl w dzienniku w programie cyberiada
 - [x] repo Trurla na GitHubie, kierownik Trurla startuje
 - [ ] Archi nazywa się Klapek wszędzie
-- [ ] zapis dziennika po commicie działa
+- [x] zapis dziennika po commicie działa
 
 ## Wątki
 | Wątek | Kto | Plik | Stan |

@@ -7,8 +7,11 @@ projektu (`Stan.md`, `Zadania.md`, `Decyzje.md`, `podroze/`), logi sesji (`zuzyc
 1. Wygeneruj dane:
    `python -X utf8 C:/Users/PC/cyberiada/narzedzia/dziennik/generuj.py --projekt <nazwa>`
    (zapisuje `C:/Users/PC/cyberiada/_robocze/dziennik/<nazwa>.json`).
-2. Zapisz je do bazy strony narzędziem ArtifactData: `set`, url jak wyżej, collection `projekty`,
-   doc_id `<nazwa>`, file_path ten JSON. Dokument już istnieje, więc najpierw `get` i podaj `if_version`.
+2. Łatka: `python -X utf8 C:/Users/PC/cyberiada/narzedzia/dziennik/latka.py --projekt <nazwa>` wypisuje jedną
+   operację z samymi zmianami od ostatniego wysłania (`merge`; pierwszy raz albo z `--pelny`: `set` całości;
+   `{"brak_zmian": true}` = nic). Wyślij ją narzędziem `mcp__claude-artifacts__db_write` (slug = url strony),
+   z `ifVersion` z poprzedniego zapisu (gdy odmówi, odmowa podaje aktualną wersję). Narzędzie bazy nie czyta
+   plików z dysku, dlatego wysyłamy tylko zmiany. Baza scala słowniki w głąb, listy podmienia w całości.
 3. W `Stan.md` wpisz puls: `Archi żył: RRRR-MM-DD GG:MM`.
 
 Każdy Archi zapisuje tylko dokument swojego projektu. Strony nie publikuje się ponownie przy odświeżeniu.
@@ -16,7 +19,7 @@ Każdy Archi zapisuje tylko dokument swojego projektu. Strony nie publikuje się
 ## Na żywo (postęp)
 Sesje wyko i Archiego mają hook `hook_commit.py` (PostToolUse, przez `--settings`: `narzedzia/wyko/ustawienia.json`,
 `narzedzia/archi/ustawienia.json`). Po każdym `git commit` hook podaje sesji gotowy zapis: ArtifactData `set`,
-kolekcja `postep`, doc_id = nazwa sesji, pola `projekt, watek, rola, krok, commity, galaz, czas`. Archi dodatkowo
+dokument `postep/<nazwa sesji>`, pola `projekt, watek, rola, krok, commity, galaz, czas`. Archi dodatkowo
 generuje i zapisuje dokument projektu. Strona słucha obu kolekcji, więc zmiany widać bez odświeżania.
 
 ## Pytania do szefa
