@@ -496,7 +496,16 @@ def koszty(projekt: Path, nazwa: str, historia: list[dict], teraz: datetime, kat
     return {"dni": [po_dniach[d] for d in dni],
             "role": [{"podroz": p, "rola": r, "wazone": round(v)}
                      for (p, r), v in sorted(role.items(), key=lambda kv: (kv[0][0] in ("poza", "przed"), kv[0]))],
-            "okno5h": okno5h(teraz, katalog, wsz)}
+            "okno5h": okno_projektu(okno5h(teraz, katalog, wsz), wsz, projekt, pomin)}
+
+
+def okno_projektu(o: dict, wsz: list, projekt: Path, pomin: Sequence[Path] = ()) -> dict:
+    """Do okna 5 h (wspólnego dla wszystkich projektów) dopisuje `projekt`: ile w nim zjadł ten projekt."""
+    if not o.get("od"):
+        return o
+    od, do = lokalny(o["od"]), lokalny(o["reset"])
+    suma = sum(wazone(w) for w in wpisy_projektu(wsz, projekt, pomin) if od <= lokalny(w["czas"]) < do)
+    return {**o, "projekt": round(suma)}
 
 
 def okno5h(teraz: datetime, katalog: Path | None, wsz: list | None = None) -> dict:

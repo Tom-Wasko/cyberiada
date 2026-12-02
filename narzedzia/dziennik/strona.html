@@ -1007,6 +1007,12 @@ function budujOkno(P){
     const stare=li.czas&&teraz-li.czas.getTime()>15*6e4;
     prawa.append(el("div",{class:"pod",style:"margin-top:6px;color:var(--ink2)"},"Limit 5 h: zużyto "+Math.round(li.used)+"%"+(stare?" · dane sprzed "+Math.round((teraz-li.czas.getTime())/6e4)+" min":"")));
   }else prawa.append(el("div",{class:"pod",style:"margin-top:6px"},"Szacunek, limit nieznany"+(z?" · stan na "+fGodz.format(z.wygenerowano):"")));
+  if(o&&o.od&&!(o.reset&&o.reset.getTime()<=teraz)){  // kto co zjadł w tym oknie (pole `projekt` każdego projektu)
+    const ile=P.map(p=>({p,v:Number(p.koszty.okno5h&&p.koszty.okno5h.projekt)||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+    if(ile.length){const lista=el("div",{class:"pod",style:"margin-top:6px;display:flex;flex-wrap:wrap;gap:4px 12px"});
+      for(const x of ile)lista.append(el("span",{},kropka(x.p.kolor)," "+x.p.nazwa+": "+fKompakt.format(x.v)));
+      lewa.append(lista);}
+  }
   box.append(lewa,prawa);return box;
 }
 function kafel(et,wart,pod,kolor,panel){
