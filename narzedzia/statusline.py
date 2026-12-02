@@ -38,8 +38,26 @@ def zapisz(wynik: dict, plik: Path = PLIK_LIMITU) -> None:
     os.replace(tmp, plik)
 
 
+def tryb(katalog: str | None) -> str | None:
+    """Tekst po `Tryb:` z dokumentacja/Stan.md projektu (szuka w górę od katalogu sesji); brak → None."""
+    if not katalog:
+        return None
+    d = Path(katalog)
+    for k in (d, *d.parents):
+        stan = k / "dokumentacja" / "Stan.md"
+        if stan.is_file():
+            for l in stan.read_text(encoding="utf-8", errors="replace").splitlines()[:15]:
+                if l.strip().lstrip("-* ").startswith("Tryb:"):
+                    return l.split("Tryb:", 1)[1].strip(" *") or None
+            return None
+    return None
+
+
 def linia(dane: dict) -> str:
     czesci = [(dane.get("model") or {}).get("display_name") or "?"]
+    t = tryb((dane.get("workspace") or {}).get("current_dir") or dane.get("cwd"))
+    if t:
+        czesci.append(f"tryb {t}")
     ctx = (dane.get("context_window") or {}).get("used_percentage")
     if ctx is not None:
         czesci.append(f"kontekst {ctx:.0f}%")
