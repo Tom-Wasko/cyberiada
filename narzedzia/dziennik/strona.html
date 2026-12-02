@@ -300,6 +300,7 @@ details.starsze>summary{cursor:pointer;color:var(--ink2);font-size:13px;padding:
 .tryb{margin-left:6px;font-size:1.1em;line-height:1;white-space:nowrap}
 .tryb small{font-size:.7em;margin-left:3px;color:var(--muted,inherit)}
 .klocek .tryb{margin-left:0}
+.tryb.wylaczony{opacity:.55;filter:grayscale(1)}
 .klocek .nazwa{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 main section{scroll-margin-top:16px}
 @media (max-width:719px){main section{scroll-margin-top:76px}}
@@ -966,7 +967,13 @@ function planujWidziane(){
 document.addEventListener("visibilitychange",()=>{if(czekaOtwarta)planujWidziane();});
 function ostatnieDoc(P){return P.filter(p=>p.wygenerowano).sort((a,b)=>b.wygenerowano-a.wygenerowano)[0]||null;}
 const TRYBY={komp:{znaczek:"💻",opis:"komp"},sen:{znaczek:"🌙",opis:"sen"},szkola:{znaczek:"🎒",opis:"szkoła"}};
-function znaczekTrybu(t){const x=t&&TRYBY[t.tryb];if(!x)return null;
+/* Czy okno Klapka projektu jest teraz otwarte (lista pracowników); null = nie wiadomo (brak listy). */
+function klapekCzynny(p){if(!PRACOWNICY||!p)return null;
+  return PRACOWNICY.lista.some(x=>(x.rola==="Klapek"||x.rola==="Archi")&&x.stan!=="zakończony"&&(x.projekt===p.klucz||x.projekt===p.nazwa));}
+function znaczekTrybu(t,p){
+  if(klapekCzynny(p)===false){const o="Klapek nie działa (okno zamknięte)"+(t&&TRYBY[t.tryb]?"; ostatni tryb: "+TRYBY[t.tryb].opis:"");
+    return el("span",{class:"tryb wylaczony",role:"img",title:o,"aria-label":o},"💤");}
+  const x=t&&TRYBY[t.tryb];if(!x)return null;
   const opis=x.opis+(t.od?" od "+t.od:"")+(t.do?" do "+t.do:"")+(t.stan?" ("+t.stan+")":"");
   const dod=t.tryb==="szkola"?[t.do?"do "+t.do:"",t.stan||""].filter(Boolean).join(" "):"";
   return el("span",{class:"tryb",role:"img",title:"Tryb: "+opis,"aria-label":"Tryb: "+opis},x.znaczek,dod?el("small",{},dod):null);}
@@ -1170,7 +1177,7 @@ function renderProjekty(P){
   const grupy=grupujProgramy(P),uporzadkowane=grupy.flatMap(g=>g.projekty);
   const klocek=p=>{
     const b=el("button",{type:"button",class:"klocek","data-proj":p.klucz,"aria-pressed":"false",onclick:()=>wybierzProjekt(p.klucz)},
-      el("span",{class:"nazwa"},p.nazwa),znaczekTrybu(p.tryb),p.czeka.length?el("span",{class:"licznik"},String(p.czeka.length)):null);
+      el("span",{class:"nazwa"},p.nazwa),znaczekTrybu(p.tryb,p),p.czeka.length?el("span",{class:"licznik"},String(p.czeka.length)):null);
     b.style.setProperty("--pk",p.kolor);return b;};
   const kl=$("klocki");
   if(grupy.length===1&&!grupy[0].nazwa)kl.replaceChildren(...P.map(klocek));
@@ -1187,7 +1194,7 @@ function renderProjekty(P){
       el("span",{class:"chip"},p.puls?["Klapek żył ",el("span",{class:"temu","data-czas":p.puls.toISOString()},temu(p.puls))]:"Klapek żył: brak danych"));
     const pa=postepKlapka(p);
     if(pa)chipy.append(el("span",{class:"chip postep-klapek"},"Klapek, "+ostatnioTekst(pa)+" · ",el("span",{class:"temu","data-czas":pa.czas.toISOString()},temu(pa.czas))));
-    const glowa=el("div",{class:"glowa"},kropka(p.kolor),el("h3",{},p.nazwa,znaczekTrybu(p.tryb)),
+    const glowa=el("div",{class:"glowa"},kropka(p.kolor),el("h3",{},p.nazwa,znaczekTrybu(p.tryb,p)),
       p.opis?el("span",{class:"opis"},bogaty(p.opis)):null,chipy);
     const cialo=el("div",{class:"cialo"});
     const etapy=osEtapow(p);if(etapy)cialo.append(etapy);
@@ -1299,7 +1306,7 @@ function renderSkok(P){
     PRACOWNICY?przycisk("pracownicy","Pracownicy"):null,
     przycisk("przeglad","Przegląd"),
     ...grupujProgramy(P).flatMap(g=>[g.nazwa?el("div",{class:"skok-program"},g.nazwa):null,
-      ...g.projekty.map(p=>przycisk("p:"+p.klucz,p.nazwa,p.kolor,znaczekTrybu(p.tryb)))])].filter(Boolean));
+      ...g.projekty.map(p=>przycisk("p:"+p.klucz,p.nazwa,p.kolor,znaczekTrybu(p.tryb,p)))])].filter(Boolean));
 }
 function gradientPaska(){
   const n=$("skok");if(!n)return;
