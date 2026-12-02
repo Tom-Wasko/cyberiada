@@ -74,11 +74,12 @@ def instrukcja(wejscie: dict) -> str | None:
     dane = {"projekt": projekt, "watek": watek, "rola": rola, "krok": krok[:160], "commity": commity,
             "galaz": galaz or None, "czas": datetime.now().astimezone().isoformat(timespec="seconds")}
     url = rejestr().get("dziennik") or DOMYSLNY_URL
-    tekst = (f"Dziennik (hook po commicie): zapisz postęp jednym wywołaniem narzędzia ArtifactData "
-             f"(odroczone: najpierw ToolSearch select:ArtifactData, jeśli go nie masz): action set, url {url}, "
-             f"collection postep, doc_id {sesja}, data {json.dumps(dane, ensure_ascii=False)}. "
-             f"if_version: wersja z Twojego poprzedniego zapisu tego dokumentu (pierwszy raz bez; gdy zapis "
-             f"odmówi z powodu wersji, ponów z wersją podaną w odmowie). Nie czytaj dokumentu.")
+    tekst = (f"Dziennik (hook po commicie), narzędzia bazy strony mcp__claude-artifacts__db_* (odroczone: najpierw "
+             f"ToolSearch select:mcp__claude-artifacts__db_write,mcp__claude-artifacts__db_get, jeśli ich nie masz), "
+             f"slug {url}. Zapisz postęp: db_write, op set, path postep/{sesja}, "
+             f"data {json.dumps(dane, ensure_ascii=False)}. ifVersion: wersja z Twojego poprzedniego zapisu tego "
+             f"dokumentu (pierwszy raz bez; gdy zapis odmówi z powodu wersji, ponów z wersją podaną w odmowie). "
+             f"Nie czytaj dokumentu.")
     rodzice = git(cwd, "rev-list", "--parents", "-n", "1", "HEAD").split()
     if rola == "Archi" and (len(rodzice) > 2 or krok.lower().startswith("scalenie")):
         tekst = ("Po scaleniu (zasada podróży, zrób w tej samej turze): odhacz w `plan.md` bieżącej podróży kryteria, "
@@ -86,20 +87,23 @@ def instrukcja(wejscie: dict) -> str | None:
                  "zaktualizuj stan wątku w `Stan.md`; jeśli scalony wątek rozszerzył podróż, dopisz kryteria. "
                  + (nastepne_zadanie(cwd) or "") + " ") + tekst
     if rola == "Archi":
-        tekst += (f" Potem ruchy zadań z dziennika: ArtifactData get, collection uklad, doc_id {projekt}; jeśli jest i ma "
+        tekst += (f" Potem ruchy zadań z dziennika: db_get, path uklad/{projekt}; jeśli jest i ma "
                   f"`ruchy` ({{\"Z9\": \"nastepnie\", ...}}), uruchom `python -X utf8 {CYBERIADA.as_posix()}/narzedzia/dziennik/"
                   f"przenies.py --projekt {projekt} Z9=nastepnie ...`, zacommituj `Zadania.md` i po zapisie projektu "
-                  f"usuń dokument (ArtifactData delete, collection uklad, doc_id {projekt}).")
-        tekst += (f" Potem odśwież dokument projektu: `python -X utf8 {CYBERIADA.as_posix()}/narzedzia/dziennik/"
-                  f"generuj.py --projekt {projekt}` i ArtifactData set, collection projekty, doc_id {projekt}, "
-                  f"file_path {CYBERIADA.as_posix()}/_robocze/dziennik/{projekt}.json, z if_version jak wyżej.")
+                  f"usuń dokument (db_write, op delete, path uklad/{projekt}, ifVersion z odczytu).")
+        d = f"{CYBERIADA.as_posix()}/narzedzia/dziennik"
+        tekst += (f" Potem odśwież dokument projektu: `python -X utf8 {d}/generuj.py --projekt {projekt} > /dev/null && "
+                  f"python -X utf8 {d}/latka.py --projekt {projekt}` wypisze jedną operację (tylko zmiany); wyślij ją "
+                  f"db_write bez zmian, z ifVersion jak wyżej (dokument projekty/{projekt}); przy `brak_zmian` nic. "
+                  f"Gdy zapis się nie uda, powtórz z `latka.py --pelny`.")
     try:  # lista pracowników do dziennika (plik gotowy, sesja tylko go wysyła)
         from pracownicy import zbuduj as pracownicy
         plik = CYBERIADA / "_robocze" / "dziennik" / "pracownicy.json"
         plik.parent.mkdir(parents=True, exist_ok=True)
-        plik.write_text(json.dumps(pracownicy(), ensure_ascii=False), encoding="utf-8")
-        tekst += (f" Na koniec lista pracowników: ArtifactData set, collection pracownicy, doc_id lista, "
-                  f"file_path {plik.as_posix()}, if_version jak wyżej (osobno dla tego dokumentu).")
+        lista = json.dumps(pracownicy(), ensure_ascii=False)
+        plik.write_text(lista, encoding="utf-8")
+        tekst += (f" Na koniec lista pracowników: db_write, op set, path pracownicy/lista, data {lista}, "
+                  f"ifVersion jak wyżej (osobno dla tego dokumentu).")
     except Exception:  # noqa: BLE001
         pass
     return tekst + " Nie komentuj tego w odpowiedzi."
