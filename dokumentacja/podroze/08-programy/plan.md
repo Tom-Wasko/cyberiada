@@ -15,9 +15,10 @@ Program jako poziom nad projektami w dzienniku i start nowego projektu Trurl (pr
 ## Wątki
 | Wątek | Kto | Plik | Stan |
 |---|---|---|---|
-| program | wyko | `watek-program.md` | w toku |
+| program | wyko | `watek-program.md` | scalony |
+| klapek | wyko | `watek-klapek.md` | w toku |
 | trurl | Archi | — | scalony |
-| zapis | Archi | — | w toku |
+| zapis | Archi | — | scalony |
 
 ## Podsumowanie
 <!-- Na końcu: co zrobione, co odłożone (→ Zadania.md), koszt (narzedzia/zuzycie.py). -->
