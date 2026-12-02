@@ -50,6 +50,12 @@ zostają przy rodzicu, więc suma obu projektów równa się `git log --all`.
 `przed: false` = praca sprzed pierwszej podróży projektu wchodzi w koszty jako „poza podróżą”, nie „przed systemem
 pracy” (np. zwzt). Bez pola: jak dotąd („przed”; sama cyberiada go nie ma).
 
+## Pole `program` i kolor `lawenda`
+`program: <nazwa>` w `projekty.yaml` łączy projekty w grupę (np. Levas: lukrum, revas, zwzt). Generator zapisuje je
+w JSON jako `program` (tekst albo `null`). Strona tylko grupuje: klocki projektów i boczne menu stoją pod nagłówkiem
+programu (kolejność programów wg pierwszego projektu, projekty bez programu na końcu pod „Inne”), bez żadnych sum.
+Gdy nikt nie ma programu, strona wygląda jak dawniej. Dodatkowy kolor projektu `lawenda` (obok szmaragd, kosmos, amarant).
+
 ## Pliki
 - `hook_commit.py`: hook po commicie (zapis postępu).
 - `generuj.py`: składa JSON projektu (w tym `kalendarz`) (schemat: `dokumentacja/podroze/01-dziennik/watek-generator.md`).

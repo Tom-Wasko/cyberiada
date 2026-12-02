@@ -574,11 +574,11 @@ def limit5h(plik: Path | None) -> dict | None:
 
 
 KOLORY_PROJEKTOW = tuple(f"s{i}" for i in range(1, 9))
-KOLORY_DODATKOWE = ("szmaragd", "kosmos", "amarant")  # własne kolory projektów spoza palety s1..s8
+KOLORY_DODATKOWE = ("szmaragd", "kosmos", "amarant", "lawenda")  # własne kolory projektów spoza palety s1..s8
 
 
 def kolor_projektu(nazwa: str, kolor: str | None = None) -> str:
-    """Stały kolor projektu: `kolor` z projekty.yaml (s1..s8, szmaragd, kosmos, amarant), inaczej z listy według nazwy (nie kolejności)."""
+    """Stały kolor projektu: `kolor` z projekty.yaml (s1..s8, szmaragd, kosmos, amarant, lawenda), inaczej z listy według nazwy (nie kolejności)."""
     if kolor in KOLORY_PROJEKTOW + KOLORY_DODATKOWE:
         return kolor
     return KOLORY_PROJEKTOW[zlib.crc32(nazwa.encode("utf-8")) % len(KOLORY_PROJEKTOW)]
@@ -586,7 +586,7 @@ def kolor_projektu(nazwa: str, kolor: str | None = None) -> str:
 
 def zbuduj(projekt: Path, nazwa: str, opis: str | None = None, repo: str | None = None,
            teraz: datetime | None = None, katalog_sesji: Path | None = None,
-           plik_limitu: Path | None = None, kolor: str | None = None,
+           plik_limitu: Path | None = None, kolor: str | None = None, program: str | None = None,
            zagniezdzone: Sequence[Path] = (), przed: bool = True, od_dnia: str | None = None) -> dict:
     """`zagniezdzone`: foldery innych projektów leżące w tym projekcie (ich commity i sesji nie liczymy tutaj);
     `przed`: czy wcześniejszą pracę nazwać „przed” (false: liczy się jako „poza” podróżą)."""
@@ -609,6 +609,7 @@ def zbuduj(projekt: Path, nazwa: str, opis: str | None = None, repo: str | None 
         historia.append({"numer": numer, "temat": temat, "start": p["start"], "koniec": koniec,
                          "od": od, "do": do, "podsumowanie": p["podsumowanie"]})
     return {"nazwa": nazwa, "opis": opis, "repo": repo, "kolor": kolor_projektu(nazwa, kolor),
+            "program": program or None,
             "wygenerowano": teraz.isoformat(timespec="seconds"), "puls": stan["puls"],
             "tryb": stan["tryb"],
             "podroz": zbuduj_podroz(stan, projekt, plan_biezacy, {x["nazwa"] for x in logi}, nazwa), "czeka": stan["czeka"],
@@ -637,7 +638,7 @@ def main() -> int:
         sciezka = a.sciezka.resolve()
         nazwa = next((n for n, s in znane.items() if s.resolve() == sciezka), sciezka.name)
     meta = (rejestr().get("projekty") or {}).get(nazwa) or {}
-    dane = zbuduj(sciezka, nazwa, meta.get("opis"), meta.get("repo"), kolor=meta.get("kolor"),
+    dane = zbuduj(sciezka, nazwa, meta.get("opis"), meta.get("repo"), kolor=meta.get("kolor"), program=meta.get("program"),
                   zagniezdzone=podprojekty(sciezka, znane), przed=meta.get("przed") is not False,
                   od_dnia=str(meta["od"]) if meta.get("od") else None)
     wyjscie = a.wyjscie or CYBERIADA / "_robocze" / "dziennik" / f"{nazwa}.json"

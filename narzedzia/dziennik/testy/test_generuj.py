@@ -134,7 +134,7 @@ class TestDokumenty(Pomoc):
         self.dane = generuj.zbuduj(self.projekt, "probny", "Opis", "u/probny", TERAZ, self.sesje)
 
     def test_schemat_i_json(self):
-        self.assertEqual(set(self.dane), {"nazwa", "opis", "repo", "kolor", "wygenerowano", "puls", "tryb", "podroz", "czeka",
+        self.assertEqual(set(self.dane), {"nazwa", "opis", "repo", "kolor", "program", "wygenerowano", "puls", "tryb", "podroz", "czeka",
                                           "decyzje", "zadania", "historia", "ostatnia_podroz", "koszty", "kalendarz", "commity", "aktywnosc"})
         self.assertEqual(set(self.dane["koszty"]), {"dni", "role", "okno5h", "limit"})
         json.dumps(self.dane, ensure_ascii=False)  # serializuje się bez błędu
@@ -557,10 +557,19 @@ class TestLogiCzytaneRaz(Pomoc):
                          generuj.aktywnosc(self.projekt, "probny", TERAZ, self.sesje, wsz))
 
 
+class TestProgram(unittest.TestCase):
+    def test_program_w_json_albo_null(self):
+        with tempfile.TemporaryDirectory() as t:
+            kw = dict(katalog_sesji=Path(t), plik_limitu=Path(t) / "brak.json")
+            self.assertEqual(generuj.zbuduj(Path(t), "x", program="Levas", **kw)["program"], "Levas")
+            self.assertIsNone(generuj.zbuduj(Path(t), "x", **kw)["program"])
+
+
 class TestKolorProjektu(unittest.TestCase):
     def test_kolor_z_rejestru_albo_staly_po_nazwie(self):
         self.assertEqual(generuj.kolor_projektu("x", "s3"), "s3")
         self.assertEqual(generuj.kolor_projektu("x", "szmaragd"), "szmaragd")
+        self.assertEqual(generuj.kolor_projektu("x", "lawenda"), "lawenda")
         a = generuj.kolor_projektu("projekt-a")
         self.assertEqual(a, generuj.kolor_projektu("projekt-a"))
         self.assertIn(a, generuj.KOLORY_PROJEKTOW)

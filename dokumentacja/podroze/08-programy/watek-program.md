@@ -47,3 +47,19 @@
 
 ## Raport
 <!-- Pisze wyko na końcu. -->
+
+**Zrobione (Z14):**
+- `projekty.yaml`: pole `program` (komentarz + wartości: lukrum/revas/zwzt = Levas, cyberiada/trurl = cyberiada); komentarz o kolorze uzupełniony o lawendę.
+- `generuj.py`: klucz `program` (tekst albo null), `lawenda` w `KOLORY_DODATKOWE`.
+- `strona.html` (CRLF zachowane): `--lawenda` (#8b7fd4 jasny, #b3a8f0 ciemny) w 3 blokach `:root`, regex koloru; funkcja `grupujProgramy(P)`; klocki pod nagłówkami h5; karty w tej samej kolejności; w menu bocznym szary podpis programu (na telefonie ukryty, wystarczy kolejność); bez programów strona wygląda jak dawniej.
+- Karty projektów są pokazywane po jednej (nie ma listy), więc nagłówek programu dałem jako chip „Program: …” w karcie zamiast nagłówka nad kartami. Do decyzji Archiego, czy to wystarczy.
+- Kolejność grup liczona po sortowaniu alfabetycznym projektów (tak jak dane trafiają do renderu): cyberiada, Levas.
+- Walidatora dataviz nie uruchamiałem: lawenda (odcień ok. 250°, jasna) różni się od kosmosu (#7c3aed, nasycony fiolet) jasnością i nasyceniem; kolory też mają obok kropkę i nazwę, więc nie polegają tylko na kolorze.
+- Dokumenty: `narzedzia/dziennik/README.md`, schemat w `watek-generator.md`.
+
+**Dowody:**
+- `python -X utf8 -m unittest discover -s narzedzia/dziennik/testy` → `Ran 121 tests in 12.988s` / `OK` (w tym nowe `test_program.py`: grupowanie w node z atrapą: dwa programy + projekt bez → cyberiada, Levas, Inne; oraz `TestProgram`, `lawenda`, klucz w schemacie).
+- `generuj.py --projekt lukrum` → `"program": "Levas"`; `--projekt cyberiada` → `"program": "cyberiada"`.
+- `node --check` skryptu ze `strona.html` → kod 0.
+
+**Propozycje:** brak.
