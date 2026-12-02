@@ -1,10 +1,16 @@
 # Stan
 <!-- Jedyne „teraz” projektu. Pisze Archi; Pomocnik tylko w sekcji „Od Pomocnika”. -->
 Archi żył: 2026-12-01 17:45
-Tryb: komp od 17:25
+Tryb: komp od 18:10
 
 ## Podróż
-Brak podróży w toku. Ostatnia: 07-tryby (zamknięta 2026-12-01), plan: `dokumentacja/podroze/07-tryby/plan.md`.
+08-programy (start 2026-12-02, komp, `main`), plan: `dokumentacja/podroze/08-programy/plan.md`.
+
+| Wątek | Kto | Stan | Gałąź |
+|---|---|---|---|
+| 08/program | wyko | w toku (Z14) | `worktree-podroz-08-program` |
+| 08/trurl | Archi | w toku (Z15) | `main` |
+| 08/zapis | Archi | plan (Z16) | `main` |
 
 ## Czeka na szefa
 

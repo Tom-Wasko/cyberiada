@@ -1,0 +1,22 @@
+# Podróż 08: programy
+Start: 2026-12-02 · tryb: komp · gałąź: `main`
+Zadania: Z14, Z15, Z16
+
+## Cel
+Program jako poziom nad projektami w dzienniku i start nowego projektu Trurl (prosty program do pracy z AI dla początkujących) z własnym Archim Klapkiem.
+
+## Kryteria sukcesu (zatwierdzone przez szefa)
+- [ ] projekty pogrupowane w programy w dzienniku
+- [ ] Trurl w dzienniku w programie cyberiada
+- [ ] repo Trurla na GitHubie, `klapek` startuje
+- [ ] zapis dziennika po commicie działa
+
+## Wątki
+| Wątek | Kto | Plik | Stan |
+|---|---|---|---|
+| program | wyko | `watek-program.md` | w toku |
+| trurl | Archi | — | w toku |
+| zapis | Archi | — | plan |
+
+## Podsumowanie
+<!-- Na końcu: co zrobione, co odłożone (→ Zadania.md), koszt (narzedzia/zuzycie.py). -->

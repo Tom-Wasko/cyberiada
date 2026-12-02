@@ -60,6 +60,9 @@
 - 2026-11-26 · Testy Z10 jako połączenie: mała powtórka (12 przebiegów Sonnet low/medium/high, ok. 15M) dla czystego porównania, reszta limitu na prawdziwe zadania lukrum w trybach sen/szkoła z różnym effortem.
 - 2026-12-01 · Testy Z10 odłożone „na kiedyś”; dokończyć Z11; zwzt „przed” liczyć jako „poza”; naprawić podwójne commity lukrum/zwzt; kalendarz kamieni milowych teraz: widok na głównej (najbliższe terminy) i w projekcie, kamienie wpisywane ręcznie, w zwzt „mądrze, nie za dużo”.
 
+- 2026-12-02 · Nowy projekt **Trurl** (dawniej „cyberiada lite”): prosty program do pracy z AI nad jednym projektem dla osób, dla których AI to „magiczne pudełko”; osobne repo `Tom-Wasko/trurl`, publiczne od razu; prowadzi go własny Archi o imieniu **Klapek**; formę (mody Claude Code albo własna aplikacja) szef wybierze po researchu (średni, 15–20 źródeł, z definicją „drogi”) i próbach; kolory: lekka lawenda, krem, delikatnie, opcjonalny ciemny motyw; na razie tylko Claude Code (inne subskrypcje odłożone); dopasowanie pod LIFELAB koleżanki później. Po Trurlu: co przenieść do cyberiady (Z17).
+- 2026-12-02 · Program w dzienniku: tylko grupowanie listy projektów pod nagłówkami programów (Levas: lukrum, revas, zwzt; cyberiada: cyberiada, trurl), bez sum.
+
 ## Archiego
 - 2026-11-21 · `wiedza/` przeniesiona do `dokumentacja/wiedza/`, tak jak w szablonie projektu; reszta struktury
   repo bez zmian (każdy folder ma jedno zadanie).
