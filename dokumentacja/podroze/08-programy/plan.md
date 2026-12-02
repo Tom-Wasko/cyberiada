@@ -9,14 +9,14 @@ Program jako poziom nad projektami w dzienniku i start nowego projektu Trurl (pr
 - [ ] projekty pogrupowane w programy w dzienniku
 - [x] Trurl w dzienniku w programie cyberiada
 - [x] repo Trurla na GitHubie, kierownik Trurla startuje
-- [ ] Archi nazywa się Klapek wszędzie
+- [x] Archi nazywa się Klapek wszędzie
 - [x] zapis dziennika po commicie działa
 
 ## Wątki
 | Wątek | Kto | Plik | Stan |
 |---|---|---|---|
 | program | wyko | `watek-program.md` | scalony |
-| klapek | wyko | `watek-klapek.md` | w toku |
+| klapek | wyko | `watek-klapek.md` | scalony |
 | trurl | Archi | — | scalony |
 | zapis | Archi | — | scalony |
 
