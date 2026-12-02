@@ -1,6 +1,6 @@
 """Uruchamia wyko: sesję Claude Code w tle na jeden wątek podróży.
 
-Użycie (Archi, z folderu projektu albo z dowolnego miejsca):
+Użycie (Klapek, z folderu projektu albo z dowolnego miejsca):
   python -X utf8 C:/Users/PC/cyberiada/narzedzia/wyko.py <plik wątku> [--tryb komp|sen|szkola] [--model sonnet] [--effort medium] [--pokaz]
   python -X utf8 C:/Users/PC/cyberiada/narzedzia/wyko.py --wznow <id albo nazwa sesji> [--pokaz]
 
@@ -82,11 +82,11 @@ def nowy(plik: Path, model: str | None, effort: str | None, tryb: str | None, po
     if not pokaz and any(a.get("name") == nazwa and a.get("status") not in ("stopped", "done")
                          for a in agenci_w_tle()):
         raise SystemExit(f"Sesja {nazwa} już działa (claude agents).")
-    m_archi = re.search(r"\*\*Archi:\*\*\s*`?(archi-[a-z0-9-]+)", tresc)
-    archi = m_archi.group(1) if m_archi else f"archi-{projekt}"
+    m_kier = re.search(r"\*\*(?:Klapek|Archi):\*\*\s*`?((?:klapek|archi)-[a-z0-9-]+)", tresc)  # „Archi” = stara forma
+    kierownik = m_kier.group(1) if m_kier else f"klapek-{projekt}"
     prompt = (f"Jesteś wyko. Twój plik wątku: {wzgl} (w Twoim worktree, ścieżka względna). "
               f"Przeczytaj brief na górze pliku i wykonaj go według swojej roli. "
-              f"Archi to sesja {archi}. Już jesteś w swoim worktree: nie wołaj EnterWorktree i nie rób cd poza niego.")
+              f"Klapek to sesja {kierownik}. Już jesteś w swoim worktree: nie wołaj EnterWorktree i nie rób cd poza niego.")
     polecenie = [claude_exe(), "--bg", "--name", nazwa, *wspolne_flagi(model or ust["model"], effort or ust["effort"],
                                                                   ust["autocompact"]),
                  "-w", f"podroz-{nn}-{watek}", prompt]

@@ -1,4 +1,4 @@
-# Tryby pracy Archiego: komp / sen / szkoła
+# Tryby pracy Klapka: komp / sen / szkoła
 Decyzja szefa 26.11 (`Decyzje.md` w cyberiadzie). Tryb jest zapisany w `Stan.md` w linii `Tryb:`, na przykład `Tryb: komp od 16:10`,
 `Tryb: sen od 23:10` albo `Tryb: szkoła do 16:00 (znikam)`. Dawne tempa są opisane w `dokumentacja/wiedza/archiwum-tempa.md` (tylko jako tło).
 
@@ -20,7 +20,7 @@ Decyzja szefa 26.11 (`Decyzje.md` w cyberiadzie). Tryb jest zapisany w `Stan.md`
 | Ile wyko | ile trzeba | według `tryb.py`, najwyżej 3 | według `tryb.py`, najwyżej 3 |
 | Scalanie | `main` + push | gałąź `podroz-NN`, bez push | jak w śnie |
 
-- **Archi zawsze na Opusie.** Nie podpowiadaj `opusplan`: poza plan mode to byłby Sonnet (uwaga szefa 26.11).
+- **Klapek zawsze na Opusie.** Nie podpowiadaj `opusplan`: poza plan mode to byłby Sonnet (uwaga szefa 26.11).
 - **Rada o tempie:** `python -X utf8 C:/Users/PC/cyberiada/narzedzia/tryb.py`. Narzędzie porównuje limit 5 h z linią idealną (w szkole liczoną do końca ramy) i tydzień z równym rozłożeniem. Pole `wyko` mówi, ile wyko dodać lub odjąć (+1, 0, −1); rada tygodnia wygrywa. Sprawdzasz ją przy starcie trybu, po każdym scaleniu i przy tyknięciu pętli.
 - **Start wyko:** `wyko.py <wątek>` czyta tryb z `Stan.md` (albo `--tryb`). W briefie wpisz `Rodzaj: mechaniczny` albo `Rodzaj: trudny`.
 - **Ciągłość (wszystkie tryby, uwagi szefa 26.11).** Po scaleniu albo zatrzymaniu wyko w tej samej turze bierzesz następne zadanie: najpierw z „Następnie”, potem z „Zaplanowane”. Piszesz wątek i uruchamiasz wyko, a gdy zadanie jest małe, robisz je sam. Nie czekasz na pytanie szefa. Hook po scaleniu podaje numer następnego zadania. Zadanie, które czeka na decyzję szefa, pomijasz i bierzesz kolejne.

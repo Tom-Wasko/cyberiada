@@ -1,6 +1,6 @@
-# Rejestr projektów cyberiady (czyta: archi.py, instalator, dziennik).
+# Rejestr projektów cyberiady (czyta: klapek.py, instalator, dziennik).
 # kolor: s1..s8 (paleta dziennika) albo szmaragd, kosmos, amarant, lawenda, stały dla projektu; bez pola: z nazwy.
-# sciezka: względem katalogu bazowego komputera; gospodarz: komputer, na którym żyje Archi projektu.
+# sciezka: względem katalogu bazowego komputera; gospodarz: komputer, na którym żyje Klapek projektu.
 # od: RRRR-MM-DD = start projektu: wcześniejsze sesje w folderze się nie liczą, praca do pierwszej podróży idzie do niej.
 # przed: false = wcześniejsza praca (sprzed pierwszej podróży) liczy się w dzienniku jako „poza podróżą”, nie „przed systemem pracy”.
 # program: nazwa wyświetlana programu (grupa projektów); w dzienniku lista projektów jest zgrupowana pod nagłówkami programów (tylko porządek, bez sum). Bez pola: projekt bez programu.

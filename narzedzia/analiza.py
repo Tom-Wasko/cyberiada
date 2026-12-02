@@ -89,7 +89,7 @@ def skan(katalog: Path) -> dict:
 
 
 def rodzaj(nazwa: str) -> str:
-    return "archi" if nazwa.startswith("archi-") else "wyko" if nazwa.startswith("wyko-") else "inne"
+    return "klapek" if nazwa.startswith(("klapek-", "archi-")) else "wyko" if nazwa.startswith("wyko-") else "inne"
 
 
 def sr(lista: list[float]) -> float:
@@ -112,17 +112,17 @@ def analizuj(katalog: Path, od: str | None, do: str | None) -> dict:
     for w in sorted((w for w in wpisy if not w["agent"]), key=lambda w: w["czas"]):
         glowne[w["sesja"]].append(w)
 
-    # Archi: koszt tury a wielkość kontekstu
+    # Klapek: koszt tury a wielkość kontekstu
     kosz = {n: [] for n, _, _ in PRZEDZIALY}
     for nazwa, lista in glowne.items():
-        if rodzaj(nazwa) != "archi":
+        if rodzaj(nazwa) != "klapek":
             continue
         for w in lista:
             ctx = w["wejscie"] + w["cache_zapis"] + w["cache_odczyt"]
             for n, a, b in PRZEDZIALY:
                 if a <= ctx < b:
                     kosz[n].append(zuzycie.wazone(w))
-    wynik["archi_kontekst"] = {n: {"tur": len(v), "srednio": round(sr(v))} for n, v in kosz.items()}
+    wynik["klapek_kontekst"] = {n: {"tur": len(v), "srednio": round(sr(v))} for n, v in kosz.items()}
 
     # przerwy (wszystkie sesje, główny wątek): ponowny zapis cache po przerwie
     przerwy = {}
@@ -199,8 +199,8 @@ def raport(r: dict) -> str:
          f"Wpisów: {r['wpisow']:,}, razem ważone: {r['razem_wazone']:,} (jednostki wejścia Sonneta).", "",
          "## Udział w zużyciu",
          " · ".join(f"{k} {v}%" for k, v in r["udzial_proc"].items()), "",
-         "## Archi: koszt tury a kontekst (ważone na turę)", "| kontekst | tur | średnio |", "|---|---|---|"]
-    L += [f"| {n} | {v['tur']:,} | {v['srednio']:,} |" for n, v in r["archi_kontekst"].items()]
+         "## Klapek: koszt tury a kontekst (ważone na turę)", "| kontekst | tur | średnio |", "|---|---|---|"]
+    L += [f"| {n} | {v['tur']:,} | {v['srednio']:,} |" for n, v in r["klapek_kontekst"].items()]
     p = r["przerwy"]
     L += ["", "## Przerwy: ponowny zapis cache (wszystkie sesje, główny wątek)",
           "| przerwa | tur po niej | zapis razem | średnio | % całości |", "|---|---|---|---|---|"]

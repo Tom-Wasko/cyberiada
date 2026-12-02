@@ -121,7 +121,8 @@ class TestParsery(unittest.TestCase):
         self.assertEqual(generuj.czytaj(plik), "a  b\nc")
 
     def test_rola(self):
-        self.assertEqual(generuj.rola("archi-x", False), "Archi")
+        self.assertEqual(generuj.rola("archi-x", False), "Klapek")  # stara nazwa sesji
+        self.assertEqual(generuj.rola("klapek-x", False), "Klapek")
         self.assertEqual(generuj.rola("wyko-x-01-a", False), "wyko")
         self.assertEqual(generuj.rola("rozmowa", False), "pomo")
         self.assertEqual(generuj.rola("archi-x", True), "agenci")
@@ -174,7 +175,8 @@ class TestDokumenty(Pomoc):
         self.assertEqual(self.dane["decyzje"]["szefa"], [
             {"data": "2026-11-18", "tresc": "Strona ma być prosta."},
             {"data": "2026-11-19", "tresc": "Bez animacji, nawet małych."}])
-        self.assertEqual(self.dane["decyzje"]["archiego"],
+        self.assertEqual(self.dane["decyzje"]["klapka"],  # dane testowe mają stary nagłówek „Archiego”
+                         
                          [{"data": "2026-11-18", "tresc": "Dane w JSON."}])
         self.assertEqual(self.dane["zadania"], {"w_toku": ["Podróż 02-wyglad."], "nastepnie": [],
                                                 "zaplanowane": ["Testy na telefonie.", "Druga rzecz."],
@@ -235,7 +237,7 @@ class TestKoszty(Pomoc):
 
     def test_role_i_podroze(self):
         role = {(r["podroz"], r["rola"]): r["wazone"] for r in self.koszty["role"]}
-        self.assertEqual(role, {("02", "Archi"): 150, ("02", "agenci"): 50, ("02", "wyko"): 700,
+        self.assertEqual(role, {("02", "Klapek"): 150, ("02", "agenci"): 50, ("02", "wyko"): 700,
                                 ("02", "pomo"): 340, ("przed", "pomo"): 75})
         self.assertEqual(self.koszty["role"][-1]["podroz"], "przed")  # „przed” i „poza” zawsze na końcu
 
@@ -265,7 +267,7 @@ class TestBrakDanych(Pomoc):
         self.assertIsNone(d["puls"])
         self.assertIsNone(d["podroz"])
         self.assertEqual(d["czeka"], [])
-        self.assertEqual(d["decyzje"], {"szefa": [], "archiego": []})
+        self.assertEqual(d["decyzje"], {"szefa": [], "klapka": []})
         self.assertEqual(d["zadania"], {"w_toku": [], "nastepnie": [], "zaplanowane": [], "zrobione": [],
                                         "odlozone": []})
         self.assertEqual(d["aktywnosc"], [])
@@ -422,7 +424,7 @@ class TestWatkiPodInnymNaglowkiem(Pomoc):
             self.assertNotEqual(w["stan"], "?")
         self.assertEqual(self.watki["03/a"]["kto"], "wyko")        # z planu
         self.assertEqual(self.watki["03/d"]["kto"], "wyko")        # z logów: wyko-p-03-d
-        self.assertEqual(self.watki["Archi"]["kto"], "Archi")
+        self.assertEqual(self.watki["Archi"]["kto"], "Klapek")  # wiersz „Archi” (stara forma) = Klapek
         self.assertEqual(self.watki["03/e"]["kto"], "nie wiadomo")  # brak kolumny i brak sesji
         self.assertEqual(self.watki["03/e"]["stan"], "nie wiadomo")  # sama kreska to brak
         self.assertEqual(self.watki["03/b"]["stan"], "scalone 22.11")  # pusty w Stan.md → z planu
@@ -445,7 +447,7 @@ class TestAktywnosc(Pomoc):
             linia("a4", "claude-opus-5-5", czas(0, 10, 30), self.cwd, input_tokens=1),  # dokładnie 30 min: ten sam
         ], "u-archi")
         wiersz, = self.zbuduj()
-        self.assertEqual((wiersz["nazwa"], wiersz["rola"], wiersz["watek"]), ("archi-probny", "Archi", None))
+        self.assertEqual((wiersz["nazwa"], wiersz["rola"], wiersz["watek"]), ("archi-probny", "Klapek", None))
         przedzialy = [[generuj.lokalny(a), generuj.lokalny(b)] for a, b in wiersz["odcinki"]]
         self.assertEqual(przedzialy, [[czas(0, 9), czas(0, 9, 20)], [czas(0, 10), czas(0, 10, 30)]])
 
@@ -523,7 +525,7 @@ class TestFable(Pomoc):
                    "u-f")
         role = {r["rola"] for r in generuj.zbuduj(self.projekt, "probny", teraz=TERAZ,
                                                   katalog_sesji=self.sesje)["koszty"]["role"]}
-        self.assertEqual(role, {"Fable", "Archi"})
+        self.assertEqual(role, {"Fable", "Klapek"})
 
 
 if __name__ == "__main__":

@@ -3,7 +3,7 @@ Panel stanu wszystkich projektów na claude.ai: https://claude.ai/artifact/5c5Le
 (adres też w `projekty.yaml`, pole `dziennik`). Strona tylko pokazuje dane; źródłem prawdy jest dokumentacja
 projektu (`Stan.md`, `Zadania.md`, `Decyzje.md`, `podroze/`), logi sesji (`zuzycie.py`) i git.
 
-## Odświeżenie (robi Archi swojego projektu)
+## Odświeżenie (robi Klapek swojego projektu)
 1. Wygeneruj dane:
    `python -X utf8 C:/Users/PC/cyberiada/narzedzia/dziennik/generuj.py --projekt <nazwa>`
    (zapisuje `C:/Users/PC/cyberiada/_robocze/dziennik/<nazwa>.json`).
@@ -12,19 +12,19 @@ projektu (`Stan.md`, `Zadania.md`, `Decyzje.md`, `podroze/`), logi sesji (`zuzyc
    `{"brak_zmian": true}` = nic). Wyślij ją narzędziem `mcp__claude-artifacts__db_write` (slug = url strony),
    z `ifVersion` z poprzedniego zapisu (gdy odmówi, odmowa podaje aktualną wersję). Narzędzie bazy nie czyta
    plików z dysku, dlatego wysyłamy tylko zmiany. Baza scala słowniki w głąb, listy podmienia w całości.
-3. W `Stan.md` wpisz puls: `Archi żył: RRRR-MM-DD GG:MM`.
+3. W `Stan.md` wpisz puls: `Klapek żył: RRRR-MM-DD GG:MM`.
 
-Każdy Archi zapisuje tylko dokument swojego projektu. Strony nie publikuje się ponownie przy odświeżeniu.
+Każdy Klapek zapisuje tylko dokument swojego projektu. Strony nie publikuje się ponownie przy odświeżeniu.
 
 ## Na żywo (postęp)
-Sesje wyko i Archiego mają hook `hook_commit.py` (PostToolUse, przez `--settings`: `narzedzia/wyko/ustawienia.json`,
-`narzedzia/archi/ustawienia.json`). Po każdym `git commit` hook podaje sesji gotowy zapis: ArtifactData `set`,
-dokument `postep/<nazwa sesji>`, pola `projekt, watek, rola, krok, commity, galaz, czas`. Archi dodatkowo
+Sesje wyko i Klapka mają hook `hook_commit.py` (PostToolUse, przez `--settings`: `narzedzia/wyko/ustawienia.json`,
+`narzedzia/klapek/ustawienia.json`). Po każdym `git commit` hook podaje sesji gotowy zapis: `db_write` `set`,
+dokument `postep/<nazwa sesji>`, pola `projekt, watek, rola, krok, commity, galaz, czas`. Klapek dodatkowo
 generuje i zapisuje dokument projektu. Strona słucha obu kolekcji, więc zmiany widać bez odświeżania.
 
 ## Pytania do szefa
 Sekcja „Czeka na szefa” w `Stan.md`; strona pokazuje je w „Czeka na Ciebie” jako listę (zwiniętą; rozwija się sama przy nowych sprawach).
-Szef odpowiada w czacie Archiego, np. `cyberiada P1: A`. Format:
+Szef odpowiada w czacie Klapka, np. `cyberiada P1: A`. Format:
 ```
 - P1: Treść pytania?
   - A: opcja (rekomendowane)
@@ -33,7 +33,7 @@ Szef odpowiada w czacie Archiego, np. `cyberiada P1: A`. Format:
 ```
 
 ## Kalendarz (kamienie milowe)
-Ręcznie, w `dokumentacja/Kalendarz.md` projektu (najwyżej ok. 10 linii; pisze Archi):
+Ręcznie, w `dokumentacja/Kalendarz.md` projektu (najwyżej ok. 10 linii; pisze Klapek):
 ```
 # Kalendarz
 - 2026-12-07 · Lekcja pilotażowa z nauczycielem WOS · NLO Altum

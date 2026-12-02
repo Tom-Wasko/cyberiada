@@ -1,4 +1,4 @@
-"""Testy narzędzi trybów: analiza.py, statusline.py, tryb.py, wyko.py (tryb), instaluj.py, archi.py, hook_commit.py,
+"""Testy narzędzi trybów: analiza.py, statusline.py, tryb.py, wyko.py (tryb), instaluj.py, klapek.py, hook_commit.py,
 generuj.py (tryb i limit). Dane testowe, bez prawdziwych logów i bez ruszania ~/.claude."""
 from __future__ import annotations
 
@@ -21,8 +21,9 @@ import analiza  # noqa: E402
 import generuj  # noqa: E402
 import instaluj  # noqa: E402
 import statusline  # noqa: E402
-import archi  # noqa: E402
+import klapek  # noqa: E402
 import hook_commit  # noqa: E402
+import pracownicy  # noqa: E402
 import tryb  # noqa: E402
 import wyko  # noqa: E402
 
@@ -68,11 +69,11 @@ class TestAnaliza(unittest.TestCase):
 
     def test_udzialy_sumuja_sie_do_100(self) -> None:
         self.assertAlmostEqual(sum(self.r["udzial_proc"].values()), 100, delta=0.3)
-        self.assertEqual(set(self.r["udzial_proc"]), {"archi", "wyko"})
+        self.assertEqual(set(self.r["udzial_proc"]), {"klapek", "wyko"})
 
     def test_kontekst_archiego(self) -> None:
-        self.assertEqual(self.r["archi_kontekst"]["50–100k"]["tur"], 1)
-        self.assertEqual(self.r["archi_kontekst"][">200k"]["tur"], 0)
+        self.assertEqual(self.r["klapek_kontekst"]["50–100k"]["tur"], 1)
+        self.assertEqual(self.r["klapek_kontekst"][">200k"]["tur"], 0)
 
     def test_przerwy(self) -> None:
         self.assertEqual(self.r["przerwy"][">1 h"]["tur"], 1)
@@ -85,7 +86,7 @@ class TestAnaliza(unittest.TestCase):
     def test_compact_i_effort(self) -> None:
         self.assertEqual(self.r["compact"]["ile"], 1)
         self.assertEqual(self.r["compact"]["przed_srednio"], 150000)
-        self.assertIn(("archi", "opus-5-5", "high"), {(m["rodzaj"], m["model"], m["effort"]) for m in self.r["model_effort"]})
+        self.assertIn(("klapek", "opus-5-5", "high"), {(m["rodzaj"], m["model"], m["effort"]) for m in self.r["model_effort"]})
 
     def test_raport_do_60_linii(self) -> None:
         self.assertLessEqual(len(analiza.raport(self.r).splitlines()), 60)
@@ -242,14 +243,21 @@ class TestWyko(unittest.TestCase):
         self.assertEqual(f[f.index("--autocompact") + 1], "120k")
 
 
-class TestArchi(unittest.TestCase):
-    def polecenie(self, argv: list[str]) -> str:
+class TestKlapek(unittest.TestCase):
+    def polecenie(self, argv: list[str], istniejaca: str | None = None) -> str:
         with tempfile.TemporaryDirectory() as d, \
-                mock.patch.object(archi, "projekty", return_value={"p": Path(d)}), \
-                mock.patch.object(archi, "sesja_o_nazwie", return_value=None), \
-                mock.patch.object(archi.os, "chdir"), redirect_stdout(io.StringIO()) as out:
-            self.assertEqual(archi.main(["p", *argv, "--pokaz"]), 0)
+                mock.patch.object(klapek, "projekty", return_value={"p": Path(d)}), \
+                mock.patch.object(klapek, "sesja_o_nazwie", side_effect=lambda k, n: istniejaca if n == istniejaca else None), \
+                mock.patch.object(klapek.os, "chdir"), redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(klapek.main(["p", *argv, "--pokaz"]), 0)
         return out.getvalue().splitlines()[-1]
+
+    def test_nowa_sesja_ma_nazwe_klapek(self) -> None:
+        self.assertIn("--name klapek-p", self.polecenie([]))
+
+    def test_wznawia_klapek_albo_stara_archi(self) -> None:
+        self.assertIn("--resume klapek-p", self.polecenie([], "klapek-p"))
+        self.assertIn("--resume archi-p", self.polecenie([], "archi-p"))
 
     def test_start_bez_slowa_trybu(self) -> None:
         self.assertTrue(self.polecenie([]).endswith(" start"))
@@ -347,6 +355,17 @@ class TestGeneratorTryb(unittest.TestCase):
         self.assertEqual(self.stan("# Stan: p\nTryb: nadzorowany\n")["tryb"]["tryb"], "komp")
         self.assertIsNone(self.stan("# Stan: p\nArchi żył: —\n")["tryb"])
         self.assertIsNone(self.stan("# Stan: p\nTempo: żółw\n")["tryb"])
+
+    def test_puls_klapek_i_stara_forma_archi(self) -> None:
+        self.assertEqual(self.stan("# Stan: p\nKlapek żył: 2026-11-20 18:45\n")["puls"], "2026-11-20 18:45")
+        self.assertEqual(self.stan("# Stan: p\nArchi żył: 2026-11-19 10:00\n")["puls"], "2026-11-19 10:00")
+
+    def test_rola_sesji_klapek_i_archi(self) -> None:
+        self.assertEqual(generuj.rola("klapek-x", False), "Klapek")
+        self.assertEqual(generuj.rola("archi-x", False), "Klapek")
+        self.assertEqual(pracownicy.rola("klapek-x"), "Klapek")
+        self.assertEqual(pracownicy.rola("archi-x"), "Klapek")
+        self.assertEqual(pracownicy.rola("wyko-x-01-a"), "wyko")
 
     def test_limit_z_pliku(self) -> None:
         plik = self.k / "limit.json"

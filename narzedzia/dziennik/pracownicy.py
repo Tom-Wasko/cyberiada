@@ -22,8 +22,8 @@ MODELE = ("fable", "opus", "sonnet", "haiku")
 
 
 def rola(nazwa: str) -> str:
-    if nazwa.startswith("archi-"):
-        return "Archi"
+    if nazwa.startswith(("klapek-", "archi-")):  # archi- = stara nazwa
+        return "Klapek"
     if nazwa.startswith("wyko-"):
         return "wyko"
     return "pomo"

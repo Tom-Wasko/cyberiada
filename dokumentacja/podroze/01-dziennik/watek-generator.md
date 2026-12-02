@@ -109,7 +109,7 @@
                           "galaz": "worktree-podroz-01-generator", "start": "…", "scalono": null}]},
     "czeka": [{"id": "P1", "tresc": "…?", "opcje": [{"litera": "A", "tekst": "…", "rekomendowana": true}]},
               {"id": null, "tresc": "Zwykła sprawa", "opcje": []}],
-    "decyzje": {"szefa": [{"data": "2026-11-21", "tresc": "…"}], "archiego": []},
+    "decyzje": {"szefa": [{"data": "2026-11-21", "tresc": "…"}], "klapka": []},
     "zadania": {"w_toku": [], "zaplanowane": ["…"], "odlozone": []},
     "historia": [{"numer": "01", "temat": "dziennik", "start": "2026-11-21", "koniec": null, "podsumowanie": ""}],
     "koszty": {"dni": [{"dzien": "2026-11-21", "wazone": 0, "wejscie": 0, "wyjscie": 0,

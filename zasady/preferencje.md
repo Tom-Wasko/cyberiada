@@ -1,5 +1,5 @@
 # Preferencje szefa
-Uzgodnione z szefem. Zmienia je tylko Archi, za zgodą szefa (propozycje zbiera `skrzynka.md`).
+Uzgodnione z szefem. Zmienia je tylko Klapek, za zgodą szefa (propozycje zbiera `skrzynka.md`).
 
 ## Kim jest i jak pracuje
 - Uczeń liceum, autor projektów (m.in. LUKRUM: gra edukacyjna na lekcje WOS i konkurs „Zwolnieni z Teorii”).
@@ -20,7 +20,7 @@ Uzgodnione z szefem. Zmienia je tylko Archi, za zgodą szefa (propozycje zbiera 
 - Małe rzeczy robić samemu, wznawiać istniejącą sesję zamiast nowej, łączyć zadania.
 - Jednego zadania nie dzielić na kilku wyko; dzielić tylko, gdy szef się spieszy albo sam tak każe.
 - Nowe rozwiązanie nie może być gorsze ani mniej oszczędne od dotychczasowego.
-- Archi zawsze na Opusie: na Sonnecie słabo pyta i planuje (opusplan się nie sprawdził).
+- Klapek zawsze na Opusie: na Sonnecie słabo pyta i planuje (opusplan się nie sprawdził).
 
 ## Treść i wygląd
 - Wiedza ze źródeł (dokumentacja, internet), nie wymyślona.
@@ -29,13 +29,13 @@ Uzgodnione z szefem. Zmienia je tylko Archi, za zgodą szefa (propozycje zbiera 
 
 ## Git
 - Commity tylko z autorem Tom-Wasko, bez dopisków o AI (projekty idą do szkoły i kuratorium).
-- Archi może pushować bez pytania (bez `--force`). Nowe repo i usuwanie zdalnych gałęzi: pytać.
+- Klapek może pushować bez pytania (bez `--force`). Nowe repo i usuwanie zdalnych gałęzi: pytać.
 
 ## Podróże
-- Gdy wątki się kończą, a są tokeny, Archi sam bierze kolejne zadania z listy, bez pytania o każde. Po zamknięciu wyko od razu otwiera nowych (także na zadania zaplanowane), nie staje. Gdy szef jest,
+- Gdy wątki się kończą, a są tokeny, Klapek sam bierze kolejne zadania z listy, bez pytania o każde. Po zamknięciu wyko od razu otwiera nowych (także na zadania zaplanowane), nie staje. Gdy szef jest,
   a pracy mało: razem przygotować drugi plan podróży.
 - Kryteria sukcesu krótkie i zwięzłe: jedna linia, kilka słów. Dowody w raporcie wątku, nie pod kryterium.
-- Podróż kończy szef: Archi proponuje zamknięcie, nie zamyka sam.
+- Podróż kończy szef: Klapek proponuje zamknięcie, nie zamyka sam.
 - Przy zamykaniu podróży tabela dla szefa: co zrobione, co w następnej kolejności, co jeszcze zostało do zrobienia.
 
 ## Pamięć

@@ -1,11 +1,12 @@
-"""Polecenie `archi <projekt> [tryb]`: otwiera czat Archiego projektu (wznawia, jeśli już był).
+"""Polecenie `klapek <projekt> [tryb]`: otwiera czat Klapka projektu (wznawia, jeśli już był).
+(Stara nazwa polecenia: `archi`, alias w bin/archi.cmd; stare sesje `archi-<projekt>` też są wznawiane.)
 
-  archi                 lista projektów tego komputera
-  archi lukrum              czat archi-lukrum; Archi sam pyta o podróż (prompt `start`)
-  archi lukrum komp         to samo i od razu /komp (szef przy komputerze)
-  archi lukrum sen          /sen (noc, Archi sam)
-  archi lukrum szkola 16:00 /szkola 16:00 (rama czasowa)
-  --pokaz                   tylko wypisz polecenie
+  klapek                 lista projektów tego komputera
+  klapek lukrum              czat klapek-lukrum; Klapek sam pyta o podróż (prompt `start`)
+  klapek lukrum komp         to samo i od razu /komp (szef przy komputerze)
+  klapek lukrum sen          /sen (noc, Klapek sam)
+  klapek lukrum szkola 16:00 /szkola 16:00 (rama czasowa)
+  --pokaz                    tylko wypisz polecenie
 """
 from __future__ import annotations
 
@@ -17,8 +18,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from wspolne import CYBERIADA, claude_exe, komputer, projekt_dla, projekty, sesja_o_nazwie  # noqa: E402
 
-ROLA = CYBERIADA / "role" / "archi.md"
-USTAWIENIA = CYBERIADA / "narzedzia" / "archi" / "ustawienia.json"  # hook dziennika po commicie
+ROLA = CYBERIADA / "role" / "klapek.md"
+USTAWIENIA = CYBERIADA / "narzedzia" / "klapek" / "ustawienia.json"  # hook dziennika po commicie
 TRYBY = {"komp", "sen", "szkola", "hej"}
 
 
@@ -31,8 +32,8 @@ def main(argv: list[str]) -> int:
         if not tutaj:
             print(f"Projekty na komputerze {komputer()}:")
             for nazwa, p in znane.items():
-                print(f"  archi {nazwa:<14} {p}")
-            print("Użycie: archi <projekt> [komp | sen | szkola 16:00] [--pokaz]")
+                print(f"  klapek {nazwa:<14} {p}")
+            print("Użycie: klapek <projekt> [komp | sen | szkola 16:00] [--pokaz]")
             return 0
         argv = [tutaj[0]]
     nazwa, reszta = argv[0], argv[1:]
@@ -42,8 +43,11 @@ def main(argv: list[str]) -> int:
     katalog = znane[nazwa]
     if not katalog.is_dir():
         raise SystemExit(f"Brak folderu projektu: {katalog}")
-    sesja = f"archi-{nazwa}"
+    sesja = f"klapek-{nazwa}"
     istnieje = sesja_o_nazwie(katalog, sesja)
+    if not istnieje and sesja_o_nazwie(katalog, f"archi-{nazwa}"):  # stara nazwa sesji
+        sesja = f"archi-{nazwa}"
+        istnieje = sesja_o_nazwie(katalog, sesja)
     polecenie = [claude_exe()]
     polecenie += ["--resume", istnieje] if istnieje else ["--name", sesja]
     polecenie += ["--model", "opus", "--effort", "medium", "--rc", "--autocompact", "250k", "--settings", str(USTAWIENIA),

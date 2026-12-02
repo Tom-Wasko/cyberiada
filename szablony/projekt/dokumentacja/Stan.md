@@ -1,6 +1,6 @@
 # Stan
-<!-- Jedyne „teraz” projektu. Pisze Archi; Pomocnik tylko w sekcji „Od Pomocnika”. -->
-Archi żył: —
+<!-- Jedyne „teraz” projektu. Pisze Klapek; Pomocnik tylko w sekcji „Od Pomocnika”. -->
+Klapek żył: —
 Tryb: komp
 
 ## Podróż
@@ -18,4 +18,4 @@ Brak podróży w toku.
 - Zwykła sprawa bez opcji. -->
 
 ## Od Pomocnika
-<!-- RRRR-MM-DD · co · pliki. Archi przenosi wpisy na miejsce i czyści. -->
+<!-- RRRR-MM-DD · co · pliki. Klapek przenosi wpisy na miejsce i czyści. -->

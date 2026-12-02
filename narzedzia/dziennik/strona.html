@@ -182,7 +182,7 @@ details.starsze>summary{cursor:pointer;color:var(--ink2);font-size:13px;padding:
 .kto-watku{color:var(--ink2);font-weight:400;font-size:13px}
 .wl .ost{grid-column:1/-1;color:var(--ink2);font-size:13px;overflow-wrap:anywhere}
 .stany{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.chip.postep-archi{display:block;white-space:normal;overflow-wrap:anywhere;border-radius:12px}
+.chip.postep-klapek{display:block;white-space:normal;overflow-wrap:anywhere;border-radius:12px}
 .historia{margin:0;padding:0}
 .historia .kiedy{color:var(--muted);font-size:13px}
 /* kalendarz: najbliższe terminy (przegląd) i oś etapów (projekt) */
@@ -428,15 +428,15 @@ function norm(id,d){
       watki:tab(p.watki).map(w=>{w=obj(w);return{nazwa:tekst(w.nazwa)||"bez nazwy",kto:tekst(w.kto)||"nie wiadomo",stan:tekst(w.stan)||"nie wiadomo",galaz:tekst(w.galaz),start:data(w.start),scalono:data(w.scalono)};})}:null,
     czeka:tab(d.czeka).map(c=>{c=obj(c);return{id:tekst(c.id),tresc:tekst(c.tresc),
       opcje:tab(c.opcje).map(z=>{z=obj(z);return{litera:tekst(z.litera),tekst:tekst(z.tekst),rekomendowana:z.rekomendowana===true};}).filter(z=>z.litera||z.tekst)};}).filter(c=>c.tresc),
-    decyzje:{szefa:dl(dec.szefa),archiego:dl(dec.archiego)},
+    decyzje:{szefa:dl(dec.szefa),klapka:dl(dec.klapka||dec.archiego)},
     zadania:{w_toku:ls(zad.w_toku),nastepnie:ls(zad.nastepnie),zaplanowane:ls(zad.zaplanowane),zrobione:ls(zad.zrobione),odlozone:ls(zad.odlozone)},
-    aktywnosc:tab(d.aktywnosc).map(a=>{a=obj(a);return{nazwa:tekst(a.nazwa),rola:tekst(a.rola)||"pomo",watek:tekst(a.watek),
+    aktywnosc:tab(d.aktywnosc).map(a=>{a=obj(a);return{nazwa:tekst(a.nazwa),rola:rolaN(tekst(a.rola)||"pomo"),watek:tekst(a.watek),
       odcinki:tab(a.odcinki).map(o=>{o=tab(o);return[data(o[0]),data(o[1])];}).filter(o=>o[0]&&o[1])};}).filter(a=>a.nazwa),
     historia:tab(d.historia).map(h=>{h=obj(h);return{numer:tekst(h.numer),temat:tekst(h.temat),start:data(h.start),koniec:data(h.koniec),od:data(h.od),do:data(h.do),podsumowanie:tekst(h.podsumowanie)};}),
     ostatniaPodroz:(()=>{const o=obj(d.ostatnia_podroz),od=data(o.od),dd=data(o.do);return od&&dd?{nazwa:tekst(o.nazwa)||"Ostatnia podróż",od,do:dd,doDzien:DZIEN_RE.test(tekst(o.do))}:null;})(),
     koszty:{
       dni:tab(k.dni).map(z=>{z=obj(z);return{dzien:tekst(z.dzien),wazone:liczba(z.wazone),wejscie:liczba(z.wejscie),wyjscie:liczba(z.wyjscie),cache_odczyt:liczba(z.cache_odczyt),cache_zapis:liczba(z.cache_zapis)};}).filter(z=>DZIEN_RE.test(z.dzien)),
-      role:tab(k.role).map(z=>{z=obj(z);return{podroz:tekst(z.podroz),rola:tekst(z.rola),wazone:liczba(z.wazone)};}),
+      role:tab(k.role).map(z=>{z=obj(z);return{podroz:tekst(z.podroz),rola:rolaN(tekst(z.rola)),wazone:liczba(z.wazone)};}),
       okno5h:{od:data(o.od),reset:data(o.reset),wazone:liczba(o.wazone)},
       limit:k.limit&&typeof lim.used==="number"?{used:liczba(lim.used),reset:data(lim.reset),czas:data(lim.czas)}:null
     },
@@ -445,7 +445,9 @@ function norm(id,d){
     commity:tab(d.commity).map(z=>{z=obj(z);return{dzien:tekst(z.dzien),liczba:liczba(z.liczba)};}).filter(z=>DZIEN_RE.test(z.dzien))
   };
 }
-const ROLE=[{nazwa:"Archi",kolor:"var(--s1)"},{nazwa:"wyko",kolor:"var(--s2)"},{nazwa:"agenci",kolor:"var(--s3)"},{nazwa:"pomo",kolor:"var(--s4)"},{nazwa:"Fable",kolor:"var(--s7)"}];
+/* Dane sprzed zmiany nazwy mają rolę „Archi”: strona pokazuje ją jako Klapka. */
+function rolaN(r){return r==="Archi"?"Klapek":r;}
+const ROLE=[{nazwa:"Klapek",kolor:"var(--s1)"},{nazwa:"wyko",kolor:"var(--s2)"},{nazwa:"agenci",kolor:"var(--s3)"},{nazwa:"pomo",kolor:"var(--s4)"},{nazwa:"Fable",kolor:"var(--s7)"}];
 const rolaKolor=r=>{const x=ROLE.find(z=>z.nazwa===r);return x?x.kolor:"var(--muted)";};
 /* Kolor projektu jest stały (pole `kolor` z projekty.yaml: s1..s8, szmaragd, kosmos, amarant, lawenda; bez niego z nazwy), nie zależy od kolejności. */
 function kolorProjektu(p,i,n){
@@ -630,19 +632,19 @@ function pracownikSesji(p,a){
   if(!PRACOWNICY)return null;
   return PRACOWNICY.lista.find(x=>x.nazwa===a.nazwa&&(!x.projekt||x.projekt===p.klucz||x.projekt===p.nazwa))||null;
 }
-/* Rzędy osi: Archi sam w pierwszym; wyko i pomo pakowane zachłannie (sesja trafia do najniższego wolnego rzędu).
+/* Rzędy osi: Klapek sam w pierwszym; wyko i pomo pakowane zachłannie (sesja trafia do najniższego wolnego rzędu).
    Rozpiętość sesji = od początku pierwszego do końca ostatniego odcinka, z małym zapasem.
    Liczba rzędów = największa liczba sesji pracujących naraz w całych danych; układ nie zależy od okna. */
 function ukladRzedow(akt){
-  const archi=akt.filter(a=>a.rola==="Archi");
-  const inni=akt.filter(a=>a.rola!=="Archi"&&a.odcinki.length).map(a=>({a,od:Math.min(...a.odcinki.map(o=>o[0].getTime()))-ZAPAS,do:Math.max(...a.odcinki.map(o=>o[1].getTime()))+ZAPAS})).sort((x,y)=>x.od-y.od);
+  const klapek=akt.filter(a=>a.rola==="Klapek");
+  const inni=akt.filter(a=>a.rola!=="Klapek"&&a.odcinki.length).map(a=>({a,od:Math.min(...a.odcinki.map(o=>o[0].getTime()))-ZAPAS,do:Math.max(...a.odcinki.map(o=>o[1].getTime()))+ZAPAS})).sort((x,y)=>x.od-y.od);
   const rzedy=[],konce=[];
   for(const z of inni){
     let i=konce.findIndex(k=>k<=z.od);
     if(i<0){i=konce.length;rzedy.push([]);konce.push(0);}
     rzedy[i].push(z.a);konce[i]=z.do;
   }
-  return[archi,...rzedy];
+  return[klapek,...rzedy];
 }
 /* Podpis rzędu: sesja pracująca najbliżej lewej krawędzi okna [t0,t1]; gdy w oknie nic, ostatnia przed krawędzią (szara). */
 function podpisRzedu(rz,t0,t1){
@@ -657,7 +659,7 @@ function podpisRzedu(rz,t0,t1){
   if(przed)return{a:przed,szary:true};
   return{a:rz[0]||null,szary:true};
 }
-const podpisSesji=a=>!a?"":a.rola==="Archi"?"Archi":(a.rola==="wyko"&&a.watek?a.watek:a.nazwa);
+const podpisSesji=a=>!a?"":a.rola==="Klapek"?"Klapek":(a.rola==="wyko"&&a.watek?a.watek:a.nazwa);
 function opisStanu(p,a){
   const w=watekPodrozy(p,a.watek),pr=pracownikSesji(p,a),cz=[];
   if(pr)cz.push(pr.stan);
@@ -682,9 +684,9 @@ function zakresOsi(p,widok,teraz){
   }
   return{A:teraz-7*864e5,B:teraz,podpis:"Wszystko (7 dni)"};
 }
-/* Odcinki ograniczone do [A,B]; sesje bez odcinków w zakresie odpadają (Archi zostaje, żeby pierwszy rząd był zawsze). */
+/* Odcinki ograniczone do [A,B]; sesje bez odcinków w zakresie odpadają (Klapek zostaje, żeby pierwszy rząd był zawsze). */
 function przytnij(akt,A,B){
-  return akt.map(a=>({...a,odcinki:a.odcinki.map(o=>[new Date(Math.max(o[0].getTime(),A)),new Date(Math.min(o[1].getTime(),B))]).filter(o=>o[1]>o[0])})).filter(a=>a.odcinki.length||a.rola==="Archi");
+  return akt.map(a=>({...a,odcinki:a.odcinki.map(o=>[new Date(Math.max(o[0].getTime(),A)),new Date(Math.min(o[1].getTime(),B))]).filter(o=>o[1]>o[0])})).filter(a=>a.odcinki.length||a.rola==="Klapek");
 }
 /* Praca (suma wszystkich rzędów) i przerwy dłuższe niż 1 h: [{a,b,przerwa}] od A do B. */
 function odcinkiOsi(akt,A,B){
@@ -785,7 +787,7 @@ function osCzasu(p){
     rzedy.forEach((rz,i)=>{
       const yc=mt+i*wr+wr/2;
       const pd=podpisRzedu(rz,tL,tR),la=pd.a;
-      const pod=i===0?"Archi":podpisSesji(la);
+      const pod=i===0?"Klapek":podpisSesji(la);
       const traf=s("rect",{x:0,y:mt+i*wr,width:W,height:wr,rx:4,class:"traf","data-tip":""});
       if(la)traf.__tip=[pod+(la.nazwa!==pod?" ("+la.nazwa+")":""),"Stan: "+opisStanu(p,la),pd.szary?"W tym oknie nie pracował":"Sesja najbliżej lewej krawędzi okna"];
       else traf.__tip=[pod,"Brak sesji w danych"];
@@ -858,18 +860,18 @@ let POSTEP=[];
 const GODZ=36e5;
 function normPostep(id,d){
   d=obj(d);
-  return{id:tekst(id),projekt:tekst(d.projekt),watek:tekst(d.watek),rola:tekst(d.rola),krok:tekst(d.krok),
+  return{id:tekst(id),projekt:tekst(d.projekt),watek:tekst(d.watek),rola:rolaN(tekst(d.rola)),krok:tekst(d.krok),
     commity:liczba(d.commity),galaz:tekst(d.galaz),czas:data(d.czas)};
 }
 function postepWatku(p,w){
   let naj=null;
   for(const x of POSTEP){
-    if(x.projekt!==p.nazwa||!x.czas||!x.watek)continue;  // postęp Archiego (bez wątku) idzie przy projekcie
+    if(x.projekt!==p.nazwa||!x.czas||!x.watek)continue;  // postęp Klapka (bez wątku) idzie przy projekcie
     if((x.watek&&x.watek===w.nazwa)||(x.galaz&&w.galaz&&x.galaz===w.galaz)){if(!naj||x.czas>naj.czas)naj=x;}
   }
   return naj;
 }
-function postepArchiego(p){
+function postepKlapka(p){
   let naj=null;
   for(const x of POSTEP)if(x.projekt===p.nazwa&&!x.watek&&x.czas&&(!naj||x.czas>naj.czas))naj=x;
   return naj;
@@ -1183,9 +1185,9 @@ function renderProjekty(P){
       p.program?el("span",{class:"chip"},"Program: "+p.program):null,
       el("span",{class:"chip"},pd?"Podróż "+pd.numer+": "+pd.temat:"Bez podróży"),
       p.czeka.length?el("span",{class:"chip"},"Czeka: "+p.czeka.length):null,
-      el("span",{class:"chip"},p.puls?["Archi żył ",el("span",{class:"temu","data-czas":p.puls.toISOString()},temu(p.puls))]:"Archi żył: brak danych"));
-    const pa=postepArchiego(p);
-    if(pa)chipy.append(el("span",{class:"chip postep-archi"},"Archi, "+ostatnioTekst(pa)+" · ",el("span",{class:"temu","data-czas":pa.czas.toISOString()},temu(pa.czas))));
+      el("span",{class:"chip"},p.puls?["Klapek żył ",el("span",{class:"temu","data-czas":p.puls.toISOString()},temu(p.puls))]:"Klapek żył: brak danych"));
+    const pa=postepKlapka(p);
+    if(pa)chipy.append(el("span",{class:"chip postep-klapek"},"Klapek, "+ostatnioTekst(pa)+" · ",el("span",{class:"temu","data-czas":pa.czas.toISOString()},temu(pa.czas))));
     const glowa=el("div",{class:"glowa"},kropka(p.kolor),el("h3",{},p.nazwa,znaczekTrybu(p.tryb)),
       p.opis?el("span",{class:"opis"},bogaty(p.opis)):null,chipy);
     const cialo=el("div",{class:"cialo"});
@@ -1210,7 +1212,7 @@ function renderProjekty(P){
       ramka("Zużycie dzień po dniu","Ostatnie 14 dni, w tokenach",jedna,slupki(dni14,[{nazwa:p.nazwa,kolor:p.kolor,wartosci:mapaDni(p.koszty.dni,"wazone")}],fTok,false,"Tokeny "+p.nazwa),tokTab,"caly"),
       wykresDni("Commity dzień po dniu","Ostatnie 14 dni",dni14,[{nazwa:p.nazwa,kolor:p.kolor,wartosci:mapaDni(p.commity,"liczba")}],fCom,true),
       wykresRole("Kto zużywa","Zużycie (tokeny) według roli, na podróż. „Przed systemem pracy” to praca sprzed pierwszej podróży.",wieRole)));
-    cialo.append(zwijany("Decyzje",el("div",{class:"kolumny"},decyzje("Szefa",p.decyzje.szefa),decyzje("Archiego",p.decyzje.archiego))));
+    cialo.append(zwijany("Decyzje",el("div",{class:"kolumny"},decyzje("Szefa",p.decyzje.szefa),decyzje("Klapka",p.decyzje.klapka))));
     cialo.append(zwijany("Zadania",tablicaZadan(p)));
     const hist=p.historia.slice().sort((a,b)=>b.numer.localeCompare(a.numer));
     cialo.append(zwijany("Historia podróży",hist.length?el("ul",{class:"historia"},hist.map(h=>el("li",{},
@@ -1230,9 +1232,9 @@ function naglowek(P){
   $("odswiezono").textContent=z?"Ostatnie dane: "+fPelna.format(z.wygenerowano)+" ("+temu(z.wygenerowano)+") · "+P.length+" "+odm(P.length,"projekt","projekty","projektów"):"Stan wszystkich projektów";
 }
 let PRACOWNICY=null;
-const ROLA_PR={Archi:"Archi",wyko:"wyko",pomo:"pomo"};
+const ROLA_PR={Klapek:"Klapek",wyko:"wyko",pomo:"pomo"};
 function normPrac(d){d=obj(d);return{wygenerowano:data(d.wygenerowano),lista:tab(d.lista).map(x=>{x=obj(x);return{
-  nazwa:tekst(x.nazwa),rola:tekst(x.rola),projekt:tekst(x.projekt),watek:tekst(x.watek),stan:tekst(x.stan),w_tle:!!x.w_tle,
+  nazwa:tekst(x.nazwa),rola:rolaN(tekst(x.rola)),projekt:tekst(x.projekt),watek:tekst(x.watek),stan:tekst(x.stan),w_tle:!!x.w_tle,
   ostatnio:data(x.ostatnio),krok:tekst(x.krok),krok_czas:data(x.krok_czas),tokeny:Number(x.tokeny)||0,model:tekst(x.model)};}).filter(x=>x.nazwa)};}
 function wierszPrac(x,P){
   const pr=P.find(p=>p.klucz===x.projekt);
@@ -1319,7 +1321,7 @@ function render(P){
   P.forEach((p,i)=>{p.kolor=kolorProjektu(p,i,P.length);});
   ostatnieP=P;
   const sekcje=["czeka","pracownicy","przeglad","projekty-sekcja"].map($);$("skok").hidden=!P.length;
-  if(!P.length){sekcje.forEach(x=>{x.hidden=true;x.replaceChildren();});naglowek(P);komunikat("Na razie brak danych. Archi zapisze tu swój projekt przy następnym odświeżeniu dziennika.");return;}
+  if(!P.length){sekcje.forEach(x=>{x.hidden=true;x.replaceChildren();});naglowek(P);komunikat("Na razie brak danych. Klapek zapisze tu swój projekt przy następnym odświeżeniu dziennika.");return;}
   komunikat("");naglowek(P);
   renderCzeka(P);renderPracownicy(P);renderPrzeglad(P);renderProjekty(P);renderSkok(P);
   przywrocOtwarcia();zastosujWidok();gradientPaska();
