@@ -3,19 +3,19 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 :root{
-  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;--s7:#6250d6;--s8:#e34948;--szmaragd:#059669;--kosmos:#7c3aed;--amarant:#d6007d;--lawenda:#8b7fd4;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#008300;--s7:#6250d6;--s8:#e34948;--szmaragd:#059669;--kosmos:#7c3aed;--amarant:#d6007d;--lawenda:#8b7fd4;--pomarancz:#ea580c;
   --page:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#6a6862;--grid:#e1e0d9;--axis:#c3c2b7;--link:#1f66bd;
   --border:rgba(11,11,11,.10);--ok-text:#006300;--hover:rgba(11,11,11,.05);
   --good:#0ca30c;--warn:#fab219;--serious:#ec835a;--crit:#d03b3b;
   --r:14px;color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#0ca30c;--s7:#9085e9;--s8:#e66767;--szmaragd:#10b981;--kosmos:#a78bfa;--amarant:#f0479e;--lawenda:#b3a8f0;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#0ca30c;--s7:#9085e9;--s8:#e66767;--szmaragd:#10b981;--kosmos:#a78bfa;--amarant:#f0479e;--lawenda:#b3a8f0;--pomarancz:#fb923c;
   --page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--axis:#383835;--link:#3987e5;
   --border:rgba(255,255,255,.10);--ok-text:#0ca30c;--hover:rgba(240,239,236,.07);color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#0ca30c;--s7:#9085e9;--s8:#e66767;--szmaragd:#10b981;--kosmos:#a78bfa;--amarant:#f0479e;--lawenda:#b3a8f0;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#0ca30c;--s7:#9085e9;--s8:#e66767;--szmaragd:#10b981;--kosmos:#a78bfa;--amarant:#f0479e;--lawenda:#b3a8f0;--pomarancz:#fb923c;
   --page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--axis:#383835;--link:#3987e5;
   --border:rgba(255,255,255,.10);--ok-text:#0ca30c;--hover:rgba(240,239,236,.07);color-scheme:dark;
 }
@@ -453,7 +453,7 @@ const rolaKolor=r=>{const x=ROLE.find(z=>z.nazwa===r);return x?x.kolor:"var(--mu
 function kolorProjektu(p,i,n){
   if(n>8&&i>=7)return"var(--muted)";
   let id=p.kolorId;
-  if(!/^(s[1-8]|szmaragd|kosmos|amarant|lawenda)$/.test(id)){let h=0;for(const c of p.nazwa)h=(h*31+c.charCodeAt(0))>>>0;id="s"+(h%8+1);}
+  if(!/^(s[1-8]|szmaragd|kosmos|amarant|lawenda|pomarancz)$/.test(id)){let h=0;for(const c of p.nazwa)h=(h*31+c.charCodeAt(0))>>>0;id="s"+(h%8+1);}
   return`var(--${id})`;
 }
 function mapaDni(lista,pole){const m={};for(const z of lista)m[z.dzien]=(m[z.dzien]||0)+liczba(z[pole]);return m;}
@@ -1017,7 +1017,6 @@ function renderPrzeglad(P){
   const okno=el("div",{class:"kafel szeroki",id:"okno"},budujOkno(P));okno.style.setProperty("--k","var(--s4)");
   sek.replaceChildren(el("h2",{},"Przegląd"),
     el("div",{class:"kafle"},
-      kafel("Czeka na Ciebie",String(czeka),czeka?odm(czeka,"sprawa","sprawy","spraw"):"wszystko załatwione","var(--s2)","czeka"),
       kafel("Projekty",String(P.length),"w podróży: "+wPodrozy+(P.length?" · zobacz projekty":""),"var(--s1)",P.length?"projekty-sekcja":null),
       kafel("Zużycie, 7 dni",fKompakt.format(tok7),"tokeny","var(--s7)"),
       kafel("Commity, 7 dni",fLiczba.format(com7),odm(com7,"commit","commity","commitów"),"var(--s3)"),
@@ -1263,9 +1262,9 @@ let PROJ=null,PSIG="",OSTSIG=null;
 function zmienilo(){const sig=PSIG+"§"+JSON.stringify([PRACOWNICY,UKLAD,POSTEP]);if(sig===OSTSIG)return false;OSTSIG=sig;return true;}
 function wczytajProjekt(){try{return localStorage.getItem("dziennik.projekt")||"";}catch(e){return"";}}
 function zapiszProjekt(){try{localStorage.setItem("dziennik.projekt",PROJ);}catch(e){}}
-const SEKCJE=[["czeka","czeka"],["pracownicy","pracownicy"],["przeglad","przeglad"],["projekty-sekcja","projekty"]];
+const SEKCJE=[["pracownicy","pracownicy"],["przeglad","przeglad"],["projekty-sekcja","projekty"]];
 function podswietlPasek(){
-  const prog=innerWidth<720?84:24;let akt="czeka";
+  const prog=innerWidth<720?84:24;let akt=PRACOWNICY?"pracownicy":"przeglad";
   for(const[id,nazwa]of SEKCJE){const e=$(id);if(e&&!e.hidden&&e.getBoundingClientRect().top<=prog)akt=nazwa;}
   if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)akt="projekty";
   document.querySelectorAll("#skok button").forEach(b=>{
@@ -1278,7 +1277,7 @@ function zastosujWidok(){
   const P=ostatnieP;if(!P.length)return;
   if(PROJ===null)PROJ=wczytajProjekt();
   if(!P.some(p=>p.klucz===PROJ))PROJ=P[0].klucz;
-  $("czeka").hidden=false;$("przeglad").hidden=false;$("projekty-sekcja").hidden=false;$("pracownicy").hidden=!PRACOWNICY;
+  $("przeglad").hidden=false;$("projekty-sekcja").hidden=false;$("pracownicy").hidden=!PRACOWNICY;
   document.querySelectorAll("#projekty .panel").forEach(x=>{x.hidden=x.id!=="p-"+PROJ;});
   document.querySelectorAll("#klocki button").forEach(b=>{const on=b.dataset.proj===PROJ;b.classList.toggle("aktywny",on);b.setAttribute("aria-pressed",String(on));});
   podswietlPasek();poRenderze();
@@ -1290,11 +1289,6 @@ function wybierzPanel(id){
   else cel=$(id);
   if(cel&&!cel.hidden){try{cel.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){cel.scrollIntoView();}}
 }
-// „Czeka” liczy się jako obejrzane, gdy sekcja jest widoczna na ekranie
-if("IntersectionObserver"in window)new IntersectionObserver(en=>{
-  const bylo=czekaOtwarta;czekaOtwarta=en.some(e=>e.isIntersecting);
-  if(czekaOtwarta&&!bylo)planujWidziane();
-}).observe($("czeka"));
 function renderSkok(P){
   const czeka=P.reduce((a,p)=>a+p.czeka.length,0),nowe=nowePytania(P);
   const przycisk=(id,tekst,kolor,dodatki)=>{
@@ -1302,7 +1296,6 @@ function renderSkok(P){
     if(kolor)b.style.setProperty("--pk",kolor);return b;
   };
   $("skok").replaceChildren(...[
-    przycisk("czeka","Czeka",null,[el("span",{class:"licznik"+(czeka?"":" zero")},String(czeka)),nowe?el("span",{class:"znacznik-nowe"},"nowe"):null]),
     PRACOWNICY?przycisk("pracownicy","Pracownicy"):null,
     przycisk("przeglad","Przegląd"),
     ...grupujProgramy(P).flatMap(g=>[g.nazwa?el("div",{class:"skok-program"},g.nazwa):null,
@@ -1320,10 +1313,10 @@ function render(P){
   P.sort((a,b)=>a.nazwa.localeCompare(b.nazwa,"pl"));
   P.forEach((p,i)=>{p.kolor=kolorProjektu(p,i,P.length);});
   ostatnieP=P;
-  const sekcje=["czeka","pracownicy","przeglad","projekty-sekcja"].map($);$("skok").hidden=!P.length;
+  const sekcje=["pracownicy","przeglad","projekty-sekcja"].map($);$("skok").hidden=!P.length;
   if(!P.length){sekcje.forEach(x=>{x.hidden=true;x.replaceChildren();});naglowek(P);komunikat("Na razie brak danych. Klapek zapisze tu swój projekt przy następnym odświeżeniu dziennika.");return;}
   komunikat("");naglowek(P);
-  renderCzeka(P);renderPracownicy(P);renderPrzeglad(P);renderProjekty(P);renderSkok(P);
+  renderPracownicy(P);renderPrzeglad(P);renderProjekty(P);renderSkok(P);
   przywrocOtwarcia();zastosujWidok();gradientPaska();
 }
 let DZIEN=kluczDnia(new Date());

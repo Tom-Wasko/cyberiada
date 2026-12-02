@@ -63,6 +63,7 @@
 - 2026-12-02 · Nowy projekt **Trurl** (dawniej „cyberiada lite”): prosty program do pracy z AI nad jednym projektem dla osób, dla których AI to „magiczne pudełko”; osobne repo `Tom-Wasko/trurl`, publiczne od razu; prowadzi go zwykły kierownik projektu cyberiady; formę (mody Claude Code albo własna aplikacja) szef wybierze po researchu (średni, 15–20 źródeł, z definicją „drogi”) i próbach; kolory: lekka lawenda, krem, delikatnie, opcjonalny ciemny motyw; na razie tylko Claude Code (inne subskrypcje odłożone); dopasowanie pod LIFELAB koleżanki później. Po Trurlu: co przenieść do cyberiady (Z17).
 - 2026-12-02 · Rola **Archi** zmienia nazwę na **Klapek** (od Klapaucjusza z „Cyberiady”) we wszystkich projektach cyberiady: kierownik projektu to Klapek.
 - 2026-12-02 · Program w dzienniku: tylko grupowanie listy projektów pod nagłówkami programów (Levas: lukrum, revas, zwzt; cyberiada: cyberiada, trurl), bez sum.
+- 2026-12-02 · Kolory w dzienniku: cyberiada pomarańczowa (`pomarancz`), Trurl dostaje dawny kolor cyberiady (`kosmos`); sekcja „Czeka na Ciebie” usunięta ze strony. Podróż 08 zamknięta (szef: „wszystko działa”; może ją wznowić).
 
 ## Archiego
 - 2026-11-21 · `wiedza/` przeniesiona do `dokumentacja/wiedza/`, tak jak w szablonie projektu; reszta struktury

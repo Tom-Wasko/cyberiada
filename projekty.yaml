@@ -1,5 +1,5 @@
 # Rejestr projektów cyberiady (czyta: klapek.py, instalator, dziennik).
-# kolor: s1..s8 (paleta dziennika) albo szmaragd, kosmos, amarant, lawenda, stały dla projektu; bez pola: z nazwy.
+# kolor: s1..s8 (paleta dziennika) albo szmaragd, kosmos, amarant, lawenda, pomarancz, stały dla projektu; bez pola: z nazwy.
 # sciezka: względem katalogu bazowego komputera; gospodarz: komputer, na którym żyje Klapek projektu.
 # od: RRRR-MM-DD = start projektu: wcześniejsze sesje w folderze się nie liczą, praca do pierwszej podróży idzie do niej.
 # przed: false = wcześniejsza praca (sprzed pierwszej podróży) liczy się w dzienniku jako „poza podróżą”, nie „przed systemem pracy”.
@@ -16,7 +16,7 @@ projekty:
     sciezka: cyberiada
     repo: Tom-Wasko/cyberiada
     gospodarz: TOMEK-PC
-    kolor: kosmos
+    kolor: pomarancz
     program: cyberiada
   lukrum:
     opis: Gra edukacyjna na lekcje WOS
@@ -45,5 +45,5 @@ projekty:
     sciezka: trurl
     repo: Tom-Wasko/trurl
     gospodarz: TOMEK-PC
-    kolor: lawenda
+    kolor: kosmos
     program: cyberiada
