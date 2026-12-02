@@ -3,7 +3,6 @@
 # sciezka: względem katalogu bazowego komputera; gospodarz: komputer, na którym żyje Archi projektu.
 # od: RRRR-MM-DD = start projektu: wcześniejsze sesje w folderze się nie liczą, praca do pierwszej podróży idzie do niej.
 # przed: false = wcześniejsza praca (sprzed pierwszej podróży) liczy się w dzienniku jako „poza podróżą”, nie „przed systemem pracy”.
-# archi: imię sesji Archiego projektu (domyślnie archi-<projekt>), też polecenie w terminalu.
 # Projekt w folderze innego projektu (zwzt w lukrum): rodzic go nie liczy drugi raz (commity i sesje), wykrywane po sciezka.
 dziennik: https://claude.ai/artifact/5c5LeHX3ohn5qRanw6XyoT
 
@@ -42,4 +41,3 @@ projekty:
     repo: Tom-Wasko/trurl
     gospodarz: TOMEK-PC
     kolor: lawenda
-    archi: klapek  # imię Archiego Trurla (sesja i polecenie `klapek`)
