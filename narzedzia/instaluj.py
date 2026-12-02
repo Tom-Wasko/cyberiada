@@ -7,7 +7,7 @@
   python -X utf8 narzedzia/instaluj.py --bez-pamieci        dodatkowo wyłącza auto-pamięć
 
 Robi: dowiązania ~/.claude/{rules,agents,skills/<skill>} do repo, scalenie ~/.claude/settings.json
-(kopia zapasowa; też statusLine → narzedzia/statusline.py, gdy nie ma innego), zaufanie folderom projektów w ~/.claude.json (kopia zapasowa), polecenie `archi` w PATH.
+(kopia zapasowa; też statusLine → narzedzia/statusline.py, gdy nie ma innego), zaufanie folderom projektów w ~/.claude.json (kopia zapasowa), polecenie `klapek` (i stary alias `archi`) w PATH.
 """
 from __future__ import annotations
 
@@ -238,7 +238,7 @@ def sciezka_path(sprawdz: bool) -> None:
             wartosc, typ = "", winreg.REG_EXPAND_SZ
         czesci = [c for c in wartosc.split(";") if c]
         if any(Path(c).resolve() == BIN.resolve() for c in czesci if c.strip()):
-            ok(f"{BIN} (polecenie archi)")
+            ok(f"{BIN} (polecenia klapek i archi)")
         elif sprawdz:
             zle(f"brak {BIN} w PATH")
         else:

@@ -12,7 +12,7 @@ Jedno-dwa zdania: po co ta podróż.
 ## Wątki
 | Wątek | Kto | Plik | Stan |
 |---|---|---|---|
-| nazwa | wyko / Archi | `watek-nazwa.md` | plan / w toku / scalony / odłożony |
+| nazwa | wyko / Klapek | `watek-nazwa.md` | plan / w toku / scalony / odłożony |
 
 ## Podsumowanie
 <!-- Na końcu: co zrobione, co odłożone (→ Zadania.md), koszt (narzedzia/zuzycie.py). -->

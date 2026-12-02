@@ -1,6 +1,6 @@
 ---
 name: hej
-description: W trybie szkoła przełącza stan szefa – „jestem” (Archi pyta okienkiem) albo „znikam” (Archi pracuje sam).
+description: W trybie szkoła przełącza stan szefa – „jestem” (Klapek pyta okienkiem) albo „znikam” (Klapek pracuje sam).
 disable-model-invocation: true
 ---
 Polecenie: `/hej`. Przełącza stan w trybie szkoła (opis: `C:/Users/PC/cyberiada/role/tryby.md`).

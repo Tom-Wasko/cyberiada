@@ -1,8 +1,8 @@
-"""Hook PostToolUse (Bash) dla sesji wyko i Archiego: po udanym `git commit` każe zapisać postęp do dziennika.
+"""Hook PostToolUse (Bash) dla sesji wyko i Klapka: po udanym `git commit` każe zapisać postęp do dziennika.
 
-Podpięty przez `--settings` w `wyko.py` (narzedzia/wyko/ustawienia.json) i `archi.py` (narzedzia/archi/ustawienia.json).
+Podpięty przez `--settings` w `wyko.py` (narzedzia/wyko/ustawienia.json) i `klapek.py` (narzedzia/klapek/ustawienia.json).
 Czyta JSON hooka ze stdin, sam liczy dane z gita i wypisuje gotową instrukcję (additionalContext).
-Wyko zapisuje dokument `postep/<sesja>`; Archi dodatkowo generuje i zapisuje dokument projektu.
+Wyko zapisuje dokument `postep/<sesja>`; Klapek dodatkowo generuje i zapisuje dokument projektu.
 Każdy błąd: cisza (hook nigdy nie przeszkadza w pracy).
 """
 from __future__ import annotations
@@ -56,7 +56,7 @@ def instrukcja(wejscie: dict) -> str | None:
         return None
     cwd = Path(wejscie.get("cwd") or ".")
     sesja = tytul_sesji(Path(wejscie["transcript_path"])) if wejscie.get("transcript_path") else None
-    if not sesja or not sesja.startswith(("wyko-", "archi-")):
+    if not sesja or not sesja.startswith(("wyko-", "klapek-", "archi-")):
         return None
     znaleziony = projekt_dla(cwd)
     projekt = znaleziony[0] if znaleziony else cwd.name.lower()
@@ -64,7 +64,7 @@ def instrukcja(wejscie: dict) -> str | None:
     krok = git(cwd, "log", "-1", "--format=%s")
     if not krok:
         return None
-    rola, watek, commity = "Archi", None, None
+    rola, watek, commity = "Klapek", None, None
     m = re.fullmatch(rf"wyko-{re.escape(projekt)}-(\d+)-(.+)", sesja)
     if sesja.startswith("wyko-"):
         rola = "wyko"
@@ -81,12 +81,12 @@ def instrukcja(wejscie: dict) -> str | None:
              f"dokumentu (pierwszy raz bez; gdy zapis odmówi z powodu wersji, ponów z wersją podaną w odmowie). "
              f"Nie czytaj dokumentu.")
     rodzice = git(cwd, "rev-list", "--parents", "-n", "1", "HEAD").split()
-    if rola == "Archi" and (len(rodzice) > 2 or krok.lower().startswith("scalenie")):
+    if rola == "Klapek" and (len(rodzice) > 2 or krok.lower().startswith("scalenie")):
         tekst = ("Po scaleniu (zasada podróży, zrób w tej samej turze): odhacz w `plan.md` bieżącej podróży kryteria, "
                  "które mają już dowód, przenieś zadania tego wątku w `Zadania.md` do „Zrobione w tej podróży” i "
                  "zaktualizuj stan wątku w `Stan.md`; jeśli scalony wątek rozszerzył podróż, dopisz kryteria. "
                  + (nastepne_zadanie(cwd) or "") + " ") + tekst
-    if rola == "Archi":
+    if rola == "Klapek":
         tekst += (f" Potem ruchy zadań z dziennika: db_get, path uklad/{projekt}; jeśli jest i ma "
                   f"`ruchy` ({{\"Z9\": \"nastepnie\", ...}}), uruchom `python -X utf8 {CYBERIADA.as_posix()}/narzedzia/dziennik/"
                   f"przenies.py --projekt {projekt} Z9=nastepnie ...`, zacommituj `Zadania.md` i po zapisie projektu "

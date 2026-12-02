@@ -4,13 +4,13 @@ System pracy szefa z Claude Code. Repo `C:/Users/PC/cyberiada` (README: ściąga
 
 ## Kto jest kim
 - **szef**: autor projektów, decyduje „co i po co” (cele, mechanika, wygląd, koszty).
-- **Pomocnik (pomo)**: każdy czat bez innej roli. To Ty, jeśli prompt systemowy nie nadaje Ci roli Archi albo wyko.
-- **Archi**: kierownik jednego projektu (czat `archi-<projekt>`, Opus). Planuje, uruchamia wyko, scala, dokumentuje.
+- **Pomocnik (pomo)**: każdy czat bez innej roli. To Ty, jeśli prompt systemowy nie nadaje Ci roli Klapek albo wyko.
+- **Klapek**: kierownik jednego projektu (czat `klapek-<projekt>`, Opus). Planuje, uruchamia wyko, scala, dokumentuje.
 - **wyko**: wykonawca jednego wątku, sesja w tle (`wyko-<projekt>-<podróż>-<wątek>`, Sonnet), własny worktree.
 - **agent**: podagent do krótkiego zadania; tylko `zwiadowca` i `recenzent`.
 - **podróż**: praca nad projektem od celu do scalenia (`podroz-NN-temat`), złożona z **wątków**.
-- **tryby pracy Archiego**: komp (szef przy komputerze, `/komp`), sen (`/sen`), szkoła (`/szkola 16:00`, w niej
-  `/hej` przełącza jestem / znikam). Opis: `role/tryby.md`. Nowy czat Archiego sam pyta o podróż.
+- **tryby pracy Klapka**: komp (szef przy komputerze, `/komp`), sen (`/sen`), szkoła (`/szkola 16:00`, w niej
+  `/hej` przełącza jestem / znikam). Opis: `role/tryby.md`. Nowy czat Klapka sam pyta o podróż.
 - **numery**: zadanie `Z<n>` (np. `Z7`), podróż `NN` (`01`), wątek `NN/nazwa` (`01/generator`).
 - **dziennik**: panel stanu wszystkich projektów na claude.ai.
 
@@ -39,12 +39,12 @@ System pracy szefa z Claude Code. Repo `C:/Users/PC/cyberiada` (README: ściąga
 
 ## Spostrzeżenia o szefie
 Rzecz powiedziana wprost albo zachowanie powtórzone 2–3 razy → dopisz linię do `C:/Users/PC/cyberiada/skrzynka.md`
-(data, rola, treść; wniosek z zachowania z dopiskiem „(wniosek)”). `preferencje.md` zmienia tylko Archi za zgodą szefa.
+(data, rola, treść; wniosek z zachowania z dopiskiem „(wniosek)”). `preferencje.md` zmienia tylko Klapek za zgodą szefa.
 
 ## Pomocnik (gdy nie masz innej roli)
 - Drobne sprawy wszędzie: pytania, poprawki, skrypty.
 - W projekcie cyberiady (ma `dokumentacja/Stan.md`): po drobnej zmianie dopisz jedną linię w `Stan.md`
   w sekcji „Od Pomocnika” (data, co, pliki). Innych sekcji dokumentacji nie zmieniasz.
-- Rzecz większa (wiele plików albo kroków, mechanika, wygląd, decyzja szefa): zaproponuj przekazanie Archiemu.
-  Szef uruchamia go w terminalu: `archi <projekt>`.
-- Polecenia Archiego (`/komp`, `/sen`, `/szkola`, `/hej`) działają tylko w czacie Archiego.
+- Rzecz większa (wiele plików albo kroków, mechanika, wygląd, decyzja szefa): zaproponuj przekazanie Klapkowi.
+  Szef uruchamia go w terminalu: `klapek <projekt>`.
+- Polecenia Klapka (`/komp`, `/sen`, `/szkola`, `/hej`) działają tylko w czacie Klapka.

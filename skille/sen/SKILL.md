@@ -1,6 +1,6 @@
 ---
 name: sen
-description: Szef idzie spać – tryb sen: krótki plan nocy z szefem, potem Archi pracuje całkiem sam, cały limit 5 h w 5 h, z hamulcem tygodniowym.
+description: Szef idzie spać – tryb sen: krótki plan nocy z szefem, potem Klapek pracuje całkiem sam, cały limit 5 h w 5 h, z hamulcem tygodniowym.
 disable-model-invocation: true
 ---
 Polecenie: `/sen`. Tryb sen (opis: `C:/Users/PC/cyberiada/role/tryby.md`, część „Sen i szkoła”).

@@ -7,7 +7,7 @@
 Skąd dane (każdy plik może nie istnieć: wtedy puste pola):
   dokumentacja/Stan.md       puls, bieżąca podróż, tabela wątków, „Czeka na szefa”
   dokumentacja/Zadania.md    zadania (w toku, następnie, zaplanowane, zrobione w tej podróży, odłożone)
-  dokumentacja/Decyzje.md    decyzje szefa i Archiego
+  dokumentacja/Decyzje.md    decyzje szefa i Klapka
   dokumentacja/podroze/NN-temat/plan.md   podróże: kryteria, wątki, historia
   dokumentacja/Kalendarz.md  kamienie milowe (linia `- RRRR-MM-DD · nazwa (· uwagi)`)
   ~/.claude/projects         zużycie tokenów (przez zuzycie.py): dni, role, okno 5 h
@@ -145,7 +145,7 @@ def bez_kresek(t: str | None) -> str | None:
 
 def czytaj_stan(projekt: Path) -> dict:
     wstep, sek = sekcje(czytaj(projekt / "dokumentacja" / "Stan.md"))
-    m = re.search(r"Archi żył:[ \t]*(.*)", "\n".join(wstep))
+    m = re.search(r"(?:Klapek|Archi) żył:[ \t]*(.*)", "\n".join(wstep))
     puls = m.group(1).strip() if m else ""
     podroz = None
     for w in sekcja(sek, "Podróż"):
@@ -202,11 +202,11 @@ def czytaj_decyzje(projekt: Path) -> dict:
             m = re.match(r"(\d{4}-\d{2}-\d{2})\s*·\s*(.*)", tekst)
             wynik.append({"data": m.group(1), "tresc": m.group(2)} if m else {"data": None, "tresc": tekst})
         return wynik
-    return {"szefa": lista("Szefa"), "archiego": lista("Archiego")}
+    return {"szefa": lista("Szefa"), "klapka": lista("Klapka") or lista("Archiego")}  # Archiego = stary nagłówek
 
 
 def czytaj_zadania(projekt: Path) -> dict:
-    """Zadania z Zadania.md według sekcji. Zadania między sekcjami przesuwa Archi, generator tylko czyta."""
+    """Zadania z Zadania.md według sekcji. Zadania między sekcjami przesuwa Klapek, generator tylko czyta."""
     _, sek = sekcje(czytaj(projekt / "dokumentacja" / "Zadania.md"))
     return {k: [sklej(p) for p in punkty(sekcja(sek, n))]
             for k, n in (("w_toku", "W toku"), ("nastepnie", "Następnie"), ("zaplanowane", "Zaplanowane"),
@@ -307,7 +307,7 @@ def zbuduj_watek(projekt: Path, katalog: Path, numer: str, nazwa: str, kto: str 
     if not plik or plik.startswith("("):
         plik = f"watek-{krotka}.md"
     plik_wateku = katalog / plik
-    ma_galaz = bool(re.fullmatch(r"[\w-]+(/[\w-]+)?", nazwa)) and nazwa.lower() != "archi"
+    ma_galaz = bool(re.fullmatch(r"[\w-]+(/[\w-]+)?", nazwa)) and nazwa.lower() not in ("archi", "klapek")
     sc = scalenie(projekt, galaz, nazwa) if ma_galaz else None
     scalono = sc[0] if sc else None
     start = ((start_galezi(projekt, galaz) if ma_galaz else None) or (sc[1] if sc else None)
@@ -320,13 +320,13 @@ def zbuduj_watek(projekt: Path, katalog: Path, numer: str, nazwa: str, kto: str 
 
 
 def kto_watku(nazwa: str, numer: str, kto_plan: str | None, s: dict, sesje: set[str], projekt: str) -> str:
-    """Kto pracuje: kolumna „Kto” (plan, potem Stan.md), `Archi` dla wiersza „Archi”, `wyko`, gdy w logach jest
+    """Kto pracuje: kolumna „Kto” (plan, potem Stan.md), `Klapek` dla wiersza „Klapek” (też starego „Archi”), `wyko`, gdy w logach jest
     sesja wyko-<projekt>-NN-<nazwa> (albo kolumna „Sesja” zaczyna się od wyko-); inaczej „nie wiadomo”."""
     kto = bez_kresek(kto_plan) or s.get("kto")
     if kto:
         return kto
-    if nazwa.strip().lower() == "archi":
-        return "Archi"
+    if nazwa.strip().lower() in ("archi", "klapek"):
+        return "Klapek"
     krotka = nazwa.split("/")[-1]
     if f"wyko-{projekt}-{numer}-{krotka}" in sesje or (s.get("sesja") or "").startswith("wyko-"):
         return "wyko"
@@ -372,8 +372,8 @@ def rola(sesja: str, agent: bool, model: str = "") -> str:
         return "Fable"
     if agent:
         return "agenci"
-    if sesja.startswith("archi-"):
-        return "Archi"
+    if sesja.startswith(("klapek-", "archi-")):
+        return "Klapek"
     return "wyko" if sesja.startswith("wyko-") else "pomo"
 
 
@@ -422,7 +422,7 @@ DNI_AKTYWNOSCI = 7
 def aktywnosc(projekt: Path, nazwa: str, teraz: datetime, katalog: Path | None, wsz: list | None = None,
               pomin: Sequence[Path] = ()) -> list[dict]:
     """Odcinki pracy sesji z ostatnich 7 dni. Nowy odcinek zaczyna się po przerwie dłuższej niż 30 minut;
-    wpisy agentów liczą się do sesji, która ich wywołała. Archi pierwszy, potem wg pierwszego startu."""
+    wpisy agentów liczą się do sesji, która ich wywołała. Klapek pierwszy, potem wg pierwszego startu."""
     granica = teraz - timedelta(days=DNI_AKTYWNOSCI)
     czasy: dict[str, list[datetime]] = defaultdict(list)
     wsz = wszystkie_wpisy(katalog) if wsz is None else wsz
@@ -445,7 +445,7 @@ def aktywnosc(projekt: Path, nazwa: str, teraz: datetime, katalog: Path | None, 
                       "watek": f"{m.group(1)}/{m.group(2)}" if m else None,
                       "odcinki": [[a.isoformat(timespec="seconds"), b.isoformat(timespec="seconds")]
                                   for a, b in odcinki]})
-    wynik.sort(key=lambda x: (x["rola"] != "Archi", x["odcinki"][0][0]))
+    wynik.sort(key=lambda x: (x["rola"] != "Klapek", x["odcinki"][0][0]))
     return wynik
 
 

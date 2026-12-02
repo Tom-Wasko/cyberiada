@@ -42,3 +42,23 @@
 
 ## Raport
 <!-- Pisze wyko na końcu. -->
+
+**Zrobione (Z18):**
+- `git mv`: `narzedzia/archi.py` → `klapek.py`, `role/archi.md` → `klapek.md`, `narzedzia/archi/` → `narzedzia/klapek/`, `bin/archi.cmd` → `bin/klapek.cmd`; nowy `bin/archi.cmd` jako alias z komentarzem „stara nazwa”.
+- `klapek.py`: sesja `klapek-<projekt>`; gdy jej nie ma, a jest `archi-<projekt>`, wznawia starą. Komunikaty i docstring po nowemu.
+- Rozpoznawanie obu przedrostków: `generuj.py` (rola, puls „Klapek żył:” / „Archi żył:”, wiersz „Archi”/„Klapek” w planach), `pracownicy.py`, `hook_commit.py`, `analiza.py` (rodzaj `klapek`, klucz `klapek_kontekst`). Rola w danych: `"Klapek"`.
+- Dane JSON decyzji: klucz `archiego` → `klapka` (generator czyta nagłówek „Klapka”, a gdy go brak, stary „Archiego”). Strona czyta `klapka` albo stare `archiego`; rolę `"Archi"` z danych historycznych pokazuje jako Klapka (`rolaN`). Dokumenty `postep/archi-*` w bazie nietknięte.
+- `wyko.py`: pole `**Klapek:**` albo stare `**Archi:**`, domyślnie `klapek-<projekt>`; `szablony/watek.md` tak samo.
+- Teksty (odmiana: Klapka, Klapkowi, Klapkiem, o Klapku): `zasady/*`, `role/*`, `skille/*`, `szablony/**` (m.in. „Klapek żył:”, „## Klapka”), `README.md` (ściągawka + wiersz o aliasie `archi`), `narzedzia/dziennik/README.md`, `strona.html` (CRLF zachowane), `projekty.yaml` (komentarze), `dokumentacja/wiedza/claude-code.md` (tylko ścieżki), schemat w `watek-generator.md`.
+- Nie ruszone celowo: `dokumentacja/wiedza/{archiwum-tempa,testy,tokeny,telefon}.md` (historia, pomiary, cytaty), `Decyzje.md`, `Stan.md`, `Zadania.md`, `skrzynka.md`, podróże 01–07 (poza schematem), `testy/dane/*` (stare formaty jako test zgodności).
+- `instaluj.py`: tylko komunikaty (BIN w PATH zawiera `klapek.cmd` i `archi.cmd`); pełnego instalatora nie uruchamiałem. `--sprawdz` w worktree zgłasza brak PATH i linków, bo wskazują na główny katalog repo (to nie błąd zmiany).
+
+**Dowody:**
+- `python -X utf8 -m unittest discover -s narzedzia/dziennik/testy` → `Ran 127 tests in 13.091s` / `OK` (nowe: puls „Klapek żył” i stary „Archi żył”, rola `klapek-x` i `archi-x`, nowa sesja `--name klapek-p`, wznowienie `klapek-p` i starej `archi-p`).
+- `klapek.py --pokaz lukrum` → `Wznawiam archi-lukrum ... --resume 704ff682-...` (istnieje stara sesja; brak starej → `--name klapek-lukrum`, test).
+- `wyko.py watek-klapek.md --pokaz` → `Klapek to sesja archi-cyberiada`, sesja `wyko-cyberiada-08-klapek`.
+- `zasady/baza.md`: 50 linii (limit 100); `zasady/preferencje.md`: 405 słów (limit 500).
+- `node --check` skryptu strony → kod 0.
+- `git grep -n "Archi\b\|archi-"` (z wyłączeniami z briefu): zostają tylko: zgodność wsteczna w kodzie (`analiza.py:92`, `generuj.py:148,375`, `hook_commit.py:59`, `pracownicy.py:25`, `strona.html:449`, `klapek.py:2,48,49`, `wyko.py:85`), wiersz o aliasie w `README.md:4,16`, testy zgodności i dane testowe (`testy/*`), komentarz `projekty.yaml` (po poprawce już czysto), oraz historia w `dokumentacja/wiedza/{archiwum-tempa,telefon,testy,tokeny}.md`. Pełna lista (62 linii): `_robocze` nie zapisywałem, wynik powtarzalny tym grepem.
+
+**Propozycje:** komputer szefa: po scaleniu `klapek.cmd` pojawi się w PATH sam (folder `bin` już tam jest). Nazwy plików `postep/archi-*` w bazie zostają, nowe będą `postep/klapek-*`.

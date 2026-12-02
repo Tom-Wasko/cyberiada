@@ -15,4 +15,4 @@ Polecenie: `/nowy-projekt $ARGUMENTS`. Szablon: `C:/Users/PC/cyberiada/szablony/
    gospodarz = nazwa tego komputera), commit w repo cyberiady.
 5. Zaufanie folderowi: `python -X utf8 C:/Users/PC/cyberiada/narzedzia/instaluj.py --zaufaj`.
 6. Repo: `gh repo create Tom-Wasko/<nazwa> --private --source <folder> --push` (tylko po zgodzie z punktu 1).
-7. Powiedz szefowi: w nowym terminalu `archi <nazwa>`.
+7. Powiedz szefowi: w nowym terminalu `klapek <nazwa>`.
