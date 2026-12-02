@@ -9,8 +9,8 @@ Tryb: komp od 18:10
 | Wątek | Kto | Stan | Gałąź |
 |---|---|---|---|
 | 08/program | wyko | w toku (Z14) | `worktree-podroz-08-program` |
-| 08/trurl | Archi | w toku (Z15) | `main` |
-| 08/zapis | Archi | plan (Z16) | `main` |
+| 08/trurl | Archi | scalony (Z15): `C:/Users/PC/trurl`, github.com/Tom-Wasko/trurl | `main` |
+| 08/zapis | Archi | w toku (Z16) | `main` |
 
 ## Czeka na szefa
 

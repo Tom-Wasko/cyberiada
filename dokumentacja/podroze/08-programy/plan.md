@@ -8,7 +8,7 @@ Program jako poziom nad projektami w dzienniku i start nowego projektu Trurl (pr
 ## Kryteria sukcesu (zatwierdzone przez szefa)
 - [ ] projekty pogrupowane w programy w dzienniku
 - [ ] Trurl w dzienniku w programie cyberiada
-- [ ] repo Trurla na GitHubie, kierownik Trurla startuje
+- [x] repo Trurla na GitHubie, kierownik Trurla startuje
 - [ ] Archi nazywa się Klapek wszędzie
 - [ ] zapis dziennika po commicie działa
 
@@ -16,8 +16,8 @@ Program jako poziom nad projektami w dzienniku i start nowego projektu Trurl (pr
 | Wątek | Kto | Plik | Stan |
 |---|---|---|---|
 | program | wyko | `watek-program.md` | w toku |
-| trurl | Archi | — | w toku |
-| zapis | Archi | — | plan |
+| trurl | Archi | — | scalony |
+| zapis | Archi | — | w toku |
 
 ## Podsumowanie
 <!-- Na końcu: co zrobione, co odłożone (→ Zadania.md), koszt (narzedzia/zuzycie.py). -->
