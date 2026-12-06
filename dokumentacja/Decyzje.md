@@ -65,6 +65,7 @@
 - 2026-12-02 · Program w dzienniku: tylko grupowanie listy projektów pod nagłówkami programów (Levas: lukrum, revas, zwzt; cyberiada: cyberiada, trurl), bez sum.
 - 2026-12-02 · Kolory w dzienniku: cyberiada pomarańczowa (`pomarancz`), Trurl dostaje dawny kolor cyberiady (`kosmos`); sekcja „Czeka na Ciebie” usunięta ze strony. Podróż 08 zamknięta (szef: „wszystko działa”; może ją wznowić).
 - 2026-12-02 · Dziennik: projekt bez otwartego okna Klapka ma 💤 (szary) zamiast znaczka trybu; tryb pokazuje się tylko przy czynnym Klapku.
+- 2026-12-06 · Dziennik domyślnie ciemny (szef: „chcę ciemny”); przycisk ☀️/🌙 w nagłówku przełącza motyw, przeglądarka go pamięta.
 
 ## Archiego
 - 2026-11-21 · `wiedza/` przeniesiona do `dokumentacja/wiedza/`, tak jak w szablonie projektu; reszta struktury
