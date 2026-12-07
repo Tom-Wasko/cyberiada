@@ -71,3 +71,26 @@ Częściowo.
   - `/compact`: 160k → 22k kontekstu, pierwsza tura po nim ok. 158 tys.
   - Wnioski dla temp: mniej i większe wątki (start = 1/5 kosztu), praca seriami bez pauz, drobiazgi na Haiku,
     Opus high tylko gdy trzeba (2,6× Sonnet medium na turę).
+
+## Testy Z10 (07.12.2026): ustawienia wyko na prawdziwych zadaniach
+Narzędzie `narzedzia/eksperyment/` powtórzyło 4 zadania z historii (2 małe, 2 duże); pełny raport `_robocze/eksperyment/raport.md`.
+18 przebiegów, 13 z pełnym pomiarem; koszt 7,55M ważonych + 1,29M na oceny. Każde ustawienie zmierzone 1–2 razy, więc to wskazówka, nie pewnik.
+
+| zadanie | ustawienie | tokeny ważone | czas | ocena | testy |
+|---|---|---|---|---|---|
+| małe | Haiku low | 0,03M | 7 min | 4 | OK |
+| małe | Haiku medium | 0,04M | 10 min | 4 | OK |
+| małe | Sonnet low | 0,17M | 12 min | 5 | OK |
+| małe | Sonnet medium / high | 0,19M / 0,24M | 12 / 8 min | 4 / 4 | OK |
+| duże | Sonnet low | 0,35M | 4 min | 3,5 | OK |
+| duże | Sonnet medium | 0,43M | 9 min | 4 | OK |
+| duże | Sonnet medium, autocompact 120k | 0,60M | 10 min | 4 | OK |
+| duże | Sonnet high | 0,73M | 8 min | 4 | OK |
+
+Wnioski:
+- Duże zadania: Sonnet medium jest najlepszy, bo low obniża jakość, a high kosztuje 1,7× więcej bez lepszej oceny.
+- Autocompact 120k nic nie daje i kosztuje 1,4× więcej.
+- Małe zadania: Haiku ma ocenę 4 za ok. 1/6 kosztu Sonneta; Sonnet low daje ocenę 5.
+- Opus (1 przebieg) przerwany przez limit, bez wyniku.
+- Limit 5 h kończy się przy 3 przebiegach naraz po ok. 1,5 h.
+- Plik limitu nie odświeża się, gdy nikt nie patrzy na pasek stanu, więc `tryb.py` w tym czasie pokazuje stare dane.
