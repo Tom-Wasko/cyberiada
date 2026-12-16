@@ -15,6 +15,6 @@ Analiza, jak cyberiada może mu służyć, i krótka prezentacja na spotkanie 17
 | Wątek | Kto | Plik | Stan |
 |---|---|---|---|
 | analiza (Z20) | Klapek | `analiza.md` | gotowy |
-| prezentacja (Z21) | Klapek | `prezentacja.html`, `prezentacja.pdf`, `sciaga.md` | gotowy |
+| prezentacja (Z21) | Klapek | `prezentacja.html` (PDF i zrzuty dziennika: `_robocze/kapitan/`), `sciaga.md` | gotowy |
 
 ## Podsumowanie
