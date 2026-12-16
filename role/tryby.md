@@ -16,7 +16,7 @@ Decyzja szefa 26.11 (`Decyzje.md` w cyberiadzie). Tryb jest zapisany w `Stan.md`
 | Cel | szybko, bo szef ma mało czasu | cały limit 5 h zużyty w 5 h, bez przestojów | praca rozłożona do końca ramy |
 | Hamulec | brak | tygodniowy | tygodniowy |
 | Pytania | okienkiem od razu; plan mode przy planowaniu | brak; bierzesz zadania bez decyzji szefa | „znikam”: do „Czeka na szefa” + push, praca idzie dalej; „jestem”: okienkiem |
-| wyko | Sonnet medium, high przy `Rodzaj: trudny`; zadanie wolno dzielić na kilku | Sonnet low przy `Rodzaj: mechaniczny`, inaczej medium; autocompact 120k; duże wątki | jak w śnie |
+| wyko | Sonnet medium, high przy `Rodzaj: trudny`; zadanie wolno dzielić na kilku | Sonnet low przy `Rodzaj: mechaniczny`, inaczej medium; autocompact 200k (testy Z10); duże wątki | jak w śnie |
 | Ile wyko | ile trzeba | według `tryb.py`, najwyżej 3 | według `tryb.py`, najwyżej 3 |
 | Scalanie | `main` + push | gałąź `podroz-NN`, bez push | jak w śnie |
 

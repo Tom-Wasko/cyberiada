@@ -30,7 +30,7 @@ def ustawienia_trybu(tryb: str, tresc: str) -> dict:
     rodzaj = rodzaj.group(1).lower() if rodzaj else ""
     if tryb == "komp":
         return {"model": "sonnet", "effort": "high" if rodzaj == "trudny" else "medium", "autocompact": "200k"}
-    return {"model": "sonnet", "effort": "low" if rodzaj == "mechaniczny" else "medium", "autocompact": "120k"}
+    return {"model": "sonnet", "effort": "low" if rodzaj == "mechaniczny" else "medium", "autocompact": "200k"}
 
 
 def wspolne_flagi(model: str, effort: str = "medium", autocompact: str = "200k") -> list[str]:

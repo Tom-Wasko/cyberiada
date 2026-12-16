@@ -233,7 +233,7 @@ class TestWyko(unittest.TestCase):
         self.assertEqual(wyko.ustawienia_trybu("komp", trudny)["effort"], "high")
         self.assertEqual(wyko.ustawienia_trybu("komp", mech)["effort"], "medium")
         for t in ("sen", "szkola"):
-            self.assertEqual(wyko.ustawienia_trybu(t, mech), {"model": "sonnet", "effort": "low", "autocompact": "120k"})
+            self.assertEqual(wyko.ustawienia_trybu(t, mech), {"model": "sonnet", "effort": "low", "autocompact": "200k"})
             self.assertEqual(wyko.ustawienia_trybu(t, trudny)["effort"], "medium")
             self.assertEqual(wyko.ustawienia_trybu(t, nic)["effort"], "medium")
 
