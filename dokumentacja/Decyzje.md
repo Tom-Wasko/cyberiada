@@ -68,6 +68,7 @@
 - 2026-12-06 · Dziennik tylko w ciemnym motywie, bez przełącznika (przycisk psuł pasek na górze; szef: „gdy był tylko ciemny motyw”).
 - 2026-12-07 · Testy Z10 wracają dziś: start po zakończeniu pracy klapek-revas, budżet ok. 1–1,5 limitu 5 h, do 16:00.
 - 2026-12-16 · Po testach Z10: wyko w śnie i szkole z autocompact 200k zamiast 120k (120k kosztował 1,4× więcej bez zysku); dalsze testy, gdy szef powie.
+- 2026-12-16 · Podróż 09 „kapitan”: nauczyciel szefa to **Kapitan**; pokazujemy cyberiadę i Trurla, ale Trurl jest za bardzo okrojony dla Kapitana, więc potrzebny jest inny sposób w ramach cyberiady; dziś analiza i PDF (6–8 slajdów rzeczowo), polecenie dopiero po spotkaniu.
 
 ## Archiego
 - 2026-11-21 · `wiedza/` przeniesiona do `dokumentacja/wiedza/`, tak jak w szablonie projektu; reszta struktury

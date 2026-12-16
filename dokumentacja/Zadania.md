@@ -2,7 +2,7 @@
 <!-- Zadanie = linia `- Z<n> · treść`. Numer kolejny, nigdy nie używany ponownie (zostaje przy przeniesieniu
 i odłożeniu). W toku = ktoś teraz nad nim pracuje; Następnie = rozplanowane w podróży; Zrobione w tej podróży
 czyści Archi na końcu podróży (trafiają do podsumowania). -->
-Następny numer: Z20
+Następny numer: Z22
 
 ## W toku
 
@@ -11,6 +11,8 @@ Następny numer: Z20
 ## Zaplanowane
 
 ## Zrobione w tej podróży
+- Z20 · Analiza: cyberiada dla Kapitana (nauczyciel szefa: Claude Code, bez kodowania, większy projekt); co pasuje, co przeszkadza, propozycja poziomu „kapitan” i nazw; polecenie po spotkaniu.
+- Z21 · Prezentacja PDF 6–8 slajdów na spotkanie z Kapitanem (17.12) + ściąga z pytaniami i odpowiedziami.
 
 ## Odłożone
 - Z17 · (szef 02.12) Po skończeniu Trurla przemyśleć, co z niego dodać do cyberiady.

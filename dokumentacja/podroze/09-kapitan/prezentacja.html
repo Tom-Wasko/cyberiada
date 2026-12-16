@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Cyberiada</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+:root { --tlo:#14110f; --karta:#1f1a17; --linia:#3a312b; --tekst:#f3ece6; --cichy:#b3a79d; --pom:#ff8a3d; --lawenda:#b9a7ff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--tlo); color: var(--tekst); font-family: "Segoe UI", system-ui, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.s { width: 1280px; height: 720px; padding: 64px 80px; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+.s:last-child { page-break-after: auto; }
+.nr { position: absolute; right: 80px; bottom: 40px; color: var(--cichy); font-size: 16px; }
+.znak { position: absolute; left: 80px; bottom: 40px; color: var(--pom); font-size: 16px; letter-spacing: .08em; }
+h1 { font-size: 72px; font-weight: 700; letter-spacing: -.02em; }
+h2 { font-size: 44px; font-weight: 700; margin-bottom: 36px; letter-spacing: -.01em; }
+h2 em, h1 em { font-style: normal; color: var(--pom); }
+p.lead { font-size: 28px; color: var(--cichy); line-height: 1.4; max-width: 980px; }
+ul { list-style: none; font-size: 26px; line-height: 1.45; }
+ul li { padding-left: 30px; position: relative; margin-bottom: 14px; }
+ul li::before { content: ""; position: absolute; left: 0; top: 15px; width: 12px; height: 12px; border-radius: 3px; background: var(--pom); }
+.siatka { display: grid; gap: 20px; }
+.k { background: var(--karta); border: 1px solid var(--linia); border-radius: 16px; padding: 24px 26px; }
+.k h3 { font-size: 26px; margin-bottom: 8px; }
+.k p { font-size: 20px; color: var(--cichy); line-height: 1.4; }
+.k.ak { border-color: var(--pom); }
+.k.lw { border-color: var(--lawenda); }
+.k.lw h3 { color: var(--lawenda); }
+.strz { display: flex; align-items: stretch; gap: 14px; }
+.strz .st { align-self: center; }
+.krok { flex: 1; background: var(--karta); border: 1px solid var(--linia); border-radius: 14px; padding: 20px 18px; text-align: center; }
+.krok b { display: block; font-size: 24px; margin-bottom: 6px; }
+.krok span { font-size: 18px; color: var(--cichy); line-height: 1.35; display: block; }
+.st { color: var(--pom); font-size: 30px; }
+table { border-collapse: collapse; font-size: 22px; width: 100%; }
+th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--linia); vertical-align: top; }
+th { color: var(--cichy); font-weight: 600; font-size: 19px; }
+td:first-child { color: var(--cichy); width: 22%; }
+.duza { font-size: 56px; font-weight: 700; color: var(--pom); line-height: 1; }
+.pod { font-size: 19px; color: var(--cichy); margin-top: 8px; line-height: 1.35; }
+.uwaga { margin-top: auto; font-size: 20px; color: var(--cichy); border-left: 4px solid var(--pom); padding-left: 16px; line-height: 1.4; margin-bottom: 44px; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="s" style="justify-content:center">
+  <h1>Cyberiada</h1>
+  <p class="lead" style="margin-top:20px">System, w którym AI prowadzi projekt jak zespół:<br>kierownik, wykonawcy, plan i pamięć w plikach.</p>
+  <p class="lead" style="margin-top:56px;font-size:24px">Problem: przy dużym projekcie zwykły czat z AI się gubi.<br>
+  Zapomina ustalenia, miesza wątki, a człowiek nie wie, co już zrobione.</p>
+  <div class="znak">CYBERIADA</div><div class="nr">1</div>
+</section>
+
+<!-- 2 -->
+<section class="s">
+  <h2>Kto co robi</h2>
+  <div class="siatka" style="grid-template-columns:repeat(4,1fr)">
+    <div class="k ak"><h3>Szef</h3><p>Człowiek. Decyduje <b>co i po co</b>: cele, funkcje, wygląd, koszty.</p></div>
+    <div class="k"><h3>Klapek</h3><p>Kierownik projektu (AI). Rozmawia z szefem, planuje, sprawdza, pilnuje całości.</p></div>
+    <div class="k"><h3>wyko</h3><p>Wykonawcy (AI) w tle. Każdy robi jeden kawałek pracy, potem raport.</p></div>
+    <div class="k"><h3>Dziennik</h3><p>Strona ze stanem wszystkich projektów, także na telefonie.</p></div>
+  </div>
+  <p class="uwaga">Wszystko, co ustalone, jest zapisane w plikach projektu: stan, zadania, decyzje.<br>Nowa rozmowa zaczyna dokładnie tam, gdzie skończyła się poprzednia.</p>
+  <div class="znak">CYBERIADA</div><div class="nr">2</div>
+</section>
+
+<!-- 3 -->
+<section class="s">
+  <h2>Jak wygląda praca: <em>podróż</em></h2>
+  <div class="strz">
+    <div class="krok"><b>Cel</b><span>Klapek pyta, co i po co. Pytania z gotowymi opcjami.</span></div><div class="st">→</div>
+    <div class="krok"><b>Kryteria</b><span>Kilka krótkich warunków „gotowe, gdy…”.</span></div><div class="st">→</div>
+    <div class="krok"><b>Wątki</b><span>Praca podzielona na kawałki dla wyko.</span></div><div class="st">→</div>
+    <div class="krok"><b>Sprawdzenie</b><span>Testy i dowód, nie samo „działa”.</span></div><div class="st">→</div>
+    <div class="krok"><b>Scalenie</b><span>Gotowa wersja i dokumentacja.</span></div>
+  </div>
+  <ul style="margin-top:44px">
+    <li><b>Tryb komp:</b> jestem przy komputerze, pytania od razu.</li>
+    <li><b>Tryb sen i szkoła:</b> AI pracuje samo, pytania czekają na mnie.</li>
+  </ul>
+  <div class="znak">CYBERIADA</div><div class="nr">3</div>
+</section>
+
+<!-- 4 -->
+<section class="s">
+  <h2>Co to już dało</h2>
+  <div class="siatka" style="grid-template-columns:repeat(3,1fr);margin-bottom:28px">
+    <div class="k"><div class="duza">5</div><p class="pod">projektów, m.in. LUKRUM (gra na WOS) i finał REVAS</p></div>
+    <div class="k"><div class="duza">9</div><p class="pod">podróży w samej cyberiadzie od 21.11.2026</p></div>
+    <div class="k"><div class="duza">1,4×</div><p class="pod">tyle płaciliśmy za złe ustawienie, zanim testy to wykryły</p></div>
+  </div>
+  <ul>
+    <li>Praca w nocy i w czasie lekcji, rano gotowe wyniki do obejrzenia.</li>
+    <li>Koszty mierzone: 18 prób na prawdziwych zadaniach, dobrane najtańsze dobre ustawienia.</li>
+  </ul>
+  <div class="znak">CYBERIADA</div><div class="nr">4</div>
+</section>
+
+<!-- 5 -->
+<section class="s">
+  <h2>Dwa wejścia</h2>
+  <div class="siatka" style="grid-template-columns:1fr 1fr">
+    <div class="k ak" style="padding:32px"><h3>Cyberiada</h3><p>Pełny system do dużych projektów. Kierownik, wykonawcy w tle, tryby, dziennik.<br><br>Dla kogoś, kto chce, żeby coś dużego naprawdę powstało.</p></div>
+    <div class="k lw" style="padding:32px"><h3>Trurl</h3><p>Dodatek do Claude Code dla zupełnie początkujących. Jeden mały projekt, krok po kroku.<br><br>Uczy, jak pracować z AI świadomie, a nie traktować go jak magiczne pudełko.</p></div>
+  </div>
+  <p class="uwaga">Trurl jest za mały na duży program. Dlatego dla Pana proponuję cyberiadę w prostszej odmianie.</p>
+  <div class="znak">CYBERIADA</div><div class="nr">5</div>
+</section>
+
+<!-- 6 -->
+<section class="s">
+  <h2>Propozycja: poziom <em>kapitan</em></h2>
+  <table>
+    <tr><th></th><th>Poziom szefa (mój)</th><th>Poziom kapitana</th></tr>
+    <tr><td>Język</td><td>techniczny</td><td>prosto, bez żargonu</td></tr>
+    <tr><td>Decyzje</td><td>co, po co i czasem jak</td><td>tylko co i po co, zawsze z opcjami</td></tr>
+    <tr><td>Sprawdzanie</td><td>czytam kod</td><td>uruchamiam wersję i patrzę, czy działa</td></tr>
+    <tr><td>Wersje</td><td>git, gałęzie</td><td>„wersja 3 z 18.12”, reszta ukryta</td></tr>
+    <tr><td>Koszty</td><td>wiele wykonawców</td><td>1–2 wykonawców, hamulec od początku</td></tr>
+  </table>
+  <p class="uwaga">Ten sam system, inny profil: AI wie, z kim rozmawia, i dopasowuje się do tego.</p>
+  <div class="znak">CYBERIADA</div><div class="nr">6</div>
+</section>
+
+<!-- 7 -->
+<section class="s">
+  <h2>Pana pomysł krok po kroku</h2>
+  <div class="strz">
+    <div class="krok"><b>1. Opis</b><span>Co program ma robić. Najpierw 1–2 najważniejsze funkcje.</span></div><div class="st">→</div>
+    <div class="krok"><b>2. Plan</b><span>Klapek dzieli na podróże i pyta o wybory.</span></div><div class="st">→</div>
+    <div class="krok"><b>3. Budowa</b><span>Wykonawcy piszą kod, także w nocy.</span></div><div class="st">→</div>
+    <div class="krok"><b>4. Próba</b><span>Pan uruchamia i mówi, co zmienić.</span></div><div class="st">→</div>
+    <div class="krok"><b>5. Następna funkcja</b><span>Kolejna podróż.</span></div>
+  </div>
+  <p class="uwaga">Własny program z podobnymi funkcjami, zbudowany od zera, jest w porządku: prawo chroni kod, grafikę i nazwę,<br>
+  a nie sam pomysł (dyrektywa UE 2009/24/WE). Nie kopiujemy cudzego kodu, grafik ani tekstów.</p>
+  <div class="znak">CYBERIADA</div><div class="nr">7</div>
+</section>
+
+<!-- 8 -->
+<section class="s" style="justify-content:center">
+  <h2>Co dalej</h2>
+  <ul>
+    <li>Sprawdzić, jaki plan Claude Pan ma (od niego zależy, ile pracy zmieści się w limicie).</li>
+    <li>Wybrać pierwszą funkcję programu na próbę.</li>
+    <li>Przygotuję poziom kapitana i prostą instalację.</li>
+    <li>Wspólna próba na Pana komputerze.</li>
+  </ul>
+  <p class="lead" style="margin-top:48px">Pytania?</p>
+  <div class="znak">CYBERIADA</div><div class="nr">8</div>
+</section>
+
+</body>
+</html>
