@@ -1,7 +1,7 @@
 """Łatka dokumentu dziennika: tylko zmiany od ostatniego wysłania, żeby zapis po commicie był tani.
 
-  python -X utf8 narzedzia/dziennik/latka.py --projekt lukrum     # _robocze/dziennik/lukrum.json → projekty/lukrum
-  python -X utf8 narzedzia/dziennik/latka.py --projekt lukrum --pelny   # cały dokument (set), np. po nieudanym zapisie
+  python -X utf8 narzedzia/dziennik/latka.py --projekt mojprojekt     # _robocze/dziennik/mojprojekt.json → projekty/mojprojekt
+  python -X utf8 narzedzia/dziennik/latka.py --projekt mojprojekt --pelny   # cały dokument (set), np. po nieudanym zapisie
 
 Wypisuje jedną linię JSON: operację dla narzędzia bazy (`db_write`: op, path, data) albo `{"brak_zmian": true}`.
 Baza scala `merge` w głąb (pole po polu), listy podmienia w całości, a `{"__delete__": true}` usuwa pole

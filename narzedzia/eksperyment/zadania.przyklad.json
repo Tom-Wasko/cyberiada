@@ -1,0 +1,31 @@
+{
+  "_opis": "PRZYKŁAD formatu. Prawdziwy plik leży w _robocze/eksperyment/zadania.json (poza gitem; ma pierwszeństwo). Zadania z historii projektu do powtórzenia w różnych ustawieniach: start = commit startowy (rodzic wątku), wzorzec = scalenie, z którego bierzemy diff wzorcowy i brief (sekcja Brief pliku wątku), oryginal = sesja wyko z logów.",
+  "zadania": [
+    {
+      "id": "przyklad",
+      "wielkosc": "male",
+      "projekt": "mojprojekt",
+      "repo": "../mojprojekt",
+      "start": "<hash commitu startowego>",
+      "wzorzec": "<hash scalenia>",
+      "plik_watku": "dokumentacja/podroze/01-temat/watek-nazwa.md",
+      "python": "python",
+      "testy_cwd": ".",
+      "testy": [
+        "{python}",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover"
+      ],
+      "oryginal": {
+        "czas_min": 11,
+        "wazone_mln": 0.36,
+        "pliki": 2,
+        "linie": 29
+      },
+      "uzasadnienie": "Przykład: opis, dlaczego to zadanie jest dobrą próbą."
+    }
+  ]
+}

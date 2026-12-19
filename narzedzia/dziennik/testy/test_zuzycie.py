@@ -24,11 +24,11 @@ def sesja(katalog: Path, nazwa: str, cwd: str) -> None:
 class TestFiltrProjektu(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = Path(tempfile.mkdtemp())
-        self.projekt = self.tmp / "lukrum"
+        self.projekt = self.tmp / "mojprojekt"
         (self.projekt / ".claude" / "worktrees" / "w").mkdir(parents=True)
         sesja(self.tmp / "sesje", "archi", str(self.projekt))
         sesja(self.tmp / "sesje", "wyko", str(self.projekt / ".claude" / "worktrees" / "w"))
-        sesja(self.tmp / "sesje", "obcy", str(self.tmp / "lukrum2"))
+        sesja(self.tmp / "sesje", "obcy", str(self.tmp / "mojprojekt2"))
 
     def nazwy(self, projekt: Path) -> set[str]:
         return {w["sesja"] for w in zuzycie.wpisy(projekt, self.tmp / "sesje")}
@@ -41,9 +41,9 @@ class TestFiltrProjektu(unittest.TestCase):
 
     def test_nazwa_z_rejestru(self) -> None:
         stare = zuzycie.projekty
-        zuzycie.projekty = lambda: {"lukrum": self.projekt}
+        zuzycie.projekty = lambda: {"mojprojekt": self.projekt}
         try:
-            self.assertEqual(zuzycie.folder_projektu("lukrum"), self.projekt)
+            self.assertEqual(zuzycie.folder_projektu("mojprojekt"), self.projekt)
             self.assertEqual(zuzycie.folder_projektu(str(self.tmp)), self.tmp)
         finally:
             zuzycie.projekty = stare

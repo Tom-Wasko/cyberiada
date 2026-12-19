@@ -1,8 +1,8 @@
 """Uruchamia wyko: sesję Claude Code w tle na jeden wątek podróży.
 
 Użycie (Klapek, z folderu projektu albo z dowolnego miejsca):
-  python -X utf8 C:/Users/PC/cyberiada/narzedzia/wyko.py <plik wątku> [--tryb komp|sen|szkola] [--model sonnet] [--effort medium] [--pokaz]
-  python -X utf8 C:/Users/PC/cyberiada/narzedzia/wyko.py --wznow <id albo nazwa sesji> [--pokaz]
+  python -X utf8 ~/.claude/cyberiada/narzedzia/wyko.py <plik wątku> [--tryb komp|sen|szkola] [--model sonnet] [--effort medium] [--pokaz]
+  python -X utf8 ~/.claude/cyberiada/narzedzia/wyko.py --wznow <id albo nazwa sesji> [--pokaz]
 
 Plik wątku: <projekt>/dokumentacja/podroze/NN-temat/watek-<nazwa>.md, zatwierdzony commitem.
 Sesja: wyko-<projekt>-<NN>-<nazwa>, worktree .claude/worktrees/podroz-NN-<nazwa>,
@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tryb import tryb_nazwa, tryb_ze_stanu  # noqa: E402
-from wspolne import CYBERIADA, agenci_w_tle, claude_exe, projekt_dla  # noqa: E402
+from wspolne import CYBERIADA, agenci_w_tle, claude_exe, projekt_dla, ustawienia_z_szablonu  # noqa: E402
 
 ROLA = CYBERIADA / "role" / "wyko.md"
 USTAWIENIA = CYBERIADA / "narzedzia" / "wyko" / "ustawienia.json"
@@ -35,7 +35,7 @@ def ustawienia_trybu(tryb: str, tresc: str) -> dict:
 
 def wspolne_flagi(model: str, effort: str = "medium", autocompact: str = "200k") -> list[str]:
     return ["--model", model, "--effort", effort, "--autocompact", autocompact, "--no-chrome",
-            "--permission-mode", "auto", "--settings", str(USTAWIENIA),
+            "--permission-mode", "auto", "--settings", str(ustawienia_z_szablonu(USTAWIENIA)),
             "--append-system-prompt-file", str(ROLA)]
 
 

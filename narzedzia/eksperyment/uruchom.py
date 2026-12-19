@@ -24,14 +24,16 @@ from pathlib import Path
 NARZEDZIA = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(NARZEDZIA))
 import zuzycie  # noqa: E402
-from wspolne import SESJE_DIR, claude_exe  # noqa: E402
+from wspolne import CLAUDE_DIR, CYBERIADA, DOM, SESJE_DIR, claude_exe, polecenie_commit  # noqa: E402
 from wyko import wspolne_flagi  # noqa: E402
 
 EKS = Path(__file__).resolve().parent
 KORZEN = NARZEDZIA.parent
+ZADANIA = next((p for p in (KORZEN / "_robocze" / "eksperyment" / "zadania.json", EKS / "zadania.json") if p.is_file()),
+                EKS / "zadania.przyklad.json")  # prawdziwy plik leży w _robocze (poza gitem)
 WYNIKI = KORZEN / "_robocze" / "eksperyment" / "wyniki.jsonl"
-KATALOG = Path.home() / "eksperyment"  # poza każdym repo: sesja nie wczyta CLAUDE.md z folderu nadrzędnego
-LIMIT_PLIK = Path.home() / ".claude" / "cyberiada-limit.json"
+KATALOG = DOM / "eksperyment"  # poza każdym repo: sesja nie wczyta CLAUDE.md z folderu nadrzędnego
+LIMIT_PLIK = CLAUDE_DIR / "cyberiada-limit.json"
 BUDZET = 45_000_000
 DO = "2026-11-29T16:00"
 LIMIT_ZDROWY_MIN = 15
@@ -45,7 +47,7 @@ MAX_DIFF = 40_000
 def w_repo(sciezka: Path) -> bool:
     """Czy folder leży w jakimś repo albo w folderze cyberiady (sesja wczytałaby stamtąd CLAUDE.md)."""
     p = sciezka.resolve()
-    cyberiada = Path.home().resolve() / "cyberiada"
+    cyberiada = CYBERIADA.resolve()
     return any((x / ".git").exists() or x == cyberiada for x in [p, *p.parents])
 
 
@@ -245,7 +247,7 @@ def prompt_przebiegu(brief: str, zadanie: dict) -> str:
     return (
         "To jest zadanie do wykonania w tym repozytorium (jest to kopia do eksperymentu: nie ma pliku wątku ani raportu, "
         "brief jest poniżej). Zrób zadanie z briefu, uruchom testy i zacommituj zmiany "
-        "(`git -c user.name=Tom-Wasko commit`, bez dopisków o AI). Nie rób zrzutów ekranu i nie uruchamiaj serwerów. "
+        f"(`{polecenie_commit()}`, bez dopisków o AI). Nie rób zrzutów ekranu i nie uruchamiaj serwerów. "
         f"Nie ma sieci i zdalnego repo; nie pisz do plików poza tym repozytorium.\n"
         f"Testy uruchamiasz poleceniem (katalog: {zadanie['testy_cwd']}): {testy}\n"
         "Na końcu odpowiedz krótko: co zrobiłeś i wynik testów.\n\n"
@@ -494,7 +496,7 @@ def pokaz(przebiegi: list[dict], ctx: Kontekst, zrobione: set[str]) -> None:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Eksperyment Z10: powtórki prawdziwych zadań w różnych ustawieniach.")
     p.add_argument("--plan", type=Path, default=EKS / "plan.json")
-    p.add_argument("--zadania", type=Path, default=EKS / "zadania.json")
+    p.add_argument("--zadania", type=Path, default=ZADANIA)
     p.add_argument("--wyniki", type=Path, default=WYNIKI)
     p.add_argument("--katalog", type=Path, default=KATALOG, help="gdzie powstają kopie (poza repo)")
     p.add_argument("--budzet", type=parsuj_budzet, default=BUDZET, help="stop: suma ważonych (np. 45M, 2M)")

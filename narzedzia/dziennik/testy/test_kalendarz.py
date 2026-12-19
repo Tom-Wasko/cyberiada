@@ -1,4 +1,4 @@
-"""Testy: kalendarz kamieni milowych, projekty zagnieżdżone (zwzt w lukrum) i pole `przed: false`.
+"""Testy: kalendarz kamieni milowych, projekty zagnieżdżone (podprojekt w projekcie) i pole `przed: false`.
 
   python -X utf8 -m unittest discover -s narzedzia/dziennik/testy -v
 """

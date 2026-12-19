@@ -14,6 +14,7 @@ sys.path.insert(0, str(EKS))
 sys.path.insert(0, str(EKS.parent))
 import raport  # noqa: E402
 import uruchom  # noqa: E402
+from wspolne import CYBERIADA  # noqa: E402
 
 ZADANIA = [
     {"id": "a", "wielkosc": "male", "projekt": "x", "repo": "r", "start": "s", "wzorzec": "w", "plik_watku": "p",
@@ -40,12 +41,14 @@ class TestPlan(unittest.TestCase):
         self.assertEqual(p[0]["wielkosc"], "male")
 
     def test_pliki_planu_i_zadan_sa_spojne(self) -> None:
-        zadania = json.loads((EKS / "zadania.json").read_text(encoding="utf-8"))["zadania"]
-        self.assertEqual({z["wielkosc"] for z in zadania}, {"male", "duze"})
-        self.assertEqual(sum(z["wielkosc"] == "male" for z in zadania), 2)
+        zadania = json.loads((EKS / "zadania.przyklad.json").read_text(encoding="utf-8"))["zadania"]
         for z in zadania:
             for k in ("start", "wzorzec", "plik_watku", "testy", "uzasadnienie", "repo"):
                 self.assertTrue(z.get(k), (z["id"], k))
+        prawdziwy = uruchom.ZADANIA  # plany odwołują się do id prawdziwych zadań (plik poza gitem)
+        if prawdziwy.name == "zadania.przyklad.json":
+            return
+        zadania = json.loads(prawdziwy.read_text(encoding="utf-8"))["zadania"]
         for nazwa in ("plan.json", "plan-proba.json"):
             plan = json.loads((EKS / nazwa).read_text(encoding="utf-8"))
             self.assertTrue(uruchom.rozwin_plan(plan, zadania), nazwa)
@@ -143,7 +146,7 @@ class TestPomocnicze(unittest.TestCase):
         tmp = Path(tempfile.mkdtemp())
         (tmp / ".git").mkdir()
         self.assertTrue(uruchom.w_repo(tmp / "x"))
-        self.assertTrue(uruchom.w_repo(Path.home() / "cyberiada" / "x"))
+        self.assertTrue(uruchom.w_repo(CYBERIADA / "x"))
         self.assertFalse(uruchom.w_repo(Path(tempfile.mkdtemp()) / "x"))
 
     def test_polecenie_uzywa_wspolnych_flag_wyko(self) -> None:

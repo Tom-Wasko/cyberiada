@@ -1,9 +1,9 @@
 """Baza zużycia: tokeny z lokalnych dzienników sesji Claude Code (~/.claude/projects), według nazwy sesji.
 
-  python -X utf8 C:/Users/PC/cyberiada/narzedzia/zuzycie.py                 wszystko, według sesji
-  ... --projekt lukrum               tylko sesje projektu: nazwa z projekty.yaml albo folder (z worktree)
+  python -X utf8 ~/.claude/cyberiada/narzedzia/zuzycie.py                 wszystko, według sesji
+  ... --projekt mojprojekt               tylko sesje projektu: nazwa z projekty.yaml albo folder (z worktree)
   ... --od 2026-11-21 [--do 2026-11-22]   zakres dat (UTC, z dziennika)
-  ... --nazwa wyko-lukrum-03          sesje o nazwie zaczynającej się od tego tekstu
+  ... --nazwa wyko-mojprojekt-03          sesje o nazwie zaczynającej się od tego tekstu
   ... --json                          wynik maszynowy (dla dziennika)
 
 Liczby: wejście, zapis do cache, odczyt z cache, wyjście; „ważone” = przybliżony koszt w jednostkach
