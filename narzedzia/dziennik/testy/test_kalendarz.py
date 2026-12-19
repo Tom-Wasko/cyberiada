@@ -34,13 +34,13 @@ class TestKalendarz(unittest.TestCase):
     def test_dobre_linie_posortowane_po_dacie(self):
         self.zapisz("# Kalendarz\n"
                     "<!-- Linia: - RRRR-MM-DD · nazwa (· uwagi) -->\n"
-                    "- 2026-12-07 · Lekcja pilotażowa z nauczycielem WOS · NLO Altum\n"
+                    "- 2026-12-07 · Lekcja pilotażowa z nauczycielem WOS · Szkoła Przykładowa\n"
                     "- 2026-11-30 · Start podróży\n"
                     "- 2026-12-07 · Drugi tego samego dnia\n"
                     "- 2026-12-20 · Konkurs · etap 1 · szkoła\n")
         self.assertEqual(generuj.czytaj_kalendarz(self.projekt), [
             {"data": "2026-11-30", "nazwa": "Start podróży", "uwagi": None},
-            {"data": "2026-12-07", "nazwa": "Lekcja pilotażowa z nauczycielem WOS", "uwagi": "NLO Altum"},
+            {"data": "2026-12-07", "nazwa": "Lekcja pilotażowa z nauczycielem WOS", "uwagi": "Szkoła Przykładowa"},
             {"data": "2026-12-07", "nazwa": "Drugi tego samego dnia", "uwagi": None},
             {"data": "2026-12-20", "nazwa": "Konkurs", "uwagi": "etap 1 · szkoła"}])
 

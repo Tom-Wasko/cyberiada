@@ -10,10 +10,10 @@ Analiza, jak cyberiada może mu służyć, i krótka prezentacja na spotkanie 17
 - [x] analiza poziomu „kapitan” gotowa
 - [x] PDF 6–8 slajdów u szefa
 - [x] ściąga z pytaniami gotowa
-- [ ] repo bez odniesień do szefa (grep pusty)
-- [ ] formularz w instalatorze tworzy profil (próba w pustym katalogu domowym)
-- [ ] u szefa po migracji wszystko działa jak przedtem
-- [ ] Klapek odpowiada w języku rozmówcy
+- [x] repo bez odniesień do szefa (grep pusty)
+- [x] formularz w instalatorze tworzy profil (próba w pustym katalogu domowym)
+- [x] u szefa po migracji wszystko działa jak przedtem
+- [x] Klapek odpowiada w języku rozmówcy
 - [ ] szef ręcznie sprawdził instalację (Z25)
 
 ## Wątki
@@ -21,8 +21,8 @@ Analiza, jak cyberiada może mu służyć, i krótka prezentacja na spotkanie 17
 |---|---|---|---|
 | analiza (Z20) | Klapek | `analiza.md` | gotowy |
 | prezentacja (Z21) | Klapek | `prezentacja.html` (PDF i zrzuty dziennika: `_robocze/kapitan/`), `sciaga.md` | gotowy |
-| profil (Z22, Z23) | wyko | `watek-profil.md` | w toku |
-| teksty (Z22) | Klapek | zasady, role, skille, szablony, README, CLAUDE.md, dokumentacja | w toku |
+| profil (Z22, Z23) | wyko | `watek-profil.md` | scalony 19.12 |
+| teksty (Z22) | Klapek | zasady, role, skille, szablony, README, CLAUDE.md, dokumentacja | gotowy |
 
 Ciąg dalszy od 19.12: pusta cyberiada (profil `~/.cyberiada/`, repo bez danych szefa) i formularz w instalatorze.
 

@@ -36,7 +36,7 @@ Szef odpowiada w czacie Klapka, np. `cyberiada P1: A`. Format:
 Ręcznie, w `dokumentacja/Kalendarz.md` projektu (najwyżej ok. 10 linii; pisze Klapek):
 ```
 # Kalendarz
-- 2026-12-07 · Lekcja pilotażowa z nauczycielem WOS · NLO Altum
+- 2026-12-07 · Lekcja pilotażowa z nauczycielem WOS · Szkoła Przykładowa
 ```
 Linia: `- RRRR-MM-DD · nazwa` i opcjonalnie `· uwagi`; kolejność dowolna (generator sortuje po dacie), linie bez
 daty albo z błędną datą są pomijane. Strona pokazuje „Najbliższe terminy” (5 najbliższych ze wszystkich projektów,

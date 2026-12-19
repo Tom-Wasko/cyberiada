@@ -73,6 +73,7 @@
 - 2026-12-19 · Kapitanowi pomysł się spodobał. Cyberiada domyślnie pusta (bez odniesień do szefa); osobiste dane w lokalnym profilu poza gitem; dokumentacja cyberiady zostaje w repo bez danych osobistych.
 - 2026-12-19 · Formularz w instalatorze (nie w czacie): opis działania + pytania: język, poziom techniczny (sklejone techniczność i doświadczenie), zwracanie się, samodzielność, subskrypcja (ogólnie: dostawca i plan, pod Z24), konto GitHub. Bez pytań o pracę pod nieobecność, dziennik i pierwszy projekt.
 - 2026-12-19 · Uwaga Majstra: Klapek ma odpowiadać w języku rozmówcy (nie zawsze po polsku). Swój projekt Kapitan robi sam, poza cyberiadą; szef ręcznie sprawdzi instalację (Z25).
+- 2026-12-19 · Migracja u szefa: scalić i przenieść od razu; profil: język polski, poziom zaawansowany, „szef”, samodzielność zwykła, GitHub Tom-Wasko, subskrypcja Claude Pro.
 
 ## Archiego
 - 2026-11-21 · `wiedza/` przeniesiona do `dokumentacja/wiedza/`, tak jak w szablonie projektu; reszta struktury

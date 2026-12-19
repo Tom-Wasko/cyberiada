@@ -5,8 +5,6 @@ czyści Archi na końcu podróży (trafiają do podsumowania). -->
 Następny numer: Z26
 
 ## W toku
-- Z22 · Pusta cyberiada: osobiste dane (preferencje, rejestr projektów, ścieżki, autor commitów, dziennik) w lokalnym profilu `~/.cyberiada/`, repo bez odniesień do szefa; Klapek odpowiada w języku rozmówcy.
-- Z23 · Formularz w instalatorze: krótki opis działania + 6 pytań (język, poziom techniczny, zwracanie się, samodzielność, subskrypcja: dostawca i plan, konto GitHub) → profil.
 
 ## Następnie
 - Z25 · Szef ręcznie sprawdza świeżą instalację według README (czyste konto albo drugi komputer): formularz, profil, pierwsze `klapek`.
@@ -15,6 +13,8 @@ Następny numer: Z26
 - Z24 · Inne subskrypcje: cyberiada dostosowuje się do subskrypcji z profilu (dostawca i plan): tempo, liczba wyko, hamulec kosztów.
 
 ## Zrobione w tej podróży
+- Z22 · Pusta cyberiada: osobiste dane (preferencje, rejestr projektów, ścieżki, autor commitów, dziennik) w lokalnym profilu `~/.cyberiada/`, repo bez odniesień do szefa; Klapek odpowiada w języku rozmówcy.
+- Z23 · Formularz w instalatorze: krótki opis działania + 6 pytań (język, poziom techniczny, zwracanie się, samodzielność, subskrypcja: dostawca i plan, konto GitHub) → profil.
 - Z20 · Analiza: cyberiada dla Kapitana (nauczyciel szefa: Claude Code, bez kodowania, większy projekt); co pasuje, co przeszkadza, propozycja poziomu „kapitan” i nazw; polecenie po spotkaniu.
 - Z21 · Prezentacja PDF 6–8 slajdów na spotkanie z Kapitanem (17.12) + ściąga z pytaniami i odpowiedziami.
 

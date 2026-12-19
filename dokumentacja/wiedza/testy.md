@@ -20,6 +20,7 @@ Przy aktualizacji Claude Code powtórz testy oznaczone ⟳.
 | T4 Skille z telefonu (22.11) | ✓ | Szef napisał `/hejo` w czacie Remote Control na telefonie; skill uruchomił się w sesji archi-cyberiada jak z klawiatury. |
 | T5 Narzut startu zwiadowcy (22.11) | ✓ | Pierwsza tura agenta `zwiadowca` (Haiku): 6,3 tys. tokenów kontekstu, całe zadanie 7,6 tys. (log `subagents/*.jsonl`). Dla porównania sesja wyko `--bg`: 47,6 tys. Zwiadowca jest tani; drogi jest start sesji, nie agenta. |
 | T6 % limitu w statusline (22.11) | ✓ (źródło) | Skrypt statusline dostaje `rate_limits.five_hour.used_percentage` i `.resets_at`, też `seven_day.*` (plany Pro/Max, po pierwszej odpowiedzi API) oraz `context_window.used_percentage`. Źródło: https://code.claude.com/docs/en/statusline. Statusline na tym komputerze jeszcze nie ustawiony. |
+| T20 Język rozmówcy (19.12) | ✓ | Po zmianie `baza.md` („Odpowiadaj w języku rozmówcy”) i z profilem szefa (polski domyślny) `claude -p "Hi! In one sentence: what is a git branch?" --model haiku` odpowiedział po angielsku. |
 
 ### Narzut startu (pomiar z logów)
 - Sesja `-p`, Haiku, folder bez CLAUDE.md: 27,5k tokenów kontekstu na start.
