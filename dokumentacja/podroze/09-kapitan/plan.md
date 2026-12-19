@@ -28,3 +28,9 @@ Analiza, jak cyberiada może mu służyć, i krótka prezentacja na spotkanie 17
 Ciąg dalszy od 19.12: pusta cyberiada (profil `~/.cyberiada/`, repo bez danych szefa) i formularz w instalatorze.
 
 ## Podsumowanie
+Zamknięta 2026-12-19 (szef).
+- **Zrobione:** Z20 analiza, Z21 prezentacja PDF i ściąga (spotkanie 17.12), Z22 pusta cyberiada (profil `~/.cyberiada/`,
+  repo bez danych szefa, język rozmówcy), Z23 formularz w instalatorze, Z25 instalator na dwuklik `zainstaluj.bat`
+  (sprawdzony przez szefa od zera), Z26 aktualizacja przy starcie `klapek`.
+- **Odłożone:** Z24 inne subskrypcje (Zaplanowane).
+- **Koszt (od 16.12):** ważone ok. 8,2 mln tokenów (Klapek Opus 7,6 mln, wyko Sonnet 0,6 mln).
