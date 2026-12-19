@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from aktualizuj import zapytaj as zapytaj_o_aktualizacje  # noqa: E402
 from wspolne import (CYBERIADA, claude_exe, komputer, projekt_dla, projekty, sesja_o_nazwie,  # noqa: E402
                      ustawienia_z_szablonu)
 
@@ -27,6 +28,8 @@ TRYBY = {"komp", "sen", "szkola", "hej"}
 def main(argv: list[str]) -> int:
     pokaz = "--pokaz" in argv
     argv = [a for a in argv if a != "--pokaz"]
+    if not pokaz:
+        zapytaj_o_aktualizacje()  # pyta tylko, gdy na GitHubie jest nowa wersja
     znane = projekty()
     if not argv:
         tutaj = projekt_dla(Path.cwd())

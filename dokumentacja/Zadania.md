@@ -2,17 +2,18 @@
 <!-- Zadanie = linia `- Z<n> · treść`. Numer kolejny, nigdy nie używany ponownie (zostaje przy przeniesieniu
 i odłożeniu). W toku = ktoś teraz nad nim pracuje; Następnie = rozplanowane w podróży; Zrobione w tej podróży
 czyści Archi na końcu podróży (trafiają do podsumowania). -->
-Następny numer: Z26
+Następny numer: Z27
 
 ## W toku
 
 ## Następnie
-- Z25 · Szef ręcznie sprawdza świeżą instalację według README (czyste konto albo drugi komputer): formularz, profil, pierwsze `klapek`.
 
 ## Zaplanowane
 - Z24 · Inne subskrypcje: cyberiada dostosowuje się do subskrypcji z profilu (dostawca i plan): tempo, liczba wyko, hamulec kosztów.
 
 ## Zrobione w tej podróży
+- Z25 · Szef ręcznie sprawdził świeżą instalację (zainstaluj.bat na dwuklik: pytania, profil, czat Claude); instalator .bat zamiast .ps1, README w 3 krokach.
+- Z26 · Aktualizacja: `klapek` przy starcie pyta T/N tylko, gdy na GitHubie jest nowa wersja (`narzedzia/aktualizuj.py`); `zainstaluj.bat` przy ponownym uruchomieniu też aktualizuje.
 - Z22 · Pusta cyberiada: osobiste dane (preferencje, rejestr projektów, ścieżki, autor commitów, dziennik) w lokalnym profilu `~/.cyberiada/`, repo bez odniesień do szefa; Klapek odpowiada w języku rozmówcy.
 - Z23 · Formularz w instalatorze: krótki opis działania + 6 pytań (język, poziom techniczny, zwracanie się, samodzielność, subskrypcja: dostawca i plan, konto GitHub) → profil.
 - Z20 · Analiza: cyberiada dla Kapitana (nauczyciel szefa: Claude Code, bez kodowania, większy projekt); co pasuje, co przeszkadza, propozycja poziomu „kapitan” i nazw; polecenie po spotkaniu.

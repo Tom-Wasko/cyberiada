@@ -95,3 +95,4 @@
 - 2026-12-19 · Profil w `~/.cyberiada/` (`profil.yaml`, `preferencje.md`, `projekty.yaml`); `~/.claude/rules` jako katalog z dowiązaniami `baza.md` → repo i `preferencje.md` → profil; dowiązanie `~/.claude/cyberiada` → repo, teksty piszą `~/.claude/cyberiada/...`. Słowo „szef” zostaje nazwą roli; `/sen` i `/szkola` bez zmiany nazw. Historii gita nie przepisuję (wymagałoby push --force).
 - 2026-12-19 · Instalator dla ludzi to `zainstaluj.bat` (dwuklik, cmd zamiast .ps1, który Windows otwiera w Notatniku); brakujące programy przez winget / oficjalny skrypt Claude Code za zgodą `T`; cyberiada zawsze w `%USERPROFILE%\cyberiada`; gh opcjonalne.
 - 2026-12-19 (szef) · Instalacja ma być prosta: uruchamiam zainstaluj.bat, odpowiadam na pytania, koniec. Na końcu instalator sam otwiera czat Claude z /nowy-projekt.
+- 2026-12-19 (szef) · Aktualizacja: klapek przy starcie pyta tylko wtedy, gdy jest nowa wersja; ponowne zainstaluj.bat też aktualizuje.

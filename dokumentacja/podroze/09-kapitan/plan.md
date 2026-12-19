@@ -1,6 +1,6 @@
 # Podróż 09: kapitan
 Start: 2026-12-16 · tryb: komp · gałąź: `main`
-Zadania: Z20, Z21, Z22, Z23, Z25
+Zadania: Z20, Z21, Z22, Z23, Z25, Z26
 
 ## Cel
 Nauczyciel szefa (Kapitan) chce „narzędzia do tworzenia projektów z AI” bez umiejętności kodowania.
@@ -14,7 +14,8 @@ Analiza, jak cyberiada może mu służyć, i krótka prezentacja na spotkanie 17
 - [x] formularz w instalatorze tworzy profil (próba w pustym katalogu domowym)
 - [x] u szefa po migracji wszystko działa jak przedtem
 - [x] Klapek odpowiada w języku rozmówcy
-- [ ] szef ręcznie sprawdził instalację (Z25)
+- [x] szef ręcznie sprawdził instalację (Z25)
+- [x] klapek pyta o aktualizację, gdy jest nowa wersja (Z26)
 
 ## Wątki
 | Wątek | Kto | Plik | Stan |

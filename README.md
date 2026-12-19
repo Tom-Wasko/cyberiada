@@ -83,7 +83,7 @@ Później do pracy nad projektem otwierasz PowerShell i wpisujesz `klapek <nazwa
 
 Po instalacji plik z Pobranych można usunąć. Instalator można uruchomić jeszcze raz w każdej chwili:
 niczego nie zepsuje, a brakujące rzeczy naprawi. Zmiana odpowiedzi z pytań: w PowerShell
-`~\cyberiada\zainstaluj.bat --profil`. Aktualizacja cyberiady: `git -C ~\cyberiada pull`.
+`~\cyberiada\zainstaluj.bat --profil`. Aktualizacja: polecenie `klapek` samo pyta, gdy na GitHubie jest nowa wersja (pyta tylko wtedy); można też uruchomić `zainstaluj.bat` jeszcze raz albo `python -X utf8 ~\cyberiada\narzedzia\aktualizuj.py`.
 
 **Co robi instalator** (dla ciekawych): profil `~/.cyberiada/` z odpowiedziami, dowiązania do `~/.claude`
 (w tym `~/.claude/cyberiada` → repo), ustawienia Claude Code (Sonnet medium, tryb auto, blokada drogich agentów,

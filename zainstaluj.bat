@@ -34,7 +34,8 @@ echo.
 
 rem --- 2. Folder cyberiady ---
 if exist "%CEL%\narzedzia\instaluj.py" (
-  echo [OK] Cyberiada jest już w %CEL%.
+  echo [OK] Cyberiada jest już w %CEL%. Pobieram najnowszą wersję...
+  git -C "%CEL%" pull --ff-only --quiet || echo [!] Nie udało się pobrać nowej wersji: instaluję tę, która jest.
 ) else (
   if exist "%CEL%" (
     echo [!] Folder %CEL% istnieje, ale to nie jest cyberiada. Zmień jego nazwę i uruchom instalator jeszcze raz.
