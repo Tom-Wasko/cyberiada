@@ -80,9 +80,16 @@ Potrzebujesz konta Claude z płatnym planem (Pro, Max, Team albo Enterprise): da
      jeśli poprosi o zamknięcie okna i ponowne uruchomienie, zrób to;
    - sam umieści cyberiadę w folderze `C:\Users\<Twoja nazwa>\cyberiada` (nic nie wybierasz);
    - krótko opisze, jak działa cyberiada, i zada 6 pytań (Enter = odpowiedź domyślna).
-4. **Zacznij pracę.** Otwórz PowerShell (menu Start, wpisz „PowerShell”, Enter), wpisz `claude`
-   i zaloguj się kontem Claude. W tym czacie wpisz `/nowy-projekt mojprojekt`, a potem w nowym oknie
-   PowerShell `klapek mojprojekt`.
+4. **Załóż pierwszy projekt.**
+   1. Otwórz PowerShell: menu Start, wpisz „PowerShell”, Enter.
+   2. Wpisz `claude` i naciśnij Enter. Otworzy się czat z Claude (za pierwszym razem zalogujesz się kontem Claude).
+   3. **Dopiero w tym czacie** (nie w samym PowerShell) wpisz `/nowy-projekt mojprojekt`
+      (nazwa bez spacji i polskich liter). Claude założy projekt i powie, kiedy skończy.
+   4. Zamknij czat (`/exit`), a potem w PowerShell wpisz `klapek mojprojekt`. To czat kierownika
+      projektu: od teraz pracujesz w nim.
+
+   Polecenia zaczynające się od `/` działają tylko w czacie Claude. W samym PowerShell wpisujesz tylko
+   `claude` i `klapek <projekt>`.
 
 Po instalacji plik z Pobranych można usunąć. Instalator można uruchomić jeszcze raz w każdej chwili:
 niczego nie zepsuje, a brakujące rzeczy naprawi. Zmiana odpowiedzi z pytań: w PowerShell
