@@ -15,4 +15,4 @@ Polecenie: `/nowy-projekt $ARGUMENTS`. Szablon: `~/.claude/cyberiada/szablony/pr
    gospodarz = nazwa tego komputera); plik jest w profilu, poza gitem.
 5. Zaufanie folderowi: `python -X utf8 ~/.claude/cyberiada/narzedzia/instaluj.py --zaufaj`.
 6. Repo: `gh repo create <konto GitHub z preferencji>/<nazwa> --private --source <folder> --push` (tylko po zgodzie z punktu 1).
-7. Powiedz szefowi: w nowym terminalu `klapek <nazwa>`.
+7. Powiedz szefowi prosto: projekt gotowy; od teraz do pracy otwiera PowerShell (menu Start → „PowerShell”) i wpisuje `klapek <nazwa>`; ten czat można zamknąć (`/exit`).

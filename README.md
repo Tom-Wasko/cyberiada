@@ -71,25 +71,15 @@ dokumentacja/  stan, zadania, decyzje i podróże samej cyberiady (jest też pro
 ## Instalacja na nowym komputerze (Windows)
 Potrzebujesz konta Claude z płatnym planem (Pro, Max, Team albo Enterprise): darmowy plan nie obejmuje Claude Code.
 
-1. **Pobierz instalator.** Otwórz stronę https://github.com/Tom-Wasko/cyberiada/blob/main/zainstaluj.bat
-   i kliknij ikonę pobierania („Download raw file”) po prawej, nad treścią pliku. Plik `zainstaluj.bat` trafi do Pobranych.
-2. **Uruchom go.** W Pobranych kliknij `zainstaluj.bat` dwa razy. Jeśli Windows pokaże „System Windows ochronił
-   ten komputer”, kliknij „Więcej informacji”, potem „Uruchom mimo to”.
-3. **Zgadzaj się i odpowiadaj.** Instalator:
-   - sprawdzi Python, Git i Claude Code; brakujące zainstaluje, gdy naciśniesz `T`;
-     jeśli poprosi o zamknięcie okna i ponowne uruchomienie, zrób to;
-   - sam umieści cyberiadę w folderze `C:\Users\<Twoja nazwa>\cyberiada` (nic nie wybierasz);
-   - krótko opisze, jak działa cyberiada, i zada 6 pytań (Enter = odpowiedź domyślna).
-4. **Załóż pierwszy projekt.**
-   1. Otwórz PowerShell: menu Start, wpisz „PowerShell”, Enter.
-   2. Wpisz `claude` i naciśnij Enter. Otworzy się czat z Claude (za pierwszym razem zalogujesz się kontem Claude).
-   3. **Dopiero w tym czacie** (nie w samym PowerShell) wpisz `/nowy-projekt mojprojekt`
-      (nazwa bez spacji i polskich liter). Claude założy projekt i powie, kiedy skończy.
-   4. Zamknij czat (`/exit`), a potem w PowerShell wpisz `klapek mojprojekt`. To czat kierownika
-      projektu: od teraz pracujesz w nim.
+1. **Pobierz instalator:** na stronie https://github.com/Tom-Wasko/cyberiada/blob/main/zainstaluj.bat
+   kliknij ikonę pobierania (strzałka w dół, po prawej nad treścią pliku).
+2. **Kliknij go dwa razy.** Jeśli Windows pokaże „System Windows ochronił ten komputer”, kliknij
+   „Więcej informacji”, potem „Uruchom mimo to”.
+3. **Odpowiadaj na pytania.** Resztę instalator robi sam: doinstaluje brakujące programy (naciśnij `T`),
+   umieści cyberiadę w `C:\Users\<Twoja nazwa>\cyberiada`, a na końcu otworzy czat z Claude, który
+   zapyta o Twój pierwszy projekt i go założy.
 
-   Polecenia zaczynające się od `/` działają tylko w czacie Claude. W samym PowerShell wpisujesz tylko
-   `claude` i `klapek <projekt>`.
+Później do pracy nad projektem otwierasz PowerShell i wpisujesz `klapek <nazwa projektu>`.
 
 Po instalacji plik z Pobranych można usunąć. Instalator można uruchomić jeszcze raz w każdej chwili:
 niczego nie zepsuje, a brakujące rzeczy naprawi. Zmiana odpowiedzi z pytań: w PowerShell

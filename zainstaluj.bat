@@ -52,19 +52,23 @@ python -m pip install --quiet --disable-pip-version-check --user pyyaml || goto 
 python -X utf8 "%CEL%\narzedzia\instaluj.py" %*
 if errorlevel 1 goto :blad
 
+rem Z argumentami (np. --sprawdz, --profil) tylko instalacja, bez otwierania czatu.
+if not "%~1"=="" (
+  echo.
+  pause
+  exit /b 0
+)
+
 echo.
 echo ================================================
-echo   Gotowe! Co dalej:
+echo   Gotowe! Za chwilę otworzy się czat z Claude.
 echo ================================================
-echo   1. Zamknij to okno.
-echo   2. Otwórz PowerShell: menu Start, wpisz "PowerShell", Enter.
-echo   3. Wpisz:  claude   i naciśnij Enter. Otworzy się czat z Claude (za pierwszym razem zalogujesz się).
-echo   4. Dopiero W TYM CZACIE (nie w samym PowerShell) wpisz:  /nowy-projekt mojprojekt
-echo      (nazwa bez spacji i polskich liter). Claude założy projekt i powie, kiedy skończy.
-echo   5. Zamknij czat (wpisz /exit), a potem w PowerShell wpisz:  klapek mojprojekt
-echo Instalator możesz uruchomić jeszcze raz w każdej chwili: niczego nie zepsuje.
+echo   Za pierwszym razem Claude poprosi o zalogowanie i o zaufanie folderowi: zgódź się.
+echo   Potem Claude zapyta o Twój pierwszy projekt i sam go założy.
 echo.
 pause
+cd /d "%USERPROFILE%"
+claude "/nowy-projekt"
 exit /b 0
 
 :restart
