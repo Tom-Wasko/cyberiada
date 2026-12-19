@@ -58,9 +58,10 @@ echo   Gotowe! Co dalej:
 echo ================================================
 echo   1. Zamknij to okno.
 echo   2. Otwórz PowerShell: menu Start, wpisz "PowerShell", Enter.
-echo   3. Wpisz:  claude   (za pierwszym razem zalogujesz się kontem Claude)
-echo   4. W tym czacie wpisz:  /nowy-projekt mojprojekt   (nazwa bez spacji i polskich liter)
-echo   5. Potem w nowym oknie PowerShell:  klapek mojprojekt
+echo   3. Wpisz:  claude   i naciśnij Enter. Otworzy się czat z Claude (za pierwszym razem zalogujesz się).
+echo   4. Dopiero W TYM CZACIE (nie w samym PowerShell) wpisz:  /nowy-projekt mojprojekt
+echo      (nazwa bez spacji i polskich liter). Claude założy projekt i powie, kiedy skończy.
+echo   5. Zamknij czat (wpisz /exit), a potem w PowerShell wpisz:  klapek mojprojekt
 echo Instalator możesz uruchomić jeszcze raz w każdej chwili: niczego nie zepsuje.
 echo.
 pause
