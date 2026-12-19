@@ -2,13 +2,17 @@
 <!-- Zadanie = linia `- Z<n> · treść`. Numer kolejny, nigdy nie używany ponownie (zostaje przy przeniesieniu
 i odłożeniu). W toku = ktoś teraz nad nim pracuje; Następnie = rozplanowane w podróży; Zrobione w tej podróży
 czyści Archi na końcu podróży (trafiają do podsumowania). -->
-Następny numer: Z22
+Następny numer: Z26
 
 ## W toku
+- Z22 · Pusta cyberiada: osobiste dane (preferencje, rejestr projektów, ścieżki, autor commitów, dziennik) w lokalnym profilu `~/.cyberiada/`, repo bez odniesień do szefa; Klapek odpowiada w języku rozmówcy.
+- Z23 · Formularz w instalatorze: krótki opis działania + 6 pytań (język, poziom techniczny, zwracanie się, samodzielność, subskrypcja: dostawca i plan, konto GitHub) → profil.
 
 ## Następnie
+- Z25 · Szef ręcznie sprawdza świeżą instalację według README (czyste konto albo drugi komputer): formularz, profil, pierwsze `klapek`.
 
 ## Zaplanowane
+- Z24 · Inne subskrypcje: cyberiada dostosowuje się do subskrypcji z profilu (dostawca i plan): tempo, liczba wyko, hamulec kosztów.
 
 ## Zrobione w tej podróży
 - Z20 · Analiza: cyberiada dla Kapitana (nauczyciel szefa: Claude Code, bez kodowania, większy projekt); co pasuje, co przeszkadza, propozycja poziomu „kapitan” i nazw; polecenie po spotkaniu.

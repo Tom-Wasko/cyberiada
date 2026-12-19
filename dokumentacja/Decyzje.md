@@ -70,6 +70,9 @@
 - 2026-12-16 · Po testach Z10: wyko w śnie i szkole z autocompact 200k zamiast 120k (120k kosztował 1,4× więcej bez zysku); dalsze testy, gdy szef powie.
 - 2026-12-16 · Podróż 09 „kapitan”: nauczyciel szefa to **Kapitan**; pokazujemy cyberiadę i Trurla, ale Trurl jest za bardzo okrojony dla Kapitana, więc potrzebny jest inny sposób w ramach cyberiady; dziś analiza i PDF (6–8 slajdów rzeczowo), polecenie dopiero po spotkaniu.
 - 2026-12-16 · Prezentacja dla Kapitana: jasne tło, schematy jak co działa, slajd o dzienniku (9 slajdów); slajd „krok po kroku” zamieniony na „wersja po wersji”, bo powtarzał slajd o podróży.
+- 2026-12-19 · Kapitanowi pomysł się spodobał. Cyberiada domyślnie pusta (bez odniesień do szefa); osobiste dane w lokalnym profilu poza gitem; dokumentacja cyberiady zostaje w repo bez danych osobistych.
+- 2026-12-19 · Formularz w instalatorze (nie w czacie): opis działania + pytania: język, poziom techniczny (sklejone techniczność i doświadczenie), zwracanie się, samodzielność, subskrypcja (ogólnie: dostawca i plan, pod Z24), konto GitHub. Bez pytań o pracę pod nieobecność, dziennik i pierwszy projekt.
+- 2026-12-19 · Uwaga Majstra: Klapek ma odpowiadać w języku rozmówcy (nie zawsze po polsku). Swój projekt Kapitan robi sam, poza cyberiadą; szef ręcznie sprawdzi instalację (Z25).
 
 ## Archiego
 - 2026-11-21 · `wiedza/` przeniesiona do `dokumentacja/wiedza/`, tak jak w szablonie projektu; reszta struktury
@@ -88,3 +91,4 @@
 - 2026-11-22 · Przesunięcia zadań w dzienniku idą do bazy (`uklad/<projekt>`, zapis tylko właściciel); strona pokazuje je od razu, Archi przenosi je do `Zadania.md` (`przenies.py`, wskazówka z hooka) i kasuje dokument.
 - 2026-11-22 · Lista pracowników: `dziennik/pracownicy.py` (claude agents + logi + git) liczy ją hook po commicie, sesja tylko wysyła plik do `pracownicy/lista`.
 - 2026-11-26 · Skill `podroz` zostaje, ale tylko dla Archiego (`user-invocable: false`, effort high; źródło: https://code.claude.com/docs/en/skills): planowanie dalej idzie na high, a szef nie wpisuje `/podroz`. `/wznow` wchodzi do startu czatu w `role/archi.md`. Dawne tempa i polecenia są w `dokumentacja/wiedza/archiwum-tempa.md`.
+- 2026-12-19 · Profil w `~/.cyberiada/` (`profil.yaml`, `preferencje.md`, `projekty.yaml`); `~/.claude/rules` jako katalog z dowiązaniami `baza.md` → repo i `preferencje.md` → profil; dowiązanie `~/.claude/cyberiada` → repo, teksty piszą `~/.claude/cyberiada/...`. Słowo „szef” zostaje nazwą roli; `/sen` i `/szkola` bez zmiany nazw. Historii gita nie przepisuję (wymagałoby push --force).
