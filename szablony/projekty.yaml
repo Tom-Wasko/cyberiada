@@ -1,0 +1,27 @@
+# Rejestr projektów cyberiady. Przykład formatu: instalator kopiuje go do ~/.cyberiada/projekty.yaml (tam wpisujesz swoje projekty).
+# Czytają go: klapek.py, instalator, dziennik. Nowy projekt dopisuje skill /nowy-projekt.
+#
+# dziennik: <adres>   adres dziennika (strona na claude.ai); bez niego dziennik jest wyłączony, nic się nie dzieje
+# komputery:          nazwa komputera (zmienna COMPUTERNAME): katalog bazowy, względem którego liczone są ścieżki projektów
+# projekty:           nazwa projektu → pola:
+#   opis:       krótki opis
+#   sciezka:    folder projektu (względem katalogu bazowego komputera albo bezwzględny)
+#   repo:       konto/nazwa repozytorium na GitHubie (opcjonalnie)
+#   gospodarz:  komputer, na którym żyje Klapek tego projektu
+#   kolor:      s1..s8 (paleta dziennika) albo szmaragd, kosmos, amarant, lawenda, pomarancz; bez pola: z nazwy
+#   program:    grupa projektów w dzienniku (tylko porządek)
+#   od:         RRRR-MM-DD, start projektu: wcześniejsze sesje w folderze się nie liczą
+#   przed:      false = wcześniejsza praca liczy się jako „poza podróżą”, nie „przed systemem pracy”
+#
+# Przykład (odkomentuj i zmień):
+# dziennik: https://claude.ai/artifact/<adres-twojego-dziennika>
+# komputery:
+#   MOJ-KOMPUTER: C:/Users/ja
+# projekty:
+#   mojprojekt:
+#     opis: Mój pierwszy projekt
+#     sciezka: mojprojekt
+#     gospodarz: MOJ-KOMPUTER
+
+komputery: {}
+projekty: {}
