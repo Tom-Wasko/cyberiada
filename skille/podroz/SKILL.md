@@ -5,7 +5,7 @@ argument-hint: "[temat] | koniec | porzuc"
 user-invocable: false
 effort: high
 ---
-Skill `podroz` z argumentem `$ARGUMENTS` (wywołuje go Klapek, szef wybiera w okienku startowym). Wykonuje Klapek w folderze projektu. Szablony: `C:/Users/PC/cyberiada/szablony/`.
+Skill `podroz` z argumentem `$ARGUMENTS` (wywołuje go Klapek, szef wybiera w okienku startowym). Wykonuje Klapek w folderze projektu. Szablony: `~/.claude/cyberiada/szablony/`.
 
 ## Start (`podroz` albo `podroz <temat>`)
 1. `dokumentacja/Stan.md`: jeśli podróż jest w toku, powiedz to i zaproponuj okienkiem dalszą pracę albo zamknięcie.
@@ -20,7 +20,7 @@ Skill `podroz` z argumentem `$ARGUMENTS` (wywołuje go Klapek, szef wybiera w ok
    w nagłówku numery zadań `Z<n>`, które podróż realizuje (nowe zadanie dostaje numer z licznika).
    Kryteria piszesz teraz, krótko (jedna linia, kilka słów; dowody w raporcie wątku, nie pod kryterium); gdy podróż się rozszerza, dopisujesz nowe. Zadania podróży przenieś w `Zadania.md` do „Następnie”. Wpisz podróż i wątki do `Stan.md`. Commit.
 5. Dla każdego wątku wyko: `watek-<nazwa>.md` z `watek.md` (pełny brief), commit, potem
-   `python -X utf8 C:/Users/PC/cyberiada/narzedzia/wyko.py <plik>`. Wątki Klapka robisz sam.
+   `python -X utf8 ~/.claude/cyberiada/narzedzia/wyko.py <plik>`. Wątki Klapka robisz sam.
    Gdy wątek startuje, jego zadania idą do „W toku”; po scaleniu do „Zrobione w tej podróży”, a kryteria z dowodem
    odhaczasz w `plan.md` od razu (hook po scaleniu przypomina).
 6. Odśwież dziennik.
@@ -29,9 +29,9 @@ Skill `podroz` z argumentem `$ARGUMENTS` (wywołuje go Klapek, szef wybiera w ok
 Tylko po zgodzie szefa (okienko). Gdy kryteria są spełnione, Klapek proponuje zamknięcie i czeka.
 1. Każdy wątek scalony albo odłożony (→ `Zadania.md` „Zaplanowane”, z powodem). Każde kryterium z dowodem.
 2. Podsumowanie w `plan.md`: co zrobione (numery `Z<n>` z sekcji „Zrobione w tej podróży”, potem ją wyczyść), co odłożone, koszt
-   (`python -X utf8 C:/Users/PC/cyberiada/narzedzia/zuzycie.py --projekt . --od <data startu>`).
+   (`python -X utf8 ~/.claude/cyberiada/narzedzia/zuzycie.py --projekt . --od <data startu>`).
 3. Dokumentacja: README, CLAUDE.md, `Zadania.md`, `Decyzje.md`, `funkcje/` (jeśli są).
-4. Skrzynka (`C:/Users/PC/cyberiada/skrzynka.md`): w trybie nadzorowanym zaproponuj szefowi okienkiem, co przenieść
+4. Skrzynka (`~/.cyberiada/skrzynka.md`): w trybie nadzorowanym zaproponuj szefowi okienkiem, co przenieść
    do preferencji; przeniesione linie usuń. W śnie i szkole czeka do `/komp`.
 5. Sprzątanie: sesje wyko (`claude agents --json`, `claude stop`, `claude rm`), `git worktree list` i scalone
    gałęzie, `_robocze/`.

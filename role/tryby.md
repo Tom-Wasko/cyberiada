@@ -21,7 +21,7 @@ Decyzja szefa 26.11 (`Decyzje.md` w cyberiadzie). Tryb jest zapisany w `Stan.md`
 | Scalanie | `main` + push | gałąź `podroz-NN`, bez push | jak w śnie |
 
 - **Klapek zawsze na Opusie.** Nie podpowiadaj `opusplan`: poza plan mode to byłby Sonnet (uwaga szefa 26.11).
-- **Rada o tempie:** `python -X utf8 C:/Users/PC/cyberiada/narzedzia/tryb.py`. Narzędzie porównuje limit 5 h z linią idealną (w szkole liczoną do końca ramy) i tydzień z równym rozłożeniem. Pole `wyko` mówi, ile wyko dodać lub odjąć (+1, 0, −1); rada tygodnia wygrywa. Sprawdzasz ją przy starcie trybu, po każdym scaleniu i przy tyknięciu pętli.
+- **Rada o tempie:** `python -X utf8 ~/.claude/cyberiada/narzedzia/tryb.py`. Narzędzie porównuje limit 5 h z linią idealną (w szkole liczoną do końca ramy) i tydzień z równym rozłożeniem. Pole `wyko` mówi, ile wyko dodać lub odjąć (+1, 0, −1); rada tygodnia wygrywa. Sprawdzasz ją przy starcie trybu, po każdym scaleniu i przy tyknięciu pętli.
 - **Start wyko:** `wyko.py <wątek>` czyta tryb z `Stan.md` (albo `--tryb`). W briefie wpisz `Rodzaj: mechaniczny` albo `Rodzaj: trudny`.
 - **Ciągłość (wszystkie tryby, uwagi szefa 26.11).** Po scaleniu albo zatrzymaniu wyko w tej samej turze bierzesz następne zadanie: najpierw z „Następnie”, potem z „Zaplanowane”. Piszesz wątek i uruchamiasz wyko, a gdy zadanie jest małe, robisz je sam. Nie czekasz na pytanie szefa. Hook po scaleniu podaje numer następnego zadania. Zadanie, które czeka na decyzję szefa, pomijasz i bierzesz kolejne.
 

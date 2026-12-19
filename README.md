@@ -1,6 +1,6 @@
 # cyberiada
 
-System pracy z Claude Code dla wszystkich projektów szefa: kto co robi, jak przebiega praca, gdzie leży stan.
+System pracy z Claude Code dla wszystkich projektów jednej osoby (w tekstach: szef): kto co robi, jak przebiega praca, gdzie leży stan.
 Nazwy z Lema: **Klapek** (kierownik projektu; od Klapaucjusza z „Cyberiady”, dawniej Archi), **wyko** (wykonawca w tle), **Pomocnik** (każdy zwykły czat),
 **podróż** (praca od celu do scalenia), **dziennik** (panel stanu na claude.ai).
 
@@ -16,9 +16,9 @@ Nazwy z Lema: **Klapek** (kierownik projektu; od Klapaucjusza z „Cyberiady”,
 | `archi ...` | stara nazwa polecenia `klapek`, działa tak samo (alias); stare sesje `archi-<projekt>` też się wznawiają |
 | `claude` | zwykły czat: Pomocnik (Sonnet), do drobnych spraw w dowolnym folderze |
 | `claude agents` | lista sesji w tle (wyko); `claude attach <id>` podgląd i rozmowa z wyko |
-| `python -X utf8 C:/Users/PC/cyberiada/narzedzia/tryb.py` | limit 5 h i tygodnia względem linii idealnej, rada dla trybu (ile wyko) |
-| `python -X utf8 C:/Users/PC/cyberiada/narzedzia/zuzycie.py [--projekt <nazwa albo folder>] [--od RRRR-MM-DD]` | zużycie tokenów według sesji |
-| `python -X utf8 C:/Users/PC/cyberiada/narzedzia/dziennik/generuj.py --projekt <nazwa>` | dane projektu do dziennika (Klapek zapisuje je na stronę: `narzedzia/dziennik/README.md`) |
+| `python -X utf8 ~/.claude/cyberiada/narzedzia/tryb.py` | limit 5 h i tygodnia względem linii idealnej, rada dla trybu (ile wyko) |
+| `python -X utf8 ~/.claude/cyberiada/narzedzia/zuzycie.py [--projekt <nazwa albo folder>] [--od RRRR-MM-DD]` | zużycie tokenów według sesji |
+| `python -X utf8 ~/.claude/cyberiada/narzedzia/dziennik/generuj.py --projekt <nazwa>` | dane projektu do dziennika (Klapek zapisuje je na stronę: `narzedzia/dziennik/README.md`) |
 | `.\zainstaluj.ps1 [-Sprawdz]` | instalacja albo sprawdzenie cyberiady na tym komputerze |
 
 **W czacie Klapka** (z komputera albo z telefonu; każde działa też zwykłym tekstem, np. „szkola 15:30”).
@@ -37,8 +37,8 @@ Zwykłe polecenia Claude Code przydatne codziennie: `/compact <co zachować>`, `
 `/btw` (pytanie poboczne bez zaśmiecania rozmowy), `/effort high` (dokładniej, drożej), `/context` (zajętość).
 
 ## Jak to działa w skrócie
-- **Pomocnik**: każdy czat bez roli. Zasady wspólne (`zasady/baza.md`) i preferencje szefa
-  (`zasady/preferencje.md`) wczytują się same w każdym folderze.
+- **Pomocnik**: każdy czat bez roli. Zasady wspólne (`zasady/baza.md`) i profil szefa
+  (`~/.cyberiada/preferencje.md`, z formularza instalatora) wczytują się same w każdym folderze.
 - **Klapek**: jeden czat na projekt (`klapek-<projekt>`). Rozmawia z szefem, planuje podróże, część robi sam,
   obszerne wątki zleca wyko, przegląda, scala, pisze dokumentację, odświeża dziennik. Rola: `role/klapek.md`.
 - **wyko**: sesja w tle na jeden wątek (`narzedzia/wyko.py`), Sonnet, własny worktree i gałąź, bez push i sieci.
@@ -54,24 +54,28 @@ Zwykłe polecenia Claude Code przydatne codziennie: `/compact <co zachować>`, `
 
 ## Mapa repozytorium
 ```
-zasady/        baza.md, preferencje.md – wczytywane zawsze (~/.claude/rules → tu)
+zasady/        baza.md – wczytywana zawsze (~/.claude/rules/baza.md → tu)
 role/          klapek.md, wyko.md – dopisywane do promptu systemowego przy starcie; tryby.md – opis trybów
 skille/        komp, sen, szkola, hej, podroz (tylko dla Klapka), nowy-projekt (~/.claude/skills/<nazwa> → tu)
 agenci/        zwiadowca, recenzent (~/.claude/agents → tu)
-szablony/      projekt/ (nowy projekt), watek.md, plan-podrozy.md
+szablony/      projekt/ (nowy projekt), watek.md, plan-podrozy.md, preferencje.md i projekty.yaml (wzory profilu)
 narzedzia/     klapek.py + bin/klapek.cmd, wyko.py, zuzycie.py, instaluj.py, cdp.py i zrzuty.py (zrzuty ekranu), dziennik/ (panel stanu)
 dokumentacja/  stan, zadania, decyzje i podróże samej cyberiady (jest też projektem); wiedza/: testy.md, tokeny.md, telefon.md, claude-code.md
                (co sprawdzono w praktyce) i notatki ze źródłami
-projekty.yaml  rejestr projektów i komputerów
-skrzynka.md    spostrzeżenia o szefie do przejrzenia (nie wczytywana na starcie)
 ```
 
-## Instalacja na nowym komputerze
-1. Claude Code, git, Python 3.10+, GitHub CLI (`gh auth login`).
-2. `git clone https://github.com/Tom-Wasko/cyberiada C:/Users/PC/cyberiada` (prywatne repo).
-3. W `projekty.yaml` dopisz komputer: `NAZWA-KOMPUTERA: <katalog bazowy>` (nazwa: `$env:COMPUTERNAME`).
-4. `.\zainstaluj.ps1`, potem nowy terminal. Sprawdzenie w każdej chwili: `.\zainstaluj.ps1 -Sprawdz`.
+**Profil (poza gitem, na każdym komputerze):** `~/.cyberiada/` = `profil.yaml` (odpowiedzi z formularza),
+`preferencje.md` (wczytywane zawsze), `projekty.yaml` (rejestr projektów i komputerów, adres dziennika),
+`skrzynka.md` (spostrzeżenia o szefie do przejrzenia). Repo nie zawiera danych osobistych.
 
-Instalator jest idempotentny i robi kopie zapasowe: dowiązania do `~/.claude`, ustawienia (Sonnet medium,
-tryb auto, blokada drogich agentów, bez dopisków AI w commitach, bez goal check-inów), zaufanie folderom
-projektów, `klapek` w PATH. Aktualizacja systemu: `git pull` w tym folderze (dowiązania działają od razu).
+## Instalacja na nowym komputerze
+1. Claude Code, git, Python 3.10+, opcjonalnie GitHub CLI (`gh auth login`).
+2. `git clone https://github.com/Tom-Wasko/cyberiada` do dowolnego folderu.
+3. W tym folderze `.\zainstaluj.ps1`. Instalator krótko opisze, jak działa cyberiada, i zada kilka pytań
+   (język, poziom techniczny, jak się do Ciebie zwracać, samodzielność Klapka, subskrypcja, konto GitHub).
+   Odpowiedzi trafiają do profilu `~/.cyberiada/`. Zmiana odpowiedzi: `.\zainstaluj.ps1 -Profil`.
+4. Nowy terminal. Sprawdzenie w każdej chwili: `.\zainstaluj.ps1 -Sprawdz`.
+
+Instalator jest idempotentny i robi kopie zapasowe: profil, dowiązania do `~/.claude` (w tym `~/.claude/cyberiada` → repo),
+ustawienia (Sonnet medium, tryb auto, blokada drogich agentów, bez dopisków AI w commitach, bez goal check-inów),
+zaufanie folderom projektów, `klapek` w PATH. Aktualizacja systemu: `git pull` w tym folderze (dowiązania działają od razu).

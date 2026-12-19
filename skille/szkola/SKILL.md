@@ -4,7 +4,7 @@ description: Szef wychodzi do szkoły do danej godziny – tryb szkoła: tempo d
 argument-hint: "16:00"
 disable-model-invocation: true
 ---
-Polecenie: `/szkola $ARGUMENTS`. Tryb szkoła (opis: `C:/Users/PC/cyberiada/role/tryby.md`, część „Sen i szkoła”).
+Polecenie: `/szkola $ARGUMENTS`. Tryb szkoła (opis: `~/.claude/cyberiada/role/tryby.md`, część „Sen i szkoła”).
 
 ## Zanim szef wyjdzie (jest jeszcze chwilę)
 1. Koniec ramy z argumentu (`16:00`). Bez godziny zadaj jedno okienko teraz.

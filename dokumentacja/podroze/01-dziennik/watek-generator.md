@@ -118,7 +118,7 @@
                "okno5h": {"od": null, "reset": null, "wazone": 0},
                "limit": {"used": 41.0, "reset": "2026-11-24T19:48:00+01:00", "czas": "2026-11-24T16:48:00+01:00"}},
     "program": "Levas",
-    "kalendarz": [{"data": "2026-12-07", "nazwa": "Lekcja pilotażowa", "uwagi": "NLO Altum"}],
+    "kalendarz": [{"data": "2026-12-07", "nazwa": "Lekcja pilotażowa", "uwagi": "Szkoła Przykładowa"}],
     "commity": [{"dzien": "2026-11-21", "liczba": 0}]
   }
   ```

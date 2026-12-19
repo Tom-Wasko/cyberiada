@@ -3,7 +3,7 @@ name: hej
 description: W trybie szkoła przełącza stan szefa – „jestem” (Klapek pyta okienkiem) albo „znikam” (Klapek pracuje sam).
 disable-model-invocation: true
 ---
-Polecenie: `/hej`. Przełącza stan w trybie szkoła (opis: `C:/Users/PC/cyberiada/role/tryby.md`).
+Polecenie: `/hej`. Przełącza stan w trybie szkoła (opis: `~/.claude/cyberiada/role/tryby.md`).
 
 1. Tryb w `Stan.md` nie jest szkołą → odpowiedz jednym zdaniem: „/hej działa w szkole; przy komputerze wpisz /komp,
    na noc /sen.” Nic więcej.

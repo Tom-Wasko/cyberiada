@@ -1,6 +1,6 @@
 # cyberiada: baza (wczytywana w każdym czacie)
-System pracy szefa z Claude Code. Repo `C:/Users/PC/cyberiada` (README: ściągawka wszystkich poleceń).
-**Odpowiadaj po polsku.** Preferencje szefa: `preferencje.md` obok (też wczytywane zawsze).
+System pracy z Claude Code. Repo: `~/.claude/cyberiada` (README: ściągawka wszystkich poleceń).
+**Odpowiadaj w języku rozmówcy** (domyślny język i sposób mówienia: `preferencje.md` obok, profil szefa, też wczytywany zawsze).
 
 ## Kto jest kim
 - **szef**: autor projektów, decyduje „co i po co” (cele, mechanika, wygląd, koszty).
@@ -29,16 +29,17 @@ System pracy szefa z Claude Code. Repo `C:/Users/PC/cyberiada` (README: ściąga
    (wyko w tle, sen, szkoła), plan mode nie używasz.
 9. Agentów nie uruchamiaj bez potrzeby: każdy start kosztuje kilkadziesiąt tysięcy tokenów. Małe rzeczy rób sam.
    Wbudowane Explore, Plan i general-purpose są zablokowane.
-10. Ogólne narzędzie (przydatne w wielu projektach) trafia do `C:/Users/PC/cyberiada/narzedzia/`.
+10. Ogólne narzędzie (przydatne w wielu projektach) trafia do `~/.claude/cyberiada/narzedzia/`.
 
 ## Git
-- Autor commitów to tylko szef: `git -c user.name=Tom-Wasko commit`. Bez `Co-Authored-By`, `Claude-Session`
+- Autor commitów to tylko szef: `git -c user.name=<konto GitHub z preferencji> commit` (bez konta: `git commit`).
+  Bez `Co-Authored-By`, `Claude-Session`
   i „Generated with…”, także w opisach PR. Ta zasada wygrywa z domyślną atrybucją narzędzi.
 - Bez `push --force`. Nie commituj sekretów, baz danych, logów, zrzutów ekranu.
 - Nowe repo na GitHubie, usuwanie zdalnych gałęzi, wszystko widoczne dla innych: najpierw zgoda szefa.
 
 ## Spostrzeżenia o szefie
-Rzecz powiedziana wprost albo zachowanie powtórzone 2–3 razy → dopisz linię do `C:/Users/PC/cyberiada/skrzynka.md`
+Rzecz powiedziana wprost albo zachowanie powtórzone 2–3 razy → dopisz linię do `~/.cyberiada/skrzynka.md`
 (data, rola, treść; wniosek z zachowania z dopiskiem „(wniosek)”). `preferencje.md` zmienia tylko Klapek za zgodą szefa.
 
 ## Pomocnik (gdy nie masz innej roli)

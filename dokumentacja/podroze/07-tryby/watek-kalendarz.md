@@ -11,7 +11,7 @@
     ```
     # Kalendarz
     <!-- Kamienie milowe projektu (najwyżej ok. 10). Pisze Archi. Linia: - RRRR-MM-DD · nazwa (· uwagi) -->
-    - 2026-12-07 · Lekcja pilotażowa z nauczycielem WOS · NLO Altum
+    - 2026-12-07 · Lekcja pilotażowa z nauczycielem WOS · Szkoła Przykładowa
     ```
     Linia bez daty albo z błędną datą jest pomijana. Uwagi są opcjonalne. Kolejność w pliku dowolna, sortujesz po dacie.
   - **generuj.py:**
@@ -76,7 +76,7 @@ Brief proponował `git log -- . ":(exclude)zwzt"` dla rodzica. Na prawdziwych da
   - 2026-11-30: lukrum 52 + zwzt 15 = **67**, git **67**
   - 2026-12-01: lukrum 4 + zwzt 10 = **14**, git **14**
 - `_robocze/dziennik/zwzt.json`: `koszty.role` tylko `01` i `poza` (`grep -c '"przed"'` → `0`); lukrum nadal ma `przed`.
-- Kalendarz na danych próbnych (kopia projektu próbnego w folderze tymczasowym, `Kalendarz.md`: kamienie sprzed 9 dni, dziś, za 6 dni, za 40 dni i zła linia): `czytaj_kalendarz` zwraca 4 wpisy posortowane (`2026-11-22 Start projektu`, `2026-12-01 Dzisiejszy kamień`, `2026-12-07 Lekcja pilotażowa` z uwagami `NLO Altum`, `2027-01-10 Konkurs`); zła linia pominięta.
+- Kalendarz na danych próbnych (kopia projektu próbnego w folderze tymczasowym, `Kalendarz.md`: kamienie sprzed 9 dni, dziś, za 6 dni, za 40 dni i zła linia): `czytaj_kalendarz` zwraca 4 wpisy posortowane (`2026-11-22 Start projektu`, `2026-12-01 Dzisiejszy kamień`, `2026-12-07 Lekcja pilotażowa` z uwagami `Szkoła Przykładowa`, `2027-01-10 Konkurs`); zła linia pominięta.
 - Strona: `node --check` składni skryptu OK; test logiki z atrapą DOM (node): `norm` odrzuca złą datę i pusty tytuł, sekcja terminów daje 5 pozycji („dziś”, „jutro”, „za 2 dni”, „za 3 dni”, „za 6 dni”), projekt bez kamieni → `null` (nic nie rysuje), oś daje klasy `minal` / `najblizszy` / `przyszly`. Wyglądu w przeglądarce nie oglądałem (zrzutów nie robiłem, zgodnie z briefem): Archi obejrzy po publikacji.
 
 ### Do wiedzy Archiego
