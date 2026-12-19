@@ -1,0 +1,2 @@
+# Pliki .bat zostają z końcami linii CRLF (cmd źle czyta etykiety przy LF, także po pobraniu z GitHuba).
+*.bat -text

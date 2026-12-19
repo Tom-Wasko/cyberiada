@@ -19,7 +19,7 @@ Nazwy z Lema: **Klapek** (kierownik projektu; od Klapaucjusza z „Cyberiady”,
 | `python -X utf8 ~/.claude/cyberiada/narzedzia/tryb.py` | limit 5 h i tygodnia względem linii idealnej, rada dla trybu (ile wyko) |
 | `python -X utf8 ~/.claude/cyberiada/narzedzia/zuzycie.py [--projekt <nazwa albo folder>] [--od RRRR-MM-DD]` | zużycie tokenów według sesji |
 | `python -X utf8 ~/.claude/cyberiada/narzedzia/dziennik/generuj.py --projekt <nazwa>` | dane projektu do dziennika (Klapek zapisuje je na stronę: `narzedzia/dziennik/README.md`) |
-| `.\zainstaluj.ps1 [-Sprawdz]` | instalacja albo sprawdzenie cyberiady na tym komputerze |
+| `zainstaluj.bat` (dwuklik) albo `.\zainstaluj.ps1 [-Sprawdz]` | instalacja albo sprawdzenie cyberiady na tym komputerze |
 
 **W czacie Klapka** (z komputera albo z telefonu; każde działa też zwykłym tekstem, np. „szkola 15:30”).
 Podróże (nowa, zamknięcie, porzucenie) wybierasz w okienku, o które Klapek pyta na starcie czatu. Opis trybów: `role/tryby.md`.
@@ -68,14 +68,27 @@ dokumentacja/  stan, zadania, decyzje i podróże samej cyberiady (jest też pro
 `preferencje.md` (wczytywane zawsze), `projekty.yaml` (rejestr projektów i komputerów, adres dziennika),
 `skrzynka.md` (spostrzeżenia o szefie do przejrzenia). Repo nie zawiera danych osobistych.
 
-## Instalacja na nowym komputerze
-1. Claude Code, git, Python 3.10+, opcjonalnie GitHub CLI (`gh auth login`).
-2. `git clone https://github.com/Tom-Wasko/cyberiada` do dowolnego folderu.
-3. W tym folderze `.\zainstaluj.ps1`. Instalator krótko opisze, jak działa cyberiada, i zada kilka pytań
-   (język, poziom techniczny, jak się do Ciebie zwracać, samodzielność Klapka, subskrypcja, konto GitHub).
-   Odpowiedzi trafiają do profilu `~/.cyberiada/`. Zmiana odpowiedzi: `.\zainstaluj.ps1 -Profil`.
-4. Nowy terminal. Sprawdzenie w każdej chwili: `.\zainstaluj.ps1 -Sprawdz`.
+## Instalacja na nowym komputerze (Windows)
+Potrzebujesz konta Claude z płatnym planem (Pro, Max, Team albo Enterprise): darmowy plan nie obejmuje Claude Code.
 
-Instalator jest idempotentny i robi kopie zapasowe: profil, dowiązania do `~/.claude` (w tym `~/.claude/cyberiada` → repo),
-ustawienia (Sonnet medium, tryb auto, blokada drogich agentów, bez dopisków AI w commitach, bez goal check-inów),
-zaufanie folderom projektów, `klapek` w PATH. Aktualizacja systemu: `git pull` w tym folderze (dowiązania działają od razu).
+1. **Pobierz instalator.** Otwórz stronę https://github.com/Tom-Wasko/cyberiada/blob/main/zainstaluj.bat
+   i kliknij ikonę pobierania („Download raw file”) po prawej, nad treścią pliku. Plik `zainstaluj.bat` trafi do Pobranych.
+2. **Uruchom go.** W Pobranych kliknij `zainstaluj.bat` dwa razy. Jeśli Windows pokaże „System Windows ochronił
+   ten komputer”, kliknij „Więcej informacji”, potem „Uruchom mimo to”.
+3. **Zgadzaj się i odpowiadaj.** Instalator:
+   - sprawdzi Python, Git i Claude Code; brakujące zainstaluje, gdy naciśniesz `T`;
+     jeśli poprosi o zamknięcie okna i ponowne uruchomienie, zrób to;
+   - sam umieści cyberiadę w folderze `C:\Users\<Twoja nazwa>\cyberiada` (nic nie wybierasz);
+   - krótko opisze, jak działa cyberiada, i zada 6 pytań (Enter = odpowiedź domyślna).
+4. **Zacznij pracę.** Otwórz PowerShell (menu Start, wpisz „PowerShell”, Enter), wpisz `claude`
+   i zaloguj się kontem Claude. W tym czacie wpisz `/nowy-projekt mojprojekt`, a potem w nowym oknie
+   PowerShell `klapek mojprojekt`.
+
+Po instalacji plik z Pobranych można usunąć. Instalator można uruchomić jeszcze raz w każdej chwili:
+niczego nie zepsuje, a brakujące rzeczy naprawi. Zmiana odpowiedzi z pytań: w PowerShell
+`~\cyberiada\zainstaluj.bat --profil`. Aktualizacja cyberiady: `git -C ~\cyberiada pull`.
+
+**Co robi instalator** (dla ciekawych): profil `~/.cyberiada/` z odpowiedziami, dowiązania do `~/.claude`
+(w tym `~/.claude/cyberiada` → repo), ustawienia Claude Code (Sonnet medium, tryb auto, blokada drogich agentów,
+bez dopisków AI w commitach), zaufanie folderom projektów, polecenie `klapek` w PATH; przed zmianą robi kopie zapasowe.
+Dla zaawansowanych to samo robi `zainstaluj.ps1` w PowerShell (flagi `-Sprawdz`, `-Profil`, `-Przenies`).

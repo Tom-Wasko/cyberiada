@@ -79,16 +79,16 @@ def wersja(polecenie: list[str]) -> str | None:
 
 def lista_kontrolna() -> None:
     print("Lista kontrolna:")
-    for nazwa, pol in [("Claude Code", ["claude", "--version"]), ("git", ["git", "--version"]),
-                       ("GitHub CLI", ["gh", "--version"])]:
+    for nazwa, pol in [("Claude Code", ["claude", "--version"]), ("git", ["git", "--version"])]:
         w = wersja(pol)
         (ok if w else zle)(f"{nazwa}: {w or 'brak w PATH'}")
+    w = wersja(["gh", "--version"])
+    print("  ✓" if w else "  ·", f"GitHub CLI: {w or 'brak (opcjonalne: potrzebne tylko do repo na GitHubie)'}")
     ok(f"Python {sys.version.split()[0]}") if sys.version_info >= (3, 10) else zle("Python < 3.10")
     gh = shutil.which("gh")
     if gh:
         z = subprocess.run([gh, "auth", "status"], capture_output=True, text=True, encoding="utf-8")
-        (ok if z.returncode == 0 else zle)("gh zalogowany" if z.returncode == 0
-                                            else "gh niezalogowany: gh auth login")
+        print("  ✓ gh zalogowany" if z.returncode == 0 else "  · gh niezalogowany (opcjonalne: gh auth login)")
 
 
 def jest_dowiazaniem(p: Path) -> bool:
