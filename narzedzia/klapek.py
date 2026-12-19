@@ -2,10 +2,10 @@
 (Stara nazwa polecenia: `archi`, alias w bin/archi.cmd; stare sesje `archi-<projekt>` też są wznawiane.)
 
   klapek                 lista projektów tego komputera
-  klapek lukrum              czat klapek-lukrum; Klapek sam pyta o podróż (prompt `start`)
-  klapek lukrum komp         to samo i od razu /komp (szef przy komputerze)
-  klapek lukrum sen          /sen (noc, Klapek sam)
-  klapek lukrum szkola 16:00 /szkola 16:00 (rama czasowa)
+  klapek mojprojekt              czat klapek-mojprojekt; Klapek sam pyta o podróż (prompt `start`)
+  klapek mojprojekt komp         to samo i od razu /komp (szef przy komputerze)
+  klapek mojprojekt sen          /sen (noc, Klapek sam)
+  klapek mojprojekt szkola 16:00 /szkola 16:00 (rama czasowa)
   --pokaz                    tylko wypisz polecenie
 """
 from __future__ import annotations
@@ -16,7 +16,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from wspolne import CYBERIADA, claude_exe, komputer, projekt_dla, projekty, sesja_o_nazwie  # noqa: E402
+from wspolne import (CYBERIADA, claude_exe, komputer, projekt_dla, projekty, sesja_o_nazwie,  # noqa: E402
+                     ustawienia_z_szablonu)
 
 ROLA = CYBERIADA / "role" / "klapek.md"
 USTAWIENIA = CYBERIADA / "narzedzia" / "klapek" / "ustawienia.json"  # hook dziennika po commicie
@@ -50,7 +51,7 @@ def main(argv: list[str]) -> int:
         istnieje = sesja_o_nazwie(katalog, sesja)
     polecenie = [claude_exe()]
     polecenie += ["--resume", istnieje] if istnieje else ["--name", sesja]
-    polecenie += ["--model", "opus", "--effort", "medium", "--rc", "--autocompact", "250k", "--settings", str(USTAWIENIA),
+    polecenie += ["--model", "opus", "--effort", "medium", "--rc", "--autocompact", "250k", "--settings", str(ustawienia_z_szablonu(USTAWIENIA)),
                   "--append-system-prompt-file", str(ROLA)]
     if reszta:
         tryb = reszta[0].lstrip("/")

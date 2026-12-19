@@ -13,7 +13,10 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-PLIK_LIMITU = Path.home() / ".claude" / "cyberiada-limit.json"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from wspolne import CLAUDE_DIR  # noqa: E402
+
+PLIK_LIMITU = CLAUDE_DIR / "cyberiada-limit.json"
 
 
 def okno(d: dict | None) -> dict | None:

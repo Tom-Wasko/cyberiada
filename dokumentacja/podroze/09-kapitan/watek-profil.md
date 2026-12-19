@@ -96,11 +96,23 @@
 - **Klapek:** klapek-cyberiada
 
 ## Raport
-<!-- Pisze wyko na końcu. -->
-**Stan:** gotowe | częściowo | zablokowane
-**Zmienione pliki:**
-**Dowód:** `<komenda>` → `<ostatnie linie wyniku>`
+**Stan:** gotowe
+**Zmienione pliki:** `narzedzia/instaluj.py` (formularz, profil, migracja, `--dom`, dowiązania `rules`/`cyberiada`), `zainstaluj.ps1` (`-Profil`, `-Przenies`), `narzedzia/wspolne.py` (`PROFIL`, `rejestr()` z profilu, `profil()`, `autor_git()`, `polecenie_commit()`, `adres_dziennika()`, `ustawienia_z_szablonu()`, env `CYBERIADA_DOM`), `klapek.py`, `wyko.py`, `zuzycie.py` (docstringi, hooki z szablonu), `statusline.py`, `tryb.py`, `dziennik/{hook_commit,generuj,latka,README}`, testy dziennika (neutralne nazwy), `eksperyment/{uruchom.py,README.md,zadania.przyklad.json}`, `klapek|wyko/ustawienia.json` (`{CYBERIADA}`), nowe `szablony/projekty.yaml`, `szablony/preferencje.md`, `narzedzia/testy/test_instaluj.py`; usunięte (`git rm`): `projekty.yaml`, `zasady/preferencje.md`, `eksperyment/zadania.json`.
+**Dowód:**
+- `python -X utf8 -m unittest discover -s narzedzia/dziennik/testy` → `Ran 127 tests in 13.873s / OK`
+- `python -X utf8 -m unittest discover -s narzedzia/testy` → `Ran 7 tests in 10.368s / OK` (instalator z `--odpowiedzi`, ze stdin, same Entery, `--profil`, migracja ze starym dowiązaniem `rules`, pusty rejestr, hook cichy bez adresu)
+- `pytest` nie jest zainstalowany; testy to `unittest`, dwa katalogi jak wyżej (nie ma jednej komendy `-m pytest narzedzia`).
+- `--dom <scratch> --odpowiedzi plik` → `Gotowe.`, potem `--sprawdz --dom` → `Gotowe.`; w scratchu `.cyberiada/{profil.yaml,preferencje.md,projekty.yaml}`, `.claude/rules/{baza.md,preferencje.md}`, `.claude/cyberiada`.
+- `grep -rnI "C:/Users/PC\|Tom-Wasko\|lukrum\|LUKRUM" narzedzia szablony zainstaluj.ps1` → brak wyników.
+- `klapek.py --pokaz`, `klapek.py cyberiada --pokaz`, `wyko.py <ten plik> --pokaz` z `CYBERIADA_DOM` i rejestrem z jednym projektem → działają; `--settings` wskazuje wygenerowany `~/.cyberiada/ustawienia-{klapek,wyko}.json` z prawdziwą ścieżką hooka.
+**Polecenia instalatora:** `zainstaluj.ps1 [-Sprawdz] [-BezPamieci] [-Profil] [-Przenies]` = `instaluj.py [--sprawdz] [--bez-pamieci] [--profil] [--przenies] [--odpowiedzi plik.yaml] [--dom folder]`. Formularz tylko gdy brak `profil.yaml` albo `--profil`. Klucze pliku odpowiedzi: `jezyk` (pl|en|rozmowca), `poziom` (poczatkujacy|sredni|zaawansowany), `zwracanie`, `samodzielnosc` (pyta|zwykle|sam), `subskrypcja: {dostawca, plan}` (plan: pro|max5|max20|team|api|tekst), `github`. Stdin: 7 linii (język, poziom, zwracanie, samodzielność, dostawca, plan, github; dostawca „inny” dodaje pytanie o nazwę). `--przenies` kopiuje `zasady/preferencje.md`, `projekty.yaml`, `skrzynka.md` do `~/.cyberiada/` (bez nadpisywania istniejących); gdy pliku już nie ma w repo, bierze go z historii gita (`git show <commit usunięcia>^:plik`), więc migracja działa po scaleniu i `git rm`. Ukryty `--zrodlo <folder>` do testów.
 **Decyzje, które podjąłem:**
-**Pytania do szefa:**
-**Propozycje (poza zakresem):**
-**Commity:**
+- Hooki: nie sprawdzałem rozwijania `~` w hooku; `klapek.py`/`wyko.py` generują `~/.cyberiada/ustawienia-<rola>.json` z szablonu (`{CYBERIADA}` → `~/.claude/cyberiada`, jeśli istnieje, inaczej katalog repo).
+- Dowiązania w `rules/`: symboliczne, a gdy Windows odmówi (brak uprawnień) twarde. Twarde dowiązanie do `baza.md` zrywa się, gdy git podmieni plik: `instaluj.py` (albo `--sprawdz`) to wykrywa i naprawia.
+- `preferencje.md` z szablonu ma znacznik „wygenerowane”; tylko takie instalator nadpisuje przy `--profil`. Skopiowane z migracji (ręczne) zostają.
+- `CYBERIADA_DOM` (zmienna) w `wspolne.py` pozwala uruchamiać wszystkie narzędzia na udawanym domu.
+- `statusline.py`/`tryb.py`/`eksperyment` biorą ścieżki z `wspolne.py`. Prawdziwy `zadania.json` skopiowałem do `_robocze/eksperyment/` w głównym checkoucie (poza gitem; ma pierwszeństwo przed przykładem).
+- Nowe od Klapka w trakcie: `-Profil` w ps1 i kopiowanie `skrzynka.md` w migracji zrobione; `skrzynka.md` w repo nietknięta.
+**Pytania do szefa:** brak.
+**Propozycje (poza zakresem):** README/ps1: wspomnieć `-Przenies`; docstring `dziennik/README.md` nadal wspomina `projekty.yaml` (teraz w profilu); po scaleniu Klapek uruchamia `zainstaluj.ps1 -Przenies` na prawdziwym komputerze (za zgodą szefa).
+**Commity:** a95951c, b857a37 + commit raportu.

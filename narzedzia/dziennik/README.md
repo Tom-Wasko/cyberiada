@@ -5,9 +5,9 @@ projektu (`Stan.md`, `Zadania.md`, `Decyzje.md`, `podroze/`), logi sesji (`zuzyc
 
 ## Odświeżenie (robi Klapek swojego projektu)
 1. Wygeneruj dane:
-   `python -X utf8 C:/Users/PC/cyberiada/narzedzia/dziennik/generuj.py --projekt <nazwa>`
-   (zapisuje `C:/Users/PC/cyberiada/_robocze/dziennik/<nazwa>.json`).
-2. Łatka: `python -X utf8 C:/Users/PC/cyberiada/narzedzia/dziennik/latka.py --projekt <nazwa>` wypisuje jedną
+   `python -X utf8 ~/.claude/cyberiada/narzedzia/dziennik/generuj.py --projekt <nazwa>`
+   (zapisuje `~/.claude/cyberiada/_robocze/dziennik/<nazwa>.json`).
+2. Łatka: `python -X utf8 ~/.claude/cyberiada/narzedzia/dziennik/latka.py --projekt <nazwa>` wypisuje jedną
    operację z samymi zmianami od ostatniego wysłania (`merge`; pierwszy raz albo z `--pelny`: `set` całości;
    `{"brak_zmian": true}` = nic). Wyślij ją narzędziem `mcp__claude-artifacts__db_write` (slug = url strony),
    z `ifVersion` z poprzedniego zapisu (gdy odmówi, odmowa podaje aktualną wersję). Narzędzie bazy nie czyta
@@ -44,17 +44,17 @@ pod kafelkami w Przeglądzie) i w projekcie oś etapów (minione z ✓, najbliż
 lokalnej przeglądarki. Bez kamieni nie pojawia się nic.
 
 ## Projekt w folderze innego projektu
-Gdy `sciezka` projektu leży w folderze innego (zwzt w lukrum, to samo repo), generator wykrywa to z `projekty.yaml`:
+Gdy `sciezka` projektu leży w folderze innego (podprojekt w projekcie, to samo repo), generator wykrywa to z `projekty.yaml`:
 rodzic nie liczy commitów dotykających podfolderu ani sesji z cwd w podfolderze (z jego worktree), dziecko liczy
 commity tylko ze swojego folderu. Commit zmieniający oba foldery liczy się dziecku, scalenia (bez zmian w plikach)
 zostają przy rodzicu, więc suma obu projektów równa się `git log --all`.
 
 ## Pole `przed` w `projekty.yaml`
 `przed: false` = praca sprzed pierwszej podróży projektu wchodzi w koszty jako „poza podróżą”, nie „przed systemem
-pracy” (np. zwzt). Bez pola: jak dotąd („przed”; sama cyberiada go nie ma).
+pracy” (np. podprojekt). Bez pola: jak dotąd („przed”; sama cyberiada go nie ma).
 
 ## Pole `program` i kolor `lawenda`
-`program: <nazwa>` w `projekty.yaml` łączy projekty w grupę (np. Levas: lukrum, revas, zwzt). Generator zapisuje je
+`program: <nazwa>` w `projekty.yaml` łączy projekty w grupę (np. Levas: mojprojekt, revas, podprojekt). Generator zapisuje je
 w JSON jako `program` (tekst albo `null`). Strona tylko grupuje: klocki projektów i boczne menu stoją pod nagłówkiem
 programu (kolejność programów wg pierwszego projektu, projekty bez programu na końcu pod „Inne”), bez żadnych sum.
 Gdy nikt nie ma programu, strona wygląda jak dawniej. Dodatkowy kolor projektu `lawenda` (obok szmaragd, kosmos, amarant).

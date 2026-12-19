@@ -1,6 +1,6 @@
 # Eksperyment Z10: ustawienia trybów sen i komp
 
-Narzędzie powtarza prawdziwe zadania z historii (lukrum i cyberiada) w różnych ustawieniach
+Narzędzie powtarza prawdziwe zadania z historii (mojprojekt i cyberiada) w różnych ustawieniach
 (model × effort × autocompact × wielkość zadania) i mierzy tokeny, czas i jakość. Z wyników wychodzi,
 co ustawić w trybie **sen** (najmniej tokenów przy dobrej jakości) i **komp** (najszybciej przy dobrej jakości).
 
@@ -17,7 +17,7 @@ Opcje: `--budzet 45M` (stop po tylu ważonych tokenach), `--do 2026-11-29T16:00`
 ## Zatrzymanie i wznowienie
 Ctrl+C (albo zamknięcie okna) zatrzymuje. Wyniki są w `_robocze/eksperyment/wyniki.jsonl`, jedna linia na
 przebieg, dopisywana od razu po przebiegu. `--wznow` pomija przebiegi z `"kompletny": true`; niedokończone
-(błąd, brak oceny) robi od nowa. Kopie są w `C:/Users/PC/eksperyment/<id>/` (poza każdym repo); po przerwaniu
+(błąd, brak oceny) robi od nowa. Kopie są w `~/eksperyment/<id>/` (poza każdym repo); po przerwaniu
 mogą zostać, kolejny start czyści kopię danego przebiegu.
 
 ## Jak działa przebieg
@@ -37,7 +37,7 @@ Przed każdym przebiegiem: suma ważonych (przebiegi + oceny) ≥ `--budzet`; al
 `five_hour.resets_at` (bez danych 15 min) i powtarza przebieg od zera.
 
 ## Pliki
-- `zadania.json`: 4 zadania (2 małe, 2 duże), commit startowy, wzorcowy, testy, uzasadnienie.
+- `zadania.przyklad.json`: przykład formatu (prawdziwe `zadania.json` w `_robocze/eksperyment/`, poza gitem; zadania: małe i duże), commit startowy, wzorcowy, testy, uzasadnienie.
 - `plan.json`: kolejność przebiegów. `plan-proba.json`: jeden przebieg do próby.
 - `uruchom.py`, `raport.py`; testy: `narzedzia/dziennik/testy/test_eksperyment.py`.
 
@@ -46,4 +46,4 @@ Przed każdym przebiegiem: suma ważonych (przebiegi + oceny) ≥ `--budzet`; al
 - Ta wersja `claude` nie ma `--max-turns`; ogranicza tylko czas (90 min).
 - Pola JSON (`usage`, `duration_ms`, `num_turns`, `session_id`, `total_cost_usd`) sprawdzone na próbnym
   wywołaniu; źródła: https://code.claude.com/docs/en/headless, https://code.claude.com/docs/en/cli-reference.
-- Zadania lukrum używają `.venv` z głównego lukrum (kopia go nie ma); plików lukrum narzędzie nie zmienia.
+- Zadania mojprojekt używają `.venv` z głównego mojprojekt (kopia go nie ma); plików mojprojekt narzędzie nie zmienia.

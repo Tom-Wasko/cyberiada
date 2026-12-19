@@ -399,7 +399,7 @@ def _pod(cwd: str, prefiks: str) -> bool:
 
 
 def podprojekty(projekt: Path, wszystkie: dict[str, Path]) -> list[Path]:
-    """Projekty z rejestru leżące w folderze projektu (np. zwzt w lukrum): rodzic ich nie liczy drugi raz."""
+    """Projekty z rejestru leżące w folderze projektu (np. podprojekt w projekcie): rodzic ich nie liczy drugi raz."""
     p = projekt.resolve()
     return [s for s in wszystkie.values() if p in s.resolve().parents]
 
@@ -532,9 +532,9 @@ def okno5h(teraz: datetime, katalog: Path | None, wsz: list | None = None) -> di
 
 
 def commity(projekt: Path, teraz: datetime, pomin: Sequence[Path] = ()) -> list[dict]:
-    """Commity z 30 dni (`git log --all`). Projekt w podfolderze repo (np. zwzt w lukrum) liczy tylko commity
+    """Commity z 30 dni (`git log --all`). Projekt w podfolderze repo (np. podprojekt w projekcie) liczy tylko commity
     z swojego folderu (`-- .`). Rodzic nie liczy commitów dotykających folderów projektów zagnieżdżonych (`pomin`):
-    commit w zwzt (także taki, który zmienia też resztę repo) liczy się tylko zwzt, więc suma rodzica i dzieci
+    commit w podprojekt (także taki, który zmienia też resztę repo) liczy się tylko podprojekt, więc suma rodzica i dzieci
     równa się `git log --all`. Scalenia (bez zmian w plikach) zostają przy rodzicu, a projekt będący korzeniem
     repo liczy wszystko jak dotąd."""
     rodzic = projekt.resolve()

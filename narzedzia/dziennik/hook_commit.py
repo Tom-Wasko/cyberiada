@@ -16,9 +16,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from wspolne import CYBERIADA, projekt_dla, rejestr, tytul_sesji  # noqa: E402
+from wspolne import CYBERIADA, adres_dziennika, projekt_dla, tytul_sesji  # noqa: E402
 
-DOMYSLNY_URL = "https://claude.ai/artifact/5c5LeHX3ohn5qRanw6XyoT"
 CIAGLOSC = "Ciągłość: jeśli nie czeka na decyzję szefa, w tej samej turze napisz wątek i uruchom wyko (albo zrób sam, gdy małe)."
 LISTA_PUSTA = ("Lista pusta: w trybie komp zaproponuj szefowi nowy plan okienkiem; w śnie i szkole zapisz to w "
                "Stan.md i weź coś z Odłożone bez decyzji szefa albo zakończ.")
@@ -54,6 +53,9 @@ def instrukcja(wejscie: dict) -> str | None:
     polecenie = str((wejscie.get("tool_input") or {}).get("command") or "")
     if not re.search(r"\bgit\b[^\n|;&]*\bcommit\b", polecenie):
         return None
+    url = adres_dziennika()
+    if not url:  # brak adresu w profilu = dziennik wyłączony
+        return None
     cwd = Path(wejscie.get("cwd") or ".")
     sesja = tytul_sesji(Path(wejscie["transcript_path"])) if wejscie.get("transcript_path") else None
     if not sesja or not sesja.startswith(("wyko-", "klapek-", "archi-")):
@@ -73,7 +75,6 @@ def instrukcja(wejscie: dict) -> str | None:
         commity = int(licz) if licz.isdigit() else None
     dane = {"projekt": projekt, "watek": watek, "rola": rola, "krok": krok[:160], "commity": commity,
             "galaz": galaz or None, "czas": datetime.now().astimezone().isoformat(timespec="seconds")}
-    url = rejestr().get("dziennik") or DOMYSLNY_URL
     tekst = (f"Dziennik (hook po commicie), narzędzia bazy strony mcp__claude-artifacts__db_* (odroczone: najpierw "
              f"ToolSearch select:mcp__claude-artifacts__db_write,mcp__claude-artifacts__db_get, jeśli ich nie masz), "
              f"slug {url}. Zapisz postęp: db_write, op set, path postep/{sesja}, "

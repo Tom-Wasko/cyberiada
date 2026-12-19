@@ -11,9 +11,11 @@ from pathlib import Path
 import yaml
 
 CYBERIADA = Path(__file__).resolve().parent.parent
-DOM = Path.home()
+# CYBERIADA_DOM: udawany katalog domowy (testy, `instaluj.py --dom`); normalnie katalog domowy użytkownika.
+DOM = Path(os.environ.get("CYBERIADA_DOM") or Path.home())
 CLAUDE_DIR = DOM / ".claude"
 SESJE_DIR = CLAUDE_DIR / "projects"
+PROFIL = DOM / ".cyberiada"  # profil lokalny (poza gitem): profil.yaml, preferencje.md, projekty.yaml
 
 
 def komputer() -> str:
@@ -21,8 +23,54 @@ def komputer() -> str:
 
 
 def rejestr() -> dict:
-    with open(CYBERIADA / "projekty.yaml", encoding="utf-8") as f:
+    """Rejestr projektów z profilu (`~/.cyberiada/projekty.yaml`); brak pliku = pusty rejestr."""
+    plik = PROFIL / "projekty.yaml"
+    if not plik.is_file():
+        return {}
+    with open(plik, encoding="utf-8") as f:
         return yaml.safe_load(f) or {}
+
+
+def profil() -> dict:
+    """Odpowiedzi z formularza (`~/.cyberiada/profil.yaml`); brak pliku = pusty słownik."""
+    plik = PROFIL / "profil.yaml"
+    if not plik.is_file():
+        return {}
+    with open(plik, encoding="utf-8") as f:
+        return yaml.safe_load(f) or {}
+
+
+def autor_git() -> str | None:
+    """Konto GitHub z profilu (autor commitów); brak: None = zwykła konfiguracja gita."""
+    return str(profil().get("github") or "").strip() or None
+
+
+def polecenie_commit() -> str:
+    """Początek polecenia commitu dla instrukcji wyko: z autorem z profilu, jeśli jest."""
+    autor = autor_git()
+    return f"git -c user.name={autor} commit" if autor else "git commit"
+
+
+def adres_dziennika() -> str | None:
+    """Adres dziennika z rejestru; brak = dziennik wyłączony."""
+    return str(rejestr().get("dziennik") or "").strip() or None
+
+
+def korzen_staly() -> Path:
+    """Stała ścieżka cyberiady: dowiązanie ~/.claude/cyberiada (instalator), a bez niego sam katalog repo."""
+    link = CLAUDE_DIR / "cyberiada"
+    return link if link.is_dir() else CYBERIADA
+
+
+def ustawienia_z_szablonu(szablon: Path) -> Path:
+    """Szablon `ustawienia.json` z `{CYBERIADA}` -> plik w profilu z prawdziwą ścieżką (dla `claude --settings`).
+    Ścieżki w repo są przenośne; hooki dostają ścieżkę dopiero przy starcie sesji."""
+    cel = PROFIL / f"ustawienia-{szablon.parent.name}.json"
+    tekst = szablon.read_text(encoding="utf-8").replace("{CYBERIADA}", korzen_staly().as_posix())
+    cel.parent.mkdir(parents=True, exist_ok=True)
+    if not cel.is_file() or cel.read_text(encoding="utf-8") != tekst:
+        cel.write_text(tekst, encoding="utf-8")
+    return cel
 
 
 def projekty() -> dict[str, Path]:
